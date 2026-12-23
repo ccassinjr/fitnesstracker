@@ -46,7 +46,7 @@ export function MealLog({
                     type="button"
                     onClick={() => deleteMeal(i)}
                   >
-                    Delete
+                    Remove meal
                   </button>
                 </div>
                 <ul className="meal-log__foods">

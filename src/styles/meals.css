@@ -143,7 +143,8 @@
   transition: var(--transition);
 }
 
-.meal-form__remove:hover {
+.meal-form__remove:hover,
+.meal-form__remove:active {
   color: var(--danger);
   border-color: var(--danger);
 }
@@ -442,7 +443,8 @@
   transition: var(--transition);
 }
 
-.meal-log__delete:hover {
+.meal-log__delete:hover,
+.meal-log__delete:active {
   color: var(--danger);
   border-color: var(--danger);
 }
