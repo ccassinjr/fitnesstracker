@@ -20,6 +20,7 @@ import { PhysicalInfo } from "./PhysicalInfo";
 import { FoodList } from "./FoodList";
 import { AddFoodItem } from "./AddFoodItem";
 import { LogMeal } from "./LogMeal";
+import { Training } from "./Training";
 import { MealLog } from "./MealLog";
 import "./styles/globals.css";
 
@@ -148,14 +149,7 @@ function viewTab(
         </>
       );
     case "Training":
-      return (
-        <div className="section placeholder">
-          <div className="section__header">
-            <h2 className="section__title">Training</h2>
-          </div>
-          <p className="placeholder__message">Coming soon.</p>
-        </div>
-      );
+      return <Training db={database} setDb={setDatabase} />;
     case "Log":
       return (
         <div className="section placeholder">

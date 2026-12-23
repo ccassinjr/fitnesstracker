@@ -1,0 +1,30 @@
+.training__tabs {
+  list-style: none;
+  display: flex;
+  gap: var(--space-sm);
+  padding: 0;
+  margin: 0 0 var(--space-lg) 0;
+}
+
+.training__tab {
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  background-color: var(--surface-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition: var(--transition);
+}
+
+.training__tab--active {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+@media (hover: hover) {
+  .training__tab:not(.training__tab--active):hover {
+    color: var(--text);
+  }
+}
