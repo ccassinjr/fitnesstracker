@@ -1,66 +1,27 @@
-- Track calories
-  - Person's physical info
-    - Name?
-    - Height
-    - Sex
-    - Date of birth
-    - Fitness level:
-        - category: sedentary / moderately active / active / very active
-        OR
-        - mean daily energy expenditure
-    - Weight entries: many
-      - weight
-      - date and time
+# Data model
 
-  - Goal?
-      - category: cut / bulk / maintenance?
-      - target weight
-      - daily target calories / protein / carbs / fat (grams)
-      - start date
-      - end date (optional)
+`src/types.ts` is the source of truth. This is the plain-English version.
 
-  - Food intake
-    - Individual food item macronutrients
-      - Name?
-      - Calories per 100grams?
-      - Carbs (percentage)? - per 100grams instead?
-      - Protein (percentage) - per 100grams instead?
-      - Fat  (percentage) - per 100grams instead?
-      - Common portions: many entries
-        - name
-        - weight or volume
+## Built
+- Physical information: name, sex, height (cm), date of birth
+  - Activity level: category OR daily energy expenditure (kcal)
+  - Weight entries: weight (grams), time
+- Food item: name, then calories, carbohydrates, protein and fat per 100g
+  - Common portions: name, weight or volume
+- Meal: type, time, foods (food item + amount)
+- Exercise: name, category (strength / cardio)
+  - Strength: muscle group
+  - Cardio: round-based or not
+- Routine: name, ordered list of exercises
 
-    - Meal entries
-      - Entry type: breakfast/lunch/dinner/snack
-      - Foods: many entries
-        - Food item
-        - Amount
-      - Date and time
+## Next: workout session
+- Time, notes (optional), routine it started from (optional)
+- Entries: exercise, its name when logged, and one of:
+  - Strength: sets (reps + kg)
+  - Cardio: duration, calories, average heart rate, RPE 1-10, notes
+    - Round-based: rounds, round length, rest
 
-    - Water intake
-      - volume
-      - date and time
-
-  - Daily log?
-
-- Track workout routines
-  - Exercises
-    - name
-    - category or type: strenght / cardio?
-    - muscle group if strenght: chest / back / legs / shoulders / arms / core
-    - details
-      - duration - probably for cardio only?
-      - intensity - probably for cardio only?
-      OR
-      - rest period
-      - sets (many)
-        - reps
-        - weight
-
-  - Workout session
-    - Date and time
-    - Timezone
-    - exercise entries (many)
-      - exercies + details
-
-  - Daily log that connects both caloric tracking and workout
+## Planned
+- Goal: cut / bulk / maintenance, target weight, daily targets, dates
+- Water intake: volume, time
+- Daily log: calculated from meals and sessions, not stored
