@@ -113,15 +113,18 @@ export type CardioData = {
 
 export type SessionEntry = {
   exerciseId: string;
+  exerciseName: string;
   order: number;
-  sets?: StrengthSet[];
-  cardio?: CardioData;
-};
+} & (
+  | { type: "strength"; sets: StrengthSet[] }
+  | { type: "cardio"; cardio: CardioData }
+);
 
 export type WorkoutSession = {
   id: string;
   routineId?: string;
-  date: string;
+  routineName?: string;
+  time: Timestamp;
   notes?: string;
   entries: SessionEntry[];
 };
