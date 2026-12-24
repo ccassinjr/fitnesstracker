@@ -343,7 +343,7 @@ export function FoodList({
           <ul className="food-list__items">
             {pageItems.map(({ food, originalIndex, matchIndices }) => (
               <FoodListItem
-                key={originalIndex}
+                key={food.id}
                 food={food}
                 matchIndices={matchIndices}
                 onDelete={() => onDeleteFood(originalIndex)}
