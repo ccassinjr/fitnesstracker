@@ -6,6 +6,7 @@ Mobile-first web app. British English throughout.
 ## Commands
 - `npm run dev`: start the app
 - `npx tsc -b`: type check, run before every commit
+- `npm test`: run unit tests, before every commit
 
 ## How to work with me
 - I'm learning, so I write the logic: state, handlers, types, forms.

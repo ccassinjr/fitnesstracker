@@ -21,6 +21,7 @@
 - Keyboard access, linked labels, bigger routine arrows
 - Hover rules, Profile capitals and unused code
 - Removing or editing a food changes past meals
+- Replace or remove xlsx (only used by scripts/build-food-data.mjs)
 
 ## Later
 
