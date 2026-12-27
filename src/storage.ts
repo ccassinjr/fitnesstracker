@@ -1,5 +1,5 @@
 import { foodDatabase } from "./food-database";
-import type { Database, TopNav } from "./types";
+import type { Database, TopNav, WorkoutSession } from "./types";
 
 export const initialDatabase: Database = {
   physicalInfo: {
@@ -15,9 +15,29 @@ export const initialDatabase: Database = {
   exercises: [],
   routines: [],
   sessions: [],
+  draftSession: null,
 };
 
 const DB_KEY = "database";
+
+// JSON saves NaN as null, so turn null back into NaN.
+// Only the draft can have empty number boxes.
+function restoreEmptyBoxes(draft: WorkoutSession): WorkoutSession {
+  return {
+    ...draft,
+    entries: draft.entries.map((entry) => {
+      if (entry.type !== "strength") return entry;
+      return {
+        ...entry,
+        sets: entry.sets.map((set) => ({
+          ...set,
+          weightKg: set.weightKg ?? NaN,
+          reps: set.reps ?? NaN,
+        })),
+      };
+    }),
+  };
+}
 
 export function loadDatabase(): Database | null {
   const found = window.localStorage.getItem(DB_KEY);
@@ -26,12 +46,16 @@ export function loadDatabase(): Database | null {
   const database = JSON.parse(found) as Database;
 
   // Migrate: backfill training arrays missing from databases
-  // stored before training was added.
+  // stored before training was added, and the draft missing from
+  // databases stored before sessions were added.
   return {
     ...database,
     exercises: database.exercises ?? [],
     routines: database.routines ?? [],
     sessions: database.sessions ?? [],
+    draftSession: database.draftSession
+      ? restoreEmptyBoxes(database.draftSession)
+      : null,
   };
 }
 

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from "vitest";
-import { loadDatabase } from "./storage";
+import { initialDatabase, loadDatabase, saveDatabase } from "./storage";
+import type { WorkoutSession } from "./types";
 
 // Written by hand, not typed as Database. Saved data keeps its old
 // shape when our types change, so these must not change either.
@@ -81,6 +82,7 @@ describe("loadDatabase", () => {
     expect(loaded?.exercises).toEqual(savedBeforeSessions.exercises);
     expect(loaded?.routines).toEqual(savedBeforeSessions.routines);
     expect(loaded?.sessions).toEqual([]);
+    expect(loaded?.draftSession).toBeNull();
   });
 
   it("adds empty training arrays to data saved before Training", () => {
@@ -94,5 +96,31 @@ describe("loadDatabase", () => {
     expect(loaded?.exercises).toEqual([]);
     expect(loaded?.routines).toEqual([]);
     expect(loaded?.sessions).toEqual([]);
+    expect(loaded?.draftSession).toBeNull();
+  });
+
+  it("keeps a draft, with empty boxes as NaN and 0 as 0", () => {
+    const draft: WorkoutSession = {
+      id: "draft",
+      time: 1760000000000,
+      entries: [
+        {
+          id: "entry",
+          exerciseId: "bench",
+          exerciseName: "Bench Press",
+          order: 1,
+          type: "strength",
+          sets: [
+            { id: "full", weightKg: 72.5, reps: 8 },
+            { id: "no-reps", weightKg: 0, reps: NaN },
+            { id: "no-weight", weightKg: NaN, reps: 0 },
+          ],
+        },
+      ],
+    };
+    saveDatabase({ ...initialDatabase, foods: [], draftSession: draft });
+
+    // toEqual treats NaN as equal to NaN, but not to null or 0.
+    expect(loadDatabase()?.draftSession).toEqual(draft);
   });
 });

@@ -5,6 +5,7 @@ export type Database = {
   exercises: Array<Exercise>;
   routines: Array<Routine>;
   sessions: Array<WorkoutSession>;
+  draftSession: WorkoutSession | null;
 };
 
 export type GramsPer100g = number;
@@ -112,6 +113,7 @@ export type CardioData = {
 };
 
 export type SessionEntry = {
+  id: string;
   exerciseId: string;
   exerciseName: string;
   order: number;
