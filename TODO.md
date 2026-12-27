@@ -5,6 +5,15 @@
 - Sessions: form, then history
 - Show today's workout on Home
 
+## After Sessions
+
+- Save calories and macros with each meal, so past totals don't change when a food is edited or removed
+- Move the daily calorie sum into a pure function with tests, and add daily macro totals
+- Add a daily calorie goal that the user types in
+- Home: show calories eaten against the goal, with macro totals
+- Home: show a note when foods logged in millilitres aren't counted
+- Home: label the weight card when nothing is logged
+
 ## Polish
 
 - Validation messages on food, meal and portion forms
@@ -20,7 +29,6 @@
 - Food search misses good matches
 - Keyboard access, linked labels, bigger routine arrows
 - Hover rules, Profile capitals and unused code
-- Removing or editing a food changes past meals
 - Replace or remove xlsx (only used by scripts/build-food-data.mjs)
 - Remove Reset button before release
 - Remove foods by id instead of position, to match the new key.
@@ -33,4 +41,4 @@
 
 ## Later
 
-- Goals, water intake, daily log
+- Water intake, daily log
