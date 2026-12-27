@@ -33,6 +33,16 @@ export function PhysicalInfo({
     year: false,
     weight: false,
   });
+  function handleOpenEdit() {
+    setName(physicalInfo.name);
+    setSex(physicalInfo.sex);
+    setHeight(physicalInfo.height === 0 ? NaN : physicalInfo.height);
+    setBirthdate(physicalInfo.birthdate);
+    setFitnessLevel(physicalInfo.fitness_level);
+    setFitnessType(physicalInfo.fitness_level.type);
+    setWeight(NaN);
+    setIsEditing(true);
+  }
   function handleSave(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setDatabase({
@@ -110,7 +120,7 @@ export function PhysicalInfo({
         {!isEditing && (
           <button
             className="physical-info__edit-btn"
-            onClick={() => setIsEditing(true)}
+            onClick={handleOpenEdit}
           >
             Edit
           </button>

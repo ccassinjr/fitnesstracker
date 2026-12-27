@@ -39,6 +39,18 @@ function FoodListItem({
     fat !== food.fat ||
     portionsChanged;
 
+  function handleOpenEdit() {
+    setName(food.name);
+    setCaloriesPer100g(food.calories_per_100g);
+    setCarbs(food.carbs);
+    setProtein(food.protein);
+    setFat(food.fat);
+    setPortionName("");
+    setPortionType("weight");
+    setPortionAmount(NaN);
+    setIsEditing(true);
+  }
+
   function handleSave(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     onEdit({
@@ -267,7 +279,7 @@ function FoodListItem({
           <button
             className="food-list__item-btn food-list__item-btn--edit"
             type="button"
-            onClick={() => setIsEditing(true)}
+            onClick={handleOpenEdit}
           >
             Edit
           </button>
