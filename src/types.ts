@@ -11,7 +11,7 @@ export type GramsPer100g = number;
 export type Timestamp = number;
 export type Grams = number;
 export type Milliliters = number;
-export type WeightEntry = { weight: Grams; timestamp: Timestamp };
+export type WeightEntry = { weightKg: number; timestamp: Timestamp };
 
 export type FitnessLevel =
   | {

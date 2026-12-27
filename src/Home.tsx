@@ -62,7 +62,7 @@ export function Home({ database }: { database: Database }): ReactElement {
         </div>
         <div className="home__stat">
           <span className="home__stat-value">
-            {latestWeight !== undefined ? latestWeight.weight / 1000 : "—"}
+            {latestWeight !== undefined ? latestWeight.weightKg : "—"}
           </span>
           <span className="home__stat-label">
             {latestWeight !== undefined ? "kg" : "not logged"}

@@ -5,7 +5,7 @@
 ## Built
 - Physical information: name, sex, height (cm), date of birth
   - Activity level: category OR daily energy expenditure (kcal)
-  - Weight entries: weight (grams), time
+  - Weight entries: weight (kg), time
 - Food item: name, then calories, carbohydrates, protein and fat per 100g
   - Common portions: name, weight or volume
 - Meal: type, time, foods (food item + amount)

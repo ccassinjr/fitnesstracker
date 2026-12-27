@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactElement } from "react";
 import type { PhysicalInfo, Database, SetDatabase } from "./types";
-import { showTimestamp, showWeight } from "./utils";
+import { showTimestamp } from "./utils";
 import "./styles/physical-info.css";
 
 export function PhysicalInfo({
@@ -66,7 +66,7 @@ export function PhysicalInfo({
         ...database.physicalInfo,
         weight: [
           ...database.physicalInfo.weight,
-          { weight: weight * 1000, timestamp: Date.now() },
+          { weightKg: weight, timestamp: Date.now() },
         ],
       },
     });
@@ -426,7 +426,7 @@ export function PhysicalInfo({
               <dt className="physical-info__stat-label">Latest weight</dt>
               <dd className="physical-info__stat-value">
                 {lastWeight !== undefined
-                  ? `${lastWeight.weight / 1000} kg`
+                  ? `${lastWeight.weightKg} kg`
                   : "Not logged"}
               </dd>
             </div>
@@ -440,7 +440,7 @@ export function PhysicalInfo({
           {physicalInfo.weight.map((entry, i) => (
             <li key={i} className="physical-info__weight-item">
               <span className="physical-info__weight-value">
-                {showWeight(entry.weight)}
+                {`${entry.weightKg} kg`}
               </span>
               <span className="physical-info__weight-date">
                 {showTimestamp(entry.timestamp)}

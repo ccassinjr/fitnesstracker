@@ -11,7 +11,7 @@ const savedBeforeTraining = {
     sex: "other",
     birthdate: { day: 4, month: 7, year: 1990 },
     fitness_level: { type: "FitnessCategory", category: "active" },
-    weight: [{ weight: 72500, timestamp: 1760000000000 }],
+    weight: [{ weightKg: 72.5, timestamp: 1760000000000 }],
   },
   foods: [
     {
