@@ -25,6 +25,11 @@
 - Remove Reset button before release
 - Remove foods by id instead of position, to match the new key.
 - Check whether search results should be sorted by score. This code calculates it and uses it to filter out weak matches, but I can't see it being used for sorting.
+- Edit routine: after a save, the reopened form shows the name as typed, not as saved, and the picker keeps its last choice
+- Edit exercise: after changing strength to cardio, the form remembers the old muscle group
+- Profile: after logging a weight and saving, Save changes is enabled on reopening with no changes
+- Profile: switching activity level type doesn't count as a change until the field below is edited
+- Profile: block e and E in height, date of birth and daily calories
 
 ## Later
 
