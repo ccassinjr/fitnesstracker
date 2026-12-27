@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import type { Database, SetDatabase } from "./types";
 import { titleCase } from "./utils";
+import { isBlank } from "./validation";
 import "./styles/food.css";
 
 export function AddFoodItem({
@@ -139,7 +140,7 @@ export function AddFoodItem({
               className="food-form__btn food-form__btn--primary"
               type="submit"
               disabled={
-                !name ||
+                isBlank(name) ||
                 isNaN(caloriesPer100g) ||
                 isNaN(carbs) ||
                 isNaN(protein) ||

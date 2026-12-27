@@ -252,7 +252,14 @@ function FoodListItem({
           <button
             className="food-item__action-btn food-item__action-btn--primary"
             type="submit"
-            disabled={!hasChanges || isBlank(name)}
+            disabled={
+              !hasChanges ||
+              isBlank(name) ||
+              isNaN(caloriesPer100g) ||
+              isNaN(carbs) ||
+              isNaN(protein) ||
+              isNaN(fat)
+            }
           >
             Save changes
           </button>
