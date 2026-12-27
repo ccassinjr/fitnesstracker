@@ -3,6 +3,7 @@ import type { FoodItem } from "./types";
 import { showPortion } from "./utils";
 import { fuzzyMatch, fuzzyScore, highlightMatch } from "./fuzzy";
 import "./styles/food.css";
+import { isBlank } from "./validation";
 
 const FOOD_PAGE_SIZE = 10;
 
@@ -223,7 +224,7 @@ function FoodListItem({
           <button
             className="food-item__action-btn food-item__action-btn--primary"
             type="submit"
-            disabled={!hasChanges}
+            disabled={!hasChanges || isBlank(name)}
           >
             Save changes
           </button>
