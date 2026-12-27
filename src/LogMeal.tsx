@@ -278,6 +278,9 @@ export function LogMeal({
                 placeholder="Search foods..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") e.preventDefault();
+                }}
               />
               {query.trim() !== "" && (
                 <ul className="meal-form__results">
@@ -335,6 +338,13 @@ export function LogMeal({
                   placeholder="e.g. 100"
                   value={isNaN(pendingAmount) ? "" : pendingAmount}
                   onChange={(e) => setPendingAmount(e.target.valueAsNumber)}
+                  onKeyDown={(e) => {
+                    if (e.key === "e" || e.key === "E") e.preventDefault();
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      confirmPendingFood();
+                    }
+                  }}
                 />
                 <select
                   className="meal-form__unit-select"
