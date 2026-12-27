@@ -1,4 +1,4 @@
-import type { Timestamp, Grams, PortionAmount } from "./types";
+import type { Timestamp, Grams, PortionAmount, Routine } from "./types";
 
 // Convert an object of class names into a string.
 export function cn(classes: Record<string, boolean>): string {
@@ -50,6 +50,15 @@ export function titleCase(str: string): string {
     .split(" ")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
+}
+
+export function findRoutinesUsing(
+  exerciseId: string,
+  routines: Array<Routine>,
+): Array<Routine> {
+  return routines.filter((routine) =>
+    routine.exercises.some((ex) => ex.exerciseId === exerciseId),
+  );
 }
 
 export function generateId(): string {

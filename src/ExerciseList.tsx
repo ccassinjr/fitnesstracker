@@ -6,9 +6,18 @@ import type {
   ExerciseCategory,
   MuscleGroup,
 } from "./types";
-import { titleCase } from "./utils";
+import { findRoutinesUsing, titleCase } from "./utils";
 import { isBlank } from "./validation";
 import "./styles/exercises.css";
+
+function inUseMessage(names: Array<string>): string {
+  if (names.length === 1) {
+    return `Used in ${names[0]}. Remove it from that routine first.`;
+  }
+  const allButLast = names.slice(0, -1).join(", ");
+  const last = names[names.length - 1];
+  return `Used in ${allButLast} and ${last}. Remove it from those routines first.`;
+}
 
 function ExerciseItem({
   exercise,
@@ -29,6 +38,7 @@ function ExerciseItem({
     exercise.isRoundBased ?? false,
   );
   const [notes, setNotes] = useState(exercise.notes ?? "");
+  const [removeError, setRemoveError] = useState("");
 
   const hasChanges =
     name !== exercise.name ||
@@ -57,6 +67,7 @@ function ExerciseItem({
     });
     setName(savedName);
     setNotes(savedNotes);
+    setRemoveError("");
     setIsEditing(false);
   }
 
@@ -67,9 +78,15 @@ function ExerciseItem({
     setMuscleGroup(exercise.muscleGroup ?? "chest");
     setIsRoundBased(exercise.isRoundBased ?? false);
     setNotes(exercise.notes ?? "");
+    setRemoveError("");
   }
 
   function handleRemove() {
+    const usedIn = findRoutinesUsing(exercise.id, db.routines);
+    if (usedIn.length > 0) {
+      setRemoveError(inUseMessage(usedIn.map((routine) => routine.name)));
+      return;
+    }
     setDb({
       ...db,
       exercises: db.exercises.filter((ex) => ex.id !== exercise.id),
@@ -155,6 +172,11 @@ function ExerciseItem({
             >
               Remove exercise
             </button>
+            {removeError !== "" && (
+              <p className="exercise-item__error" role="alert">
+                {removeError}
+              </p>
+            )}
           </div>
         </form>
       </li>
