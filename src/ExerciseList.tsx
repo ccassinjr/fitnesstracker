@@ -7,6 +7,7 @@ import type {
   MuscleGroup,
 } from "./types";
 import { titleCase } from "./utils";
+import { isBlank } from "./validation";
 import "./styles/exercises.css";
 
 function ExerciseItem({
@@ -135,7 +136,7 @@ function ExerciseItem({
               <button
                 className="exercise-item__btn exercise-item__btn--primary"
                 type="submit"
-                disabled={!hasChanges}
+                disabled={!hasChanges || isBlank(name)}
               >
                 Save changes
               </button>
