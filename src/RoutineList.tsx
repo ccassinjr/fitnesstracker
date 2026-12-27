@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type ReactElement } from "react";
 import type { Database, SetDatabase, Routine, RoutineExercise } from "./types";
 import { titleCase } from "./utils";
+import { isBlank } from "./validation";
 import "./styles/routines.css";
 
 const MAX_VISIBLE = 3;
@@ -191,7 +192,9 @@ function RoutineItem({
               <button
                 className="routine-item__btn routine-item__btn--primary"
                 type="submit"
-                disabled={!hasChanges || !name.trim()}
+                disabled={
+                  !hasChanges || isBlank(name) || stagedExercises.length === 0
+                }
               >
                 Save changes
               </button>
