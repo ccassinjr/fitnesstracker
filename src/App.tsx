@@ -65,6 +65,7 @@ export function App() {
         <button
           className="app__reset"
           onClick={() => {
+            if (!window.confirm("Reset all data? You can't undo this.")) return;
             setDatabase(initialDatabase);
             setHasReset(true);
             setTimeout(() => setHasReset(false), 3000);

@@ -22,6 +22,9 @@
 - Hover rules, Profile capitals and unused code
 - Removing or editing a food changes past meals
 - Replace or remove xlsx (only used by scripts/build-food-data.mjs)
+- Remove Reset button before release
+- Remove foods by id instead of position, to match the new key.
+- Check whether search results should be sorted by score. This code calculates it and uses it to filter out weak matches, but I can't see it being used for sorting.
 
 ## Later
 
