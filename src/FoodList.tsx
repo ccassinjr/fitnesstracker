@@ -54,6 +54,29 @@ function FoodListItem({
     setPortionsChanged(false);
   }
 
+  const canAddPortion =
+    !isBlank(portionName) && !isNaN(portionAmount) && portionAmount > 0;
+
+  function handleAddPortion() {
+    if (!canAddPortion) return;
+    onEdit({
+      ...food,
+      common_portions: [
+        ...food.common_portions,
+        {
+          name: portionName.trim(),
+          amount:
+            portionType === "weight"
+              ? { type: "weight", grams: portionAmount }
+              : { type: "volume", milliliters: portionAmount },
+        },
+      ],
+    });
+    setPortionName("");
+    setPortionAmount(NaN);
+    setPortionsChanged(true);
+  }
+
   return isEditing ? (
     <li className="food-list__item food-list__item--editing">
       <form className="food-item__edit-form" onSubmit={handleSave}>
@@ -155,6 +178,12 @@ function FoodListItem({
               placeholder="e.g. 1 cup"
               value={portionName}
               onChange={(e) => setPortionName(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  handleAddPortion();
+                }
+              }}
             />
             <p className="food-item__portion-hint">
               Enter a name and amount to add a portion.
@@ -190,30 +219,17 @@ function FoodListItem({
                 onChange={(e) => setPortionAmount(e.target.valueAsNumber)}
                 onKeyDown={(e) => {
                   if (e.key === "e" || e.key === "E") e.preventDefault();
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    handleAddPortion();
+                  }
                 }}
               />
               <button
                 className="food-item__portion-btn"
                 type="button"
-                disabled={!portionName || isNaN(portionAmount)}
-                onClick={() => {
-                  onEdit({
-                    ...food,
-                    common_portions: [
-                      ...food.common_portions,
-                      {
-                        name: portionName,
-                        amount:
-                          portionType === "weight"
-                            ? { type: "weight", grams: portionAmount }
-                            : { type: "volume", milliliters: portionAmount },
-                      },
-                    ],
-                  });
-                  setPortionName("");
-                  setPortionAmount(NaN);
-                  setPortionsChanged(true);
-                }}
+                disabled={!canAddPortion}
+                onClick={handleAddPortion}
               >
                 Add portion
               </button>
