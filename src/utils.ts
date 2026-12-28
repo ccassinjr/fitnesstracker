@@ -2,6 +2,7 @@ import type {
   FoodItem,
   Timestamp,
   Grams,
+  MealEntry,
   Nutrition,
   PortionAmount,
   Routine,
@@ -59,6 +60,31 @@ export function nutritionFor(
     protein: food.protein * factor,
     fat: food.fat * factor,
   };
+}
+
+// Adds up the nutrition saved with each food. Not rounded. Foods
+// without nutrition (millilitres) are skipped.
+export function totalNutrition(meals: Array<MealEntry>): Nutrition {
+  const total: Nutrition = { calories: 0, carbs: 0, protein: 0, fat: 0 };
+  for (const { nutrition } of meals.flatMap((meal) => meal.foods)) {
+    if (nutrition === null) continue;
+    total.calories += nutrition.calories;
+    total.carbs += nutrition.carbs;
+    total.protein += nutrition.protein;
+    total.fat += nutrition.fat;
+  }
+  return total;
+}
+
+// Keeps the meals or workouts from one day, using the phone's local date.
+export function onDay<T extends { time: Timestamp }>(
+  items: Array<T>,
+  day: Date,
+): Array<T> {
+  const dayString = day.toDateString();
+  return items.filter(
+    (item) => new Date(item.time).toDateString() === dayString,
+  );
 }
 
 export function formatTotal(n: number): string {

@@ -179,3 +179,53 @@ it("saves each food's name and nutrition when a meal is logged", () => {
   expect(screen.getByText("Oats")).toBeTruthy();
   expect(screen.getByText("Milk")).toBeTruthy();
 });
+
+function expectCaloriesToday(calories: string) {
+  clickButton("Home");
+  const label = screen.getByText("kcal today");
+  expect(label.previousElementSibling?.textContent).toBe(calories);
+}
+
+it("keeps today's calories after a food is edited or removed", () => {
+  const oats: FoodItem = {
+    id: 1,
+    name: "Oats",
+    calories_per_100g: 375,
+    carbs: 60.5,
+    protein: 13,
+    fat: 7,
+    common_portions: [],
+  };
+  saveDatabase({ ...initialDatabase, foods: [oats] });
+  render(<App />);
+
+  // Log 200 g.
+  clickButton("Nutrition");
+  fireEvent.click(screen.getByText("Meals"));
+  addFoodToMeal("Oats", "200", "weight");
+  clickButton("Log meal");
+  expectCaloriesToday("750");
+
+  // Edit the food's calories.
+  clickButton("Nutrition");
+  fireEvent.click(screen.getByText("Food items"));
+  fireEvent.change(screen.getByPlaceholderText("Search food items..."), {
+    target: { value: "Oats" },
+  });
+  clickButton("Edit");
+  fireEvent.change(screen.getByDisplayValue("375"), {
+    target: { value: "100" },
+  });
+  clickButton("Save changes");
+  expect(loadDatabase()?.foods[0]?.calories_per_100g).toBe(100);
+  expectCaloriesToday("750");
+
+  // Remove the food.
+  clickButton("Nutrition");
+  fireEvent.change(screen.getByPlaceholderText("Search food items..."), {
+    target: { value: "Oats" },
+  });
+  clickButton("Remove");
+  expect(loadDatabase()?.foods).toEqual([]);
+  expectCaloriesToday("750");
+});

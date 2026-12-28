@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import type { Database } from "./types";
-import { capitalise } from "./utils";
+import { capitalise, onDay, totalNutrition } from "./utils";
 import "./styles/home.css";
 
 export function Home({ database }: { database: Database }): ReactElement {
@@ -9,27 +9,8 @@ export function Home({ database }: { database: Database }): ReactElement {
   const hour = new Date().getHours();
   const timeOfDay = hour < 12 ? "morning" : hour < 17 ? "afternoon" : "evening";
 
-  const todayString = new Date().toDateString();
-  const todayMeals = database.meals.filter(
-    (meal) => new Date(meal.time).toDateString() === todayString,
-  );
-
-  const foodById = new Map(database.foods.map((f) => [f.id, f]));
-
-  const todayCalories = Math.round(
-    todayMeals.reduce((total, meal) => {
-      return (
-        total +
-        meal.foods.reduce((mealTotal, entry) => {
-          const food = foodById.get(entry.food);
-          if (!food || entry.quantity.type === "volume") return mealTotal;
-          return (
-            mealTotal + (food.calories_per_100g * entry.quantity.grams) / 100
-          );
-        }, 0)
-      );
-    }, 0),
-  );
+  const todayMeals = onDay(database.meals, new Date());
+  const todayCalories = Math.round(totalNutrition(todayMeals).calories);
 
   const latestWeight =
     database.physicalInfo.weight[database.physicalInfo.weight.length - 1];

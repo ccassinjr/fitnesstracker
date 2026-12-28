@@ -1,12 +1,20 @@
 import { describe, expect, it, test } from "vitest";
-import type { FoodItem, Routine, WorkoutSession } from "./types";
+import type {
+  FoodItem,
+  MealEntry,
+  MealFoodEntry,
+  Routine,
+  WorkoutSession,
+} from "./types";
 import {
   findRoutinesUsing,
   nutritionFor,
+  onDay,
   showDuration,
   showSet,
   sortNewestFirst,
   titleCase,
+  totalNutrition,
 } from "./utils";
 
 test("capitalises each word", () => {
@@ -81,6 +89,83 @@ describe("nutritionFor", () => {
 
   it("returns null for millilitres", () => {
     expect(nutritionFor(oats, { type: "volume", milliliters: 200 })).toBeNull();
+  });
+});
+
+describe("totalNutrition", () => {
+  const oats: MealFoodEntry = {
+    food: 1,
+    name: "Oats",
+    quantity: { type: "weight", grams: 12.5 },
+    nutrition: { calories: 46.875, carbs: 7.5625, protein: 1.625, fat: 0.875 },
+  };
+  const rice: MealFoodEntry = {
+    food: 2,
+    name: "Rice",
+    quantity: { type: "weight", grams: 100 },
+    nutrition: { calories: 130, carbs: 28, protein: 2.5, fat: 0.25 },
+  };
+  const milk: MealFoodEntry = {
+    food: 3,
+    name: "Milk",
+    quantity: { type: "volume", milliliters: 200 },
+    nutrition: null,
+  };
+
+  function mealWith(foods: Array<MealFoodEntry>): MealEntry {
+    return { type: "lunch", foods, time: 1760000000000 };
+  }
+
+  it("returns 0 for everything when there are no meals", () => {
+    expect(totalNutrition([])).toEqual({
+      calories: 0,
+      carbs: 0,
+      protein: 0,
+      fat: 0,
+    });
+  });
+
+  it("adds up every food in several meals, without rounding", () => {
+    expect(totalNutrition([mealWith([oats, rice]), mealWith([rice])])).toEqual({
+      calories: 306.875,
+      carbs: 63.5625,
+      protein: 6.625,
+      fat: 1.375,
+    });
+  });
+
+  it("skips foods in millilitres", () => {
+    expect(totalNutrition([mealWith([milk, rice]), mealWith([milk])])).toEqual(
+      rice.nutrition,
+    );
+  });
+});
+
+describe("onDay", () => {
+  // Months count from 0, so 2 is March. These are local times.
+  const monday = new Date(2026, 2, 9, 12);
+  const tuesday = new Date(2026, 2, 10, 12);
+  const beforeMidnight = new Date(2026, 2, 9, 23, 59, 59, 999).getTime();
+  const midnight = new Date(2026, 2, 10).getTime();
+
+  it("puts meals either side of midnight on the right day", () => {
+    const late: MealEntry = { type: "snack", foods: [], time: beforeMidnight };
+    const early: MealEntry = { type: "snack", foods: [], time: midnight };
+
+    expect(onDay([late, early], monday)).toEqual([late]);
+    expect(onDay([late, early], tuesday)).toEqual([early]);
+  });
+
+  it("puts workouts either side of midnight on the right day", () => {
+    const late: WorkoutSession = {
+      id: "late",
+      time: beforeMidnight,
+      entries: [],
+    };
+    const early: WorkoutSession = { id: "early", time: midnight, entries: [] };
+
+    expect(onDay([late, early], monday)).toEqual([late]);
+    expect(onDay([late, early], tuesday)).toEqual([early]);
   });
 });
 
