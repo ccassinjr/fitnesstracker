@@ -41,6 +41,7 @@
 - Use --tap-target on buttons across the app, starting with the remove buttons
 - Ask to confirm before removing an exercise.
 - Add a pressed style (:active) to buttons, so taps show on a phone
+- Make the sub-tabs real buttons, so they work with a keyboard and screen reader
 
 ## Later
 
