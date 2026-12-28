@@ -6,6 +6,7 @@ import { ExerciseList } from "./ExerciseList";
 import { AddRoutine } from "./AddRoutine";
 import { RoutineList } from "./RoutineList";
 import { SessionForm } from "./SessionForm";
+import { SessionLog } from "./SessionLog";
 import "./styles/training.css";
 
 export function Training({
@@ -52,7 +53,12 @@ export function Training({
             <RoutineList db={db} setDb={setDb} />
           </>
         )}
-        {activeTab === "Sessions" && <SessionForm db={db} setDb={setDb} />}
+        {activeTab === "Sessions" && (
+          <>
+            <SessionForm db={db} setDb={setDb} />
+            <SessionLog db={db} setDb={setDb} />
+          </>
+        )}
       </div>
     </>
   );

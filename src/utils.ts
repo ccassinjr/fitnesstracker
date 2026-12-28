@@ -1,4 +1,10 @@
-import type { Timestamp, Grams, PortionAmount, Routine } from "./types";
+import type {
+  Timestamp,
+  Grams,
+  PortionAmount,
+  Routine,
+  WorkoutSession,
+} from "./types";
 
 // Convert an object of class names into a string.
 export function cn(classes: Record<string, boolean>): string {
@@ -59,6 +65,13 @@ export function findRoutinesUsing(
   return routines.filter((routine) =>
     routine.exercises.some((ex) => ex.exerciseId === exerciseId),
   );
+}
+
+// Newest start time first. Returns a new array.
+export function sortNewestFirst(
+  sessions: Array<WorkoutSession>,
+): Array<WorkoutSession> {
+  return [...sessions].sort((a, b) => b.time - a.time);
 }
 
 export function generateId(): string {

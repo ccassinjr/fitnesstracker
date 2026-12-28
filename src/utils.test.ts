@@ -1,6 +1,6 @@
 import { describe, expect, it, test } from "vitest";
-import type { Routine } from "./types";
-import { findRoutinesUsing, titleCase } from "./utils";
+import type { Routine, WorkoutSession } from "./types";
+import { findRoutinesUsing, sortNewestFirst, titleCase } from "./utils";
 
 test("capitalises each word", () => {
   expect(titleCase("bench press")).toBe("Bench Press");
@@ -40,5 +40,25 @@ describe("findRoutinesUsing", () => {
 
   it("returns a routine once when it lists the exercise twice", () => {
     expect(findRoutinesUsing("squat", routines)).toEqual([legDay]);
+  });
+});
+
+describe("sortNewestFirst", () => {
+  const monday: WorkoutSession = { id: "monday", time: 1000, entries: [] };
+  const tuesday: WorkoutSession = { id: "tuesday", time: 2000, entries: [] };
+  const friday: WorkoutSession = { id: "friday", time: 3000, entries: [] };
+
+  it("puts the newest session first", () => {
+    expect(sortNewestFirst([tuesday, friday, monday])).toEqual([
+      friday,
+      tuesday,
+      monday,
+    ]);
+  });
+
+  it("doesn't change the original array", () => {
+    const sessions = [tuesday, friday, monday];
+    sortNewestFirst(sessions);
+    expect(sessions).toEqual([tuesday, friday, monday]);
   });
 });
