@@ -3,6 +3,7 @@ import type {
   Database,
   SetDatabase,
   SessionEntry,
+  StrengthSet,
   WorkoutSession,
 } from "./types";
 import { generateId, showTimestamp } from "./utils";
@@ -61,12 +62,47 @@ export function SessionForm({
     });
   }
 
-  function handleRemoveEntry(entryId: string) {
+  function handleRemoveEntry(entry: SessionEntry) {
     if (draft === null) return;
+    const hasSets = entry.type === "strength" && entry.sets.length > 0;
+    if (
+      hasSets &&
+      !window.confirm(
+        `Remove ${entry.exerciseName} and its sets? You can't undo this.`,
+      )
+    ) {
+      return;
+    }
     const entries = draft.entries
-      .filter((entry) => entry.id !== entryId)
-      .map((entry, i) => ({ ...entry, order: i + 1 }));
+      .filter((e) => e.id !== entry.id)
+      .map((e, i) => ({ ...e, order: i + 1 }));
     setDb({ ...db, draftSession: { ...draft, entries } });
+  }
+
+  function saveSets(entryId: string, sets: StrengthSet[]) {
+    if (draft === null) return;
+    const entries = draft.entries.map((entry) =>
+      entry.id === entryId && entry.type === "strength"
+        ? { ...entry, sets }
+        : entry,
+    );
+    setDb({ ...db, draftSession: { ...draft, entries } });
+  }
+
+  function handleAddSet(entryId: string, sets: StrengthSet[]) {
+    const newSet: StrengthSet = { id: generateId(), weightKg: NaN, reps: NaN };
+    saveSets(entryId, [...sets, newSet]);
+  }
+
+  function handleRemoveSet(
+    entryId: string,
+    sets: StrengthSet[],
+    setId: string,
+  ) {
+    saveSets(
+      entryId,
+      sets.filter((set) => set.id !== setId),
+    );
   }
 
   return (
@@ -96,16 +132,50 @@ export function SessionForm({
             <ul className="session-form__entries">
               {draft.entries.map((entry) => (
                 <li key={entry.id} className="session-form__entry">
-                  <span className="session-form__entry-name">
-                    {entry.order}. {entry.exerciseName}
-                  </span>
-                  <button
-                    className="session-form__entry-remove"
-                    type="button"
-                    onClick={() => handleRemoveEntry(entry.id)}
-                  >
-                    Remove
-                  </button>
+                  <div className="session-form__entry-header">
+                    <span className="session-form__entry-name">
+                      {entry.order}. {entry.exerciseName}
+                    </span>
+                    <button
+                      className="session-form__entry-remove"
+                      type="button"
+                      onClick={() => handleRemoveEntry(entry)}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                  {entry.type === "strength" && (
+                    <>
+                      {entry.sets.length > 0 && (
+                        <ul className="session-form__sets">
+                          {entry.sets.map((set, i) => (
+                            <li key={set.id} className="session-form__set">
+                              <span className="session-form__set-label">
+                                Set {i + 1}
+                              </span>
+                              <button
+                                className="session-form__set-remove"
+                                type="button"
+                                aria-label={`Remove set ${i + 1}`}
+                                onClick={() =>
+                                  handleRemoveSet(entry.id, entry.sets, set.id)
+                                }
+                              >
+                                Remove
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      <button
+                        className="session-form__add-set"
+                        type="button"
+                        onClick={() => handleAddSet(entry.id, entry.sets)}
+                      >
+                        Add set
+                      </button>
+                    </>
+                  )}
                 </li>
               ))}
             </ul>
