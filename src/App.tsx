@@ -26,7 +26,7 @@ import "./styles/globals.css";
 
 export function App() {
   const [database, setDatabaseState] = useState<Database>(
-    loadDatabase() ?? initialDatabase,
+    () => loadDatabase() ?? initialDatabase,
   );
   const [topNav, setTopNavState] = useState<TopNav>(loadTab() ?? "Home");
   const [nutritionTab, setNutritionTab] = useState<NutritionTab>("FoodItems");
