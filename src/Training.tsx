@@ -5,6 +5,7 @@ import { AddExercise } from "./AddExercise";
 import { ExerciseList } from "./ExerciseList";
 import { AddRoutine } from "./AddRoutine";
 import { RoutineList } from "./RoutineList";
+import { SessionForm } from "./SessionForm";
 import "./styles/training.css";
 
 export function Training({
@@ -14,7 +15,9 @@ export function Training({
   db: Database;
   setDb: SetDatabase;
 }): ReactElement {
-  const [activeTab, setActiveTab] = useState<TrainingTab>("Exercises");
+  const [activeTab, setActiveTab] = useState<TrainingTab>(
+    db.draftSession !== null ? "Sessions" : "Exercises",
+  );
 
   return (
     <>
@@ -49,14 +52,7 @@ export function Training({
             <RoutineList db={db} setDb={setDb} />
           </>
         )}
-        {activeTab === "Sessions" && (
-          <div className="training__sessions-empty">
-            <h3 className="training__sessions-title">Sessions coming soon.</h3>
-            <p className="training__sessions-text">
-              Workout session logging will appear here.
-            </p>
-          </div>
-        )}
+        {activeTab === "Sessions" && <SessionForm db={db} setDb={setDb} />}
       </div>
     </>
   );
