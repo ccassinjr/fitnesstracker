@@ -33,10 +33,6 @@
   touch-action: manipulation;
 }
 
-.bottom-nav__item:hover {
-  color: var(--text);
-}
-
 .bottom-nav__item:focus {
   outline: none;
 }
@@ -55,8 +51,10 @@
   }
 }
 
-.bottom-nav__item--active:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  .bottom-nav__item--active:hover {
+    color: var(--accent);
+  }
 }
 
 .bottom-nav__icon {

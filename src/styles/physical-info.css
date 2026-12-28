@@ -10,8 +10,10 @@
   transition: var(--transition);
 }
 
-.physical-info__edit-btn:hover {
-  background: var(--accent-muted);
+@media (hover: hover) {
+  .physical-info__edit-btn:hover {
+    background: var(--accent-muted);
+  }
 }
 
 .physical-info__stats {
@@ -174,8 +176,10 @@
   flex: 1;
 }
 
-.physical-info__btn--primary:hover {
-  filter: brightness(1.1);
+@media (hover: hover) {
+  .physical-info__btn--primary:hover {
+    filter: brightness(1.1);
+  }
 }
 
 .physical-info__btn--primary:disabled {
@@ -190,8 +194,10 @@
   width: 100%;
 }
 
-.physical-info__btn--secondary:hover {
-  background: var(--accent-muted);
+@media (hover: hover) {
+  .physical-info__btn--secondary:hover {
+    background: var(--accent-muted);
+  }
 }
 
 .physical-info__btn--secondary:disabled {
@@ -206,9 +212,11 @@
   flex: 1;
 }
 
-.physical-info__btn--ghost:hover {
-  color: var(--text);
-  border-color: var(--muted);
+@media (hover: hover) {
+  .physical-info__btn--ghost:hover {
+    color: var(--text);
+    border-color: var(--muted);
+  }
 }
 
 .physical-info__actions {

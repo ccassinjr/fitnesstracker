@@ -250,10 +250,16 @@
   transition: var(--transition);
 }
 
-.routine-item__staged-remove:hover,
 .routine-item__staged-remove:active {
   color: var(--danger);
   border-color: var(--danger);
+}
+
+@media (hover: hover) {
+  .routine-item__staged-remove:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+  }
 }
 
 .routine-item__actions {
@@ -320,10 +326,16 @@
   flex: unset;
 }
 
-.routine-item__btn--remove:hover,
 .routine-item__btn--remove:active {
   color: var(--danger);
   border-color: var(--danger);
+}
+
+@media (hover: hover) {
+  .routine-item__btn--remove:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+  }
 }
 
 .routine-form {
@@ -469,10 +481,16 @@
   transition: var(--transition);
 }
 
-.routine-form__staged-remove:hover,
 .routine-form__staged-remove:active {
   color: var(--danger);
   border-color: var(--danger);
+}
+
+@media (hover: hover) {
+  .routine-form__staged-remove:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+  }
 }
 
 .routine-form__actions {

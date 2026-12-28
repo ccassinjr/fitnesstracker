@@ -28,7 +28,7 @@
 - Cancel should fully undo food and profile edits
 - Food search misses good matches
 - Keyboard access, linked labels, bigger routine arrows
-- Hover rules, Profile capitals and unused code
+- Profile capitals and unused code
 - Replace or remove xlsx (only used by scripts/build-food-data.mjs)
 - Remove Reset button before release
 - Remove foods by id instead of position, to match the new key.
@@ -39,6 +39,8 @@
 - Profile: switching activity level type doesn't count as a change until the field below is edited
 - Profile: block e and E in height, date of birth and daily calories
 - Use --tap-target on buttons across the app, starting with the remove buttons
+- Ask to confirm before removing an exercise. Check what happens to routines that use it
+- Add a pressed style (:active) to buttons, so taps show on a phone
 
 ## Later
 

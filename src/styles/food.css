@@ -83,8 +83,10 @@
   border: 1px solid var(--accent-muted);
 }
 
-.food-list__item-btn--edit:hover {
-  background: var(--accent-muted);
+@media (hover: hover) {
+  .food-list__item-btn--edit:hover {
+    background: var(--accent-muted);
+  }
 }
 
 .food-list__item-btn--remove {
@@ -93,10 +95,16 @@
   border: 1px solid var(--border);
 }
 
-.food-list__item-btn--remove:hover,
 .food-list__item-btn--remove:active {
   color: var(--danger);
   border-color: var(--danger);
+}
+
+@media (hover: hover) {
+  .food-list__item-btn--remove:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+  }
 }
 
 .food-list__item-macros {
@@ -149,8 +157,10 @@
   transition: var(--transition);
 }
 
-.food-list__pagination-btn:hover:not(:disabled) {
-  background: var(--accent-muted);
+@media (hover: hover) {
+  .food-list__pagination-btn:hover:not(:disabled) {
+    background: var(--accent-muted);
+  }
 }
 
 .food-list__pagination-btn:disabled {
@@ -279,9 +289,11 @@
   transition: var(--transition);
 }
 
-.food-item__portion-remove:hover {
-  color: var(--text);
-  border-color: var(--muted);
+@media (hover: hover) {
+  .food-item__portion-remove:hover {
+    color: var(--text);
+    border-color: var(--muted);
+  }
 }
 
 .food-item__portion-add {
@@ -332,8 +344,10 @@
   transition: var(--transition);
 }
 
-.food-item__portion-btn:hover {
-  background: var(--accent-muted);
+@media (hover: hover) {
+  .food-item__portion-btn:hover {
+    background: var(--accent-muted);
+  }
 }
 
 .food-item__portion-btn:disabled {
@@ -362,8 +376,10 @@
   color: var(--bg);
 }
 
-.food-item__action-btn--primary:hover {
-  filter: brightness(1.1);
+@media (hover: hover) {
+  .food-item__action-btn--primary:hover {
+    filter: brightness(1.1);
+  }
 }
 
 .food-item__action-btn--primary:disabled {
@@ -453,8 +469,10 @@
   flex: 1;
 }
 
-.food-form__btn--primary:hover {
-  filter: brightness(1.1);
+@media (hover: hover) {
+  .food-form__btn--primary:hover {
+    filter: brightness(1.1);
+  }
 }
 
 .food-form__btn--primary:disabled {
@@ -474,8 +492,10 @@
   transition: var(--transition);
 }
 
-.food-form__toggle:hover {
-  background: var(--accent-muted);
+@media (hover: hover) {
+  .food-form__toggle:hover {
+    background: var(--accent-muted);
+  }
 }
 
 .food-form__actions {
@@ -490,7 +510,9 @@
   flex: 1;
 }
 
-.food-form__btn--ghost:hover {
-  color: var(--text);
-  border-color: var(--muted);
+@media (hover: hover) {
+  .food-form__btn--ghost:hover {
+    color: var(--text);
+    border-color: var(--muted);
+  }
 }

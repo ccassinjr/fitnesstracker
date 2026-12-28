@@ -141,9 +141,11 @@ select {
     color var(--transition);
 }
 
-.app__reset:hover {
-  border-color: var(--muted);
-  color: var(--text);
+@media (hover: hover) {
+  .app__reset:hover {
+    border-color: var(--muted);
+    color: var(--text);
+  }
 }
 
 .app__reset-confirm {
@@ -177,8 +179,10 @@ select {
   user-select: none;
 }
 
-.tabs__tab:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .tabs__tab:hover {
+    color: var(--text);
+  }
 }
 
 .tabs__tab--active {

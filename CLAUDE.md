@@ -31,8 +31,8 @@ Mobile-first web app. British English throughout.
 - On selects, use `background-color`, never `background`, and set
   padding sides individually. Shorthand breaks the chevron.
 - Put hover styles inside `@media (hover: hover)`.
-- Exception: remove buttons use `:hover` and `:active` with
-  `--danger`, so they turn red on touch.
+- Remove buttons also use `:active` with `--danger`, outside the
+  media query, so they turn red on touch.
 - Disabled buttons: `opacity: 0.4` and `cursor: not-allowed`.
 
 ## Forms

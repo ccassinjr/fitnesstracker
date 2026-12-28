@@ -401,10 +401,16 @@
   width: 100%;
 }
 
-.exercise-item__btn--remove:hover,
 .exercise-item__btn--remove:active {
   color: var(--danger);
   border-color: var(--danger);
+}
+
+@media (hover: hover) {
+  .exercise-item__btn--remove:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+  }
 }
 
 .exercise-item__error {

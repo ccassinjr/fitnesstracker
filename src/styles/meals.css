@@ -143,10 +143,16 @@
   transition: var(--transition);
 }
 
-.meal-form__remove:hover,
 .meal-form__remove:active {
   color: var(--danger);
   border-color: var(--danger);
+}
+
+@media (hover: hover) {
+  .meal-form__remove:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+  }
 }
 
 .meal-form__search-section {
@@ -217,8 +223,10 @@
   transition: background var(--transition);
 }
 
-.meal-form__result-btn:hover {
-  background: var(--accent-dim);
+@media (hover: hover) {
+  .meal-form__result-btn:hover {
+    background: var(--accent-dim);
+  }
 }
 
 .meal-form__pending {
@@ -255,8 +263,10 @@
   transition: var(--transition);
 }
 
-.meal-form__portion-btn:hover {
-  background: var(--accent-muted);
+@media (hover: hover) {
+  .meal-form__portion-btn:hover {
+    background: var(--accent-muted);
+  }
 }
 
 .meal-form__pending-amount {
@@ -326,8 +336,10 @@
   flex: 1;
 }
 
-.meal-form__btn--primary:hover:not(:disabled) {
-  filter: brightness(1.1);
+@media (hover: hover) {
+  .meal-form__btn--primary:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
 }
 
 .meal-form__btn--primary:disabled {
@@ -342,9 +354,11 @@
   flex: 1;
 }
 
-.meal-form__btn--ghost:hover {
-  color: var(--text);
-  border-color: var(--muted);
+@media (hover: hover) {
+  .meal-form__btn--ghost:hover {
+    color: var(--text);
+    border-color: var(--muted);
+  }
 }
 
 .meal-form__btn--submit {
@@ -353,8 +367,10 @@
   width: 100%;
 }
 
-.meal-form__btn--submit:hover:not(:disabled) {
-  filter: brightness(1.1);
+@media (hover: hover) {
+  .meal-form__btn--submit:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
 }
 
 .meal-form__btn--submit:disabled {
@@ -443,8 +459,14 @@
   transition: var(--transition);
 }
 
-.meal-log__delete:hover,
 .meal-log__delete:active {
   color: var(--danger);
   border-color: var(--danger);
+}
+
+@media (hover: hover) {
+  .meal-log__delete:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+  }
 }

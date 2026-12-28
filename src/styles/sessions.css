@@ -57,8 +57,14 @@
   transition: var(--transition);
 }
 
-.session-form__discard:hover,
 .session-form__discard:active {
   color: var(--danger);
   border-color: var(--danger);
+}
+
+@media (hover: hover) {
+  .session-form__discard:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+  }
 }
