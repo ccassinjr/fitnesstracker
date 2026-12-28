@@ -2,10 +2,10 @@
 
 ## Now
 
-- Sessions: form, then history
+- Save an end time and show the workout's duration
 - Show today's workout on Home
 
-## After Sessions
+## After that
 
 - Save calories and macros with each meal, so past totals don't change when a food is edited or removed
 - Move the daily calorie sum into a pure function with tests, and add daily macro totals
@@ -38,6 +38,7 @@
 - Profile: after logging a weight and saving, Save changes is enabled on reopening with no changes
 - Profile: switching activity level type doesn't count as a change until the field below is edited
 - Profile: block e and E in height, date of birth and daily calories
+- Show 0 kg sets as "Bodyweight × 10" in past sessions
 - Use --tap-target on buttons across the app, starting with the remove buttons
 - Ask to confirm before removing an exercise.
 - Add a pressed style (:active) to buttons, so taps show on a phone
@@ -46,4 +47,7 @@
 
 ## Later
 
+- Start a session from a routine
+- Cardio sessions
+- Boxing rounds in sessions
 - Water intake, daily log

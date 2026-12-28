@@ -18,7 +18,11 @@ Mobile-first web app. British English throughout.
 ## Structure
 - `types.ts`: all types. `storage.ts`: load, save and migrations.
 - Everything lives in one `Database` object under one storage key.
-- New arrays in `Database` need a fallback in `loadDatabase`.
+- New fields in `Database` need a fallback in `loadDatabase`.
+- `validation.ts`: checks on user input. `utils.ts`: small helpers.
+  Keep these as plain functions, with tests.
+- The unfinished workout is `draftSession`, saved on every change.
+- Call `setDb` once per handler. A second call overwrites the first.
 - Training components use `db` / `setDb`.
   Other components use `database` / `setDatabase`.
 - Create string ids with `generateId()` from `utils.ts`, never
@@ -33,17 +37,23 @@ Mobile-first web app. British English throughout.
 - Put hover styles inside `@media (hover: hover)`.
 - Remove buttons also use `:active` with `--danger`, outside the
   media query, so they turn red on touch.
+- Use `min-height: var(--tap-target)` on new buttons.
 - Disabled buttons: `opacity: 0.4` and `cursor: not-allowed`.
 
 ## Forms
 - Empty number inputs are `NaN`, shown as
   `isNaN(value) ? "" : value`.
+- `NaN` is saved as `null`. `loadDatabase` turns it back for the draft.
 - Number inputs block `e` and `E`, and hide the spinner.
 
 ## Copy
 - Sentence case for labels, headings and buttons.
 - "Remove", never "Delete".
+- Confirm with "You can't undo this." before removing a past session,
+  discarding a workout, or removing an exercise that has sets from a
+  workout. Removing a single set doesn't ask.
 
 ## Status
-- Done: Home, Profile, Food items, Meals, Exercises, Routines.
-- Next: Sessions (`SessionForm.tsx` and `SessionLog.tsx`).
+- Done: Home, Profile, Food items, Meals, Exercises, Routines,
+  Sessions (strength only).
+- Next: save an end time and show the workout's duration.
