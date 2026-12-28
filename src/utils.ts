@@ -3,6 +3,7 @@ import type {
   Grams,
   PortionAmount,
   Routine,
+  StrengthSet,
   WorkoutSession,
 } from "./types";
 
@@ -65,6 +66,12 @@ export function findRoutinesUsing(
   return routines.filter((routine) =>
     routine.exercises.some((ex) => ex.exerciseId === exerciseId),
   );
+}
+
+// A weight of 0 means a bodyweight set.
+export function showSet(set: StrengthSet): string {
+  if (set.weightKg === 0) return `Bodyweight × ${set.reps}`;
+  return `${set.weightKg} kg × ${set.reps}`;
 }
 
 // Newest start time first. Returns a new array.

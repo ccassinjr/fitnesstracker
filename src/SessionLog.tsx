@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import type { Database, SetDatabase } from "./types";
-import { showTimestamp, sortNewestFirst } from "./utils";
+import { showSet, showTimestamp, sortNewestFirst } from "./utils";
 import "./styles/sessions.css";
 
 export function SessionLog({
@@ -54,7 +54,7 @@ export function SessionLog({
                       <ul className="session-log__sets">
                         {entry.sets.map((set) => (
                           <li key={set.id} className="session-log__set">
-                            {`${set.weightKg} kg × ${set.reps}`}
+                            {showSet(set)}
                           </li>
                         ))}
                       </ul>

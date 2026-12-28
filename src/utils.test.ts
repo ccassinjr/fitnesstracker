@@ -1,6 +1,11 @@
 import { describe, expect, it, test } from "vitest";
 import type { Routine, WorkoutSession } from "./types";
-import { findRoutinesUsing, sortNewestFirst, titleCase } from "./utils";
+import {
+  findRoutinesUsing,
+  showSet,
+  sortNewestFirst,
+  titleCase,
+} from "./utils";
 
 test("capitalises each word", () => {
   expect(titleCase("bench press")).toBe("Bench Press");
@@ -40,6 +45,22 @@ describe("findRoutinesUsing", () => {
 
   it("returns a routine once when it lists the exercise twice", () => {
     expect(findRoutinesUsing("squat", routines)).toEqual([legDay]);
+  });
+});
+
+describe("showSet", () => {
+  it("shows a weight of 0 as bodyweight", () => {
+    expect(showSet({ id: "set", weightKg: 0, reps: 10 })).toBe(
+      "Bodyweight × 10",
+    );
+  });
+
+  it("shows a whole number weight in kg", () => {
+    expect(showSet({ id: "set", weightKg: 100, reps: 5 })).toBe("100 kg × 5");
+  });
+
+  it("shows a decimal weight in kg", () => {
+    expect(showSet({ id: "set", weightKg: 72.5, reps: 8 })).toBe("72.5 kg × 8");
   });
 });
 
