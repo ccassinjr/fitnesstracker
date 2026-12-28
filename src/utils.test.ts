@@ -2,6 +2,7 @@ import { describe, expect, it, test } from "vitest";
 import type { Routine, WorkoutSession } from "./types";
 import {
   findRoutinesUsing,
+  showDuration,
   showSet,
   sortNewestFirst,
   titleCase,
@@ -61,6 +62,57 @@ describe("showSet", () => {
 
   it("shows a decimal weight in kg", () => {
     expect(showSet({ id: "set", weightKg: 72.5, reps: 8 })).toBe("72.5 kg × 8");
+  });
+});
+
+describe("showDuration", () => {
+  const second = 1000;
+  const minute = 60 * second;
+  const hour = 60 * minute;
+
+  function sessionLasting(durationMs: number): WorkoutSession {
+    const time = 1760000000000;
+    return { id: "session", time, endTime: time + durationMs, entries: [] };
+  }
+
+  it("shows minutes only when under an hour", () => {
+    expect(showDuration(sessionLasting(52 * minute))).toBe("52 min");
+  });
+
+  it("shows hours only when there are no minutes left over", () => {
+    expect(showDuration(sessionLasting(hour))).toBe("1 h");
+  });
+
+  it("shows hours and minutes", () => {
+    expect(showDuration(sessionLasting(hour + 5 * minute))).toBe("1 h 5 min");
+  });
+
+  it("rounds down to whole minutes", () => {
+    expect(showDuration(sessionLasting(52 * minute + 59 * second))).toBe(
+      "52 min",
+    );
+    expect(showDuration(sessionLasting(hour - 1))).toBe("59 min");
+  });
+
+  it("shows anything shorter than a minute as under 1 min", () => {
+    expect(showDuration(sessionLasting(0))).toBe("Under 1 min");
+    expect(showDuration(sessionLasting(minute - 1))).toBe("Under 1 min");
+    expect(showDuration(sessionLasting(minute))).toBe("1 min");
+  });
+
+  it("returns null without an end time", () => {
+    expect(
+      showDuration({ id: "session", time: 1760000000000, entries: [] }),
+    ).toBeNull();
+  });
+
+  it("returns null when the end is before the start", () => {
+    expect(showDuration(sessionLasting(-1))).toBeNull();
+  });
+
+  it("shows exactly 4 hours, but nothing longer", () => {
+    expect(showDuration(sessionLasting(4 * hour))).toBe("4 h");
+    expect(showDuration(sessionLasting(4 * hour + 1))).toBeNull();
   });
 });
 

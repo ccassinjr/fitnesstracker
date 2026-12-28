@@ -11,8 +11,7 @@ Mobile-first web app. British English throughout.
 ## How to work with me
 - You write all the code, including logic and tests. I review, test on
   my phone and commit.
-- Explain one small step, let me try it, then review my code.
-- You can write CSS, repetitive markup and file splits.
+- Do one small step, then stop so I can review.
 - Show me your plan before changing any files.
 - Only change what I asked for.
 

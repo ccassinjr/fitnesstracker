@@ -74,6 +74,27 @@ export function showSet(set: StrengthSet): string {
   return `${set.weightKg} kg × ${set.reps}`;
 }
 
+const MINUTE_MS = 60 * 1000;
+const MAX_DURATION_MS = 4 * 60 * MINUTE_MS;
+
+// Returns null when there is no duration to show. Over 4 hours
+// probably means "Finish workout" was pressed late.
+export function showDuration(session: WorkoutSession): string | null {
+  if (session.endTime === undefined) return null;
+
+  const durationMs = session.endTime - session.time;
+  if (durationMs < 0 || durationMs > MAX_DURATION_MS) return null;
+
+  const totalMinutes = Math.floor(durationMs / MINUTE_MS);
+  if (totalMinutes < 1) return "Under 1 min";
+
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  if (hours === 0) return `${minutes} min`;
+  if (minutes === 0) return `${hours} h`;
+  return `${hours} h ${minutes} min`;
+}
+
 // Newest start time first. Returns a new array.
 export function sortNewestFirst(
   sessions: Array<WorkoutSession>,
