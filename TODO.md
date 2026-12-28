@@ -39,7 +39,7 @@
 - Profile: switching activity level type doesn't count as a change until the field below is edited
 - Profile: block e and E in height, date of birth and daily calories
 - Use --tap-target on buttons across the app, starting with the remove buttons
-- Ask to confirm before removing an exercise. Check what happens to routines that use it
+- Ask to confirm before removing an exercise.
 - Add a pressed style (:active) to buttons, so taps show on a phone
 
 ## Later
