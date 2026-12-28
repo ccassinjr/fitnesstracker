@@ -42,6 +42,7 @@
 - Ask to confirm before removing an exercise.
 - Add a pressed style (:active) to buttons, so taps show on a phone
 - Make the sub-tabs real buttons, so they work with a keyboard and screen reader
+- Make the exercise category badge neutral, so it doesn't look like a button
 
 ## Later
 
