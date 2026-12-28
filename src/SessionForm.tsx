@@ -1,4 +1,5 @@
 import { useState, type ReactElement } from "react";
+import { X } from "lucide-react";
 import type {
   Database,
   SetDatabase,
@@ -94,6 +95,17 @@ export function SessionForm({
     saveSets(entryId, [...sets, newSet]);
   }
 
+  function handleChangeSet(
+    entryId: string,
+    sets: StrengthSet[],
+    changedSet: StrengthSet,
+  ) {
+    saveSets(
+      entryId,
+      sets.map((set) => (set.id === changedSet.id ? changedSet : set)),
+    );
+  }
+
   function handleRemoveSet(
     entryId: string,
     sets: StrengthSet[],
@@ -148,11 +160,58 @@ export function SessionForm({
                     <>
                       {entry.sets.length > 0 && (
                         <ul className="session-form__sets">
+                          <li
+                            className="session-form__set-headings"
+                            aria-hidden="true"
+                          >
+                            <span className="session-form__weight-heading">
+                              kg
+                            </span>
+                            <span>Reps</span>
+                          </li>
                           {entry.sets.map((set, i) => (
                             <li key={set.id} className="session-form__set">
                               <span className="session-form__set-label">
                                 Set {i + 1}
                               </span>
+                              <input
+                                className="session-form__set-input"
+                                type="number"
+                                inputMode="decimal"
+                                min="0"
+                                step="any"
+                                aria-label={`Weight in kg for set ${i + 1}`}
+                                value={isNaN(set.weightKg) ? "" : set.weightKg}
+                                onChange={(e) =>
+                                  handleChangeSet(entry.id, entry.sets, {
+                                    ...set,
+                                    weightKg: e.target.valueAsNumber,
+                                  })
+                                }
+                                onKeyDown={(e) => {
+                                  if (e.key === "e" || e.key === "E")
+                                    e.preventDefault();
+                                }}
+                              />
+                              <input
+                                className="session-form__set-input"
+                                type="number"
+                                inputMode="numeric"
+                                min="0"
+                                step="1"
+                                aria-label={`Reps for set ${i + 1}`}
+                                value={isNaN(set.reps) ? "" : set.reps}
+                                onChange={(e) =>
+                                  handleChangeSet(entry.id, entry.sets, {
+                                    ...set,
+                                    reps: e.target.valueAsNumber,
+                                  })
+                                }
+                                onKeyDown={(e) => {
+                                  if (e.key === "e" || e.key === "E")
+                                    e.preventDefault();
+                                }}
+                              />
                               <button
                                 className="session-form__set-remove"
                                 type="button"
@@ -161,7 +220,7 @@ export function SessionForm({
                                   handleRemoveSet(entry.id, entry.sets, set.id)
                                 }
                               >
-                                Remove
+                                <X size={20} strokeWidth={1.5} />
                               </button>
                             </li>
                           ))}
