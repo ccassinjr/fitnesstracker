@@ -38,6 +38,7 @@
 - Profile: after logging a weight and saving, Save changes is enabled on reopening with no changes
 - Profile: switching activity level type doesn't count as a change until the field below is edited
 - Profile: block e and E in height, date of birth and daily calories
+- Use --tap-target on buttons across the app, starting with the remove buttons
 
 ## Later
 
