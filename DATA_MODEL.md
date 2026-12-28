@@ -13,7 +13,9 @@
   - Strength: muscle group
   - Cardio: round-based or not
 - Routine: name, ordered list of exercises
-- Workout session: id, start time, entries
+- Workout session: id, start time, end time (`endTime`), entries
+  - The end time is saved when the workout is finished. Sessions saved
+    before this was added don't have one.
   - Entry: its own id, exercise, its name when logged, order, sets
     - The entry id is needed because a workout can have the same
       exercise twice

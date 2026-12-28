@@ -4,6 +4,7 @@ import { beforeEach, expect, it } from "vitest";
 import { App } from "./App";
 import { initialDatabase, loadDatabase, saveDatabase } from "./storage";
 import type { WorkoutSession } from "./types";
+import { showTimestamp } from "./utils";
 
 function clickButton(name: string) {
   fireEvent.click(screen.getByRole("button", { name }));
@@ -86,4 +87,30 @@ it("saves a finished workout with its end time and clears the draft", () => {
   expect(endTime).toBeGreaterThanOrEqual(beforeFinish);
   expect(endTime).toBeLessThanOrEqual(afterFinish);
   expect(saved?.draftSession).toBeNull();
+});
+
+// Opens past sessions with one saved session, and returns its heading.
+function pastSessionHeading(session: WorkoutSession): string | null {
+  saveDatabase({ ...initialDatabase, sessions: [session] });
+  render(<App />);
+  clickButton("Training");
+  fireEvent.click(screen.getByText("Sessions"));
+  return screen.getByRole("heading", { level: 3 }).textContent;
+}
+
+it("shows the duration of a past session after its date", () => {
+  const time = 1760000000000;
+  const endTime = time + 52 * 60 * 1000;
+
+  expect(pastSessionHeading({ id: "new", time, endTime, entries: [] })).toBe(
+    `${showTimestamp(time)} · 52 min`,
+  );
+});
+
+it("shows only the date for a past session without an end time", () => {
+  const time = 1760000000000;
+
+  expect(pastSessionHeading({ id: "old", time, entries: [] })).toBe(
+    showTimestamp(time),
+  );
 });

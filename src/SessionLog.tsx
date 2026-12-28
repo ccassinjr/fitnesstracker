@@ -1,7 +1,14 @@
 import type { ReactElement } from "react";
-import type { Database, SetDatabase } from "./types";
-import { showSet, showTimestamp, sortNewestFirst } from "./utils";
+import type { Database, SetDatabase, WorkoutSession } from "./types";
+import { showDuration, showSet, showTimestamp, sortNewestFirst } from "./utils";
 import "./styles/sessions.css";
+
+// The date, then the duration if there is one to show.
+function showDateAndDuration(session: WorkoutSession): string {
+  const date = showTimestamp(session.time);
+  const duration = showDuration(session);
+  return duration === null ? date : `${date} · ${duration}`;
+}
 
 export function SessionLog({
   db,
@@ -33,7 +40,7 @@ export function SessionLog({
             <li key={session.id} className="session-log__item">
               <div className="session-log__header">
                 <h3 className="session-log__time">
-                  {showTimestamp(session.time)}
+                  {showDateAndDuration(session)}
                 </h3>
                 <button
                   className="session-log__remove"

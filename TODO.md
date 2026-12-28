@@ -2,8 +2,7 @@
 
 ## Now
 
-- Save an end time and show the workout's duration
-- Show today's workout on Home
+- Build the daily log (Log tab)
 
 ## After that
 
@@ -49,7 +48,8 @@
 
 ## Later
 
+- Show today's workout on Home
 - Start a session from a routine
 - Cardio sessions
 - Boxing rounds in sessions
-- Water intake, daily log
+- Water intake
