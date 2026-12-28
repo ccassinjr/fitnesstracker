@@ -8,6 +8,7 @@ import type {
   WorkoutSession,
 } from "./types";
 import { generateId, showTimestamp } from "./utils";
+import { findWorkoutProblem } from "./validation";
 import "./styles/sessions.css";
 
 export function SessionForm({
@@ -20,6 +21,7 @@ export function SessionForm({
   const [selectedExerciseId, setSelectedExerciseId] = useState("");
 
   const draft = db.draftSession;
+  const problem = draft === null ? null : findWorkoutProblem(draft);
 
   const strengthExercises = db.exercises
     .filter((ex) => ex.category === "strength")
@@ -40,6 +42,12 @@ export function SessionForm({
   function handleDiscard() {
     if (!window.confirm("Discard this workout? You can't undo this.")) return;
     setDb({ ...db, draftSession: null });
+    setSelectedExerciseId("");
+  }
+
+  function handleFinish() {
+    if (draft === null || problem !== null) return;
+    setDb({ ...db, sessions: [...db.sessions, draft], draftSession: null });
     setSelectedExerciseId("");
   }
 
@@ -272,6 +280,19 @@ export function SessionForm({
               </button>
             </div>
           )}
+          <div className="session-form__finish-area">
+            {problem !== null && (
+              <p className="session-form__problem">{problem}</p>
+            )}
+            <button
+              className="session-form__finish"
+              type="button"
+              disabled={problem !== null}
+              onClick={handleFinish}
+            >
+              Finish workout
+            </button>
+          </div>
           <button
             className="session-form__discard"
             type="button"

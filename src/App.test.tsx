@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, expect, it } from "vitest";
 import { App } from "./App";
-import { initialDatabase, saveDatabase } from "./storage";
+import { initialDatabase, loadDatabase, saveDatabase } from "./storage";
+import type { WorkoutSession } from "./types";
 
 function clickButton(name: string) {
   fireEvent.click(screen.getByRole("button", { name }));
@@ -18,6 +19,7 @@ function expectHalfLoggedSet() {
 }
 
 beforeEach(() => {
+  cleanup();
   window.localStorage.clear();
 });
 
@@ -50,4 +52,31 @@ it("keeps a half-logged workout after switching tabs and reopening", () => {
   app.unmount();
   render(<App />);
   expectHalfLoggedSet();
+});
+
+it("saves a finished workout and clears the draft", () => {
+  // Start with a full workout, ready to finish.
+  const workout: WorkoutSession = {
+    id: "workout",
+    time: 1760000000000,
+    entries: [
+      {
+        id: "entry",
+        exerciseId: "bench",
+        exerciseName: "Bench Press",
+        order: 1,
+        type: "strength",
+        sets: [{ id: "set", weightKg: 72.5, reps: 8 }],
+      },
+    ],
+  };
+  saveDatabase({ ...initialDatabase, draftSession: workout });
+  render(<App />);
+
+  clickButton("Training");
+  clickButton("Finish workout");
+
+  const saved = loadDatabase();
+  expect(saved?.sessions).toEqual([workout]);
+  expect(saved?.draftSession).toBeNull();
 });

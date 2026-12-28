@@ -43,6 +43,47 @@
   color: var(--muted);
 }
 
+.session-form__finish-area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.session-form__problem {
+  font-size: var(--text-sm);
+  color: var(--text);
+  text-align: center;
+}
+
+.session-form__finish {
+  font-size: var(--text-base);
+  font-weight: 600;
+  min-height: var(--tap-target);
+  color: var(--bg);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  width: 100%;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.session-form__finish:not(:disabled):active {
+  filter: brightness(0.85);
+}
+
+.session-form__finish:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .session-form__finish:not(:disabled):not(:active):hover {
+    filter: brightness(1.1);
+  }
+}
+
 .session-form__discard {
   font-size: var(--text-sm);
   font-weight: 500;
