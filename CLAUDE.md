@@ -9,7 +9,8 @@ Mobile-first web app. British English throughout.
 - `npm test`: run unit tests, before every commit
 
 ## How to work with me
-- I'm learning, so I write the logic: state, handlers, types, forms.
+- You write all the code, including logic and tests. I review, test on
+  my phone and commit.
 - Explain one small step, let me try it, then review my code.
 - You can write CSS, repetitive markup and file splits.
 - Show me your plan before changing any files.

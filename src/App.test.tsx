@@ -54,7 +54,7 @@ it("keeps a half-logged workout after switching tabs and reopening", () => {
   expectHalfLoggedSet();
 });
 
-it("saves a finished workout and clears the draft", () => {
+it("saves a finished workout with its end time and clears the draft", () => {
   // Start with a full workout, ready to finish.
   const workout: WorkoutSession = {
     id: "workout",
@@ -74,9 +74,16 @@ it("saves a finished workout and clears the draft", () => {
   render(<App />);
 
   clickButton("Training");
+  const beforeFinish = Date.now();
   clickButton("Finish workout");
+  const afterFinish = Date.now();
 
   const saved = loadDatabase();
-  expect(saved?.sessions).toEqual([workout]);
+  expect(saved?.sessions).toEqual([
+    { ...workout, endTime: expect.any(Number) },
+  ]);
+  const endTime = saved?.sessions[0]?.endTime;
+  expect(endTime).toBeGreaterThanOrEqual(beforeFinish);
+  expect(endTime).toBeLessThanOrEqual(afterFinish);
   expect(saved?.draftSession).toBeNull();
 });

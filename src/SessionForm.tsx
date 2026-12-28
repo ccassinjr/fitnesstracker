@@ -47,7 +47,8 @@ export function SessionForm({
 
   function handleFinish() {
     if (draft === null || problem !== null) return;
-    setDb({ ...db, sessions: [...db.sessions, draft], draftSession: null });
+    const finished: WorkoutSession = { ...draft, endTime: Date.now() };
+    setDb({ ...db, sessions: [...db.sessions, finished], draftSession: null });
     setSelectedExerciseId("");
   }
 

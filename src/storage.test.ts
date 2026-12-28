@@ -58,6 +58,27 @@ const savedBeforeSessions = {
   sessions: [],
 };
 
+const savedBeforeEndTime = {
+  ...savedBeforeSessions,
+  sessions: [
+    {
+      id: "session",
+      time: 1760000000000,
+      entries: [
+        {
+          id: "entry",
+          exerciseId: "bench",
+          exerciseName: "Bench Press",
+          order: 1,
+          type: "strength",
+          sets: [{ id: "set", weightKg: 72.5, reps: 8 }],
+        },
+      ],
+    },
+  ],
+  draftSession: null,
+};
+
 function saveRaw(data: unknown): void {
   window.localStorage.setItem("database", JSON.stringify(data));
 }
@@ -97,6 +118,15 @@ describe("loadDatabase", () => {
     expect(loaded?.routines).toEqual([]);
     expect(loaded?.sessions).toEqual([]);
     expect(loaded?.draftSession).toBeNull();
+  });
+
+  it("keeps sessions saved without an end time", () => {
+    saveRaw(savedBeforeEndTime);
+
+    const loaded = loadDatabase();
+
+    expect(loaded?.sessions).toEqual(savedBeforeEndTime.sessions);
+    expect(loaded?.sessions[0]?.endTime).toBeUndefined();
   });
 
   it("keeps a draft, with empty boxes as NaN and 0 as 0", () => {

@@ -127,6 +127,7 @@ export type WorkoutSession = {
   routineId?: string;
   routineName?: string;
   time: Timestamp;
+  endTime?: Timestamp;
   notes?: string;
   entries: SessionEntry[];
 };
