@@ -316,3 +316,87 @@ it("says so in the Log tab when there are no meals today", () => {
   expect(screen.queryByText("Dinner")).toBeNull();
   expect(screen.queryByText(MILLILITRE_NOTE)).toBeNull();
 });
+
+function todayAt(hour: number): number {
+  return new Date().setHours(hour, 0, 0, 0);
+}
+
+// A workout with one exercise and one set.
+function workoutAt(time: number, exerciseName: string): WorkoutSession {
+  return {
+    id: exerciseName,
+    time,
+    entries: [
+      {
+        id: `${exerciseName} entry`,
+        exerciseId: "exercise",
+        exerciseName,
+        order: 1,
+        type: "strength",
+        sets: [{ id: "set", weightKg: 72.5, reps: 8 }],
+      },
+    ],
+  };
+}
+
+// Opens the Log tab with these workouts saved. There are no saved
+// exercises, so names can only come from the workouts.
+function openLogWithWorkouts(
+  sessions: Array<WorkoutSession>,
+  draftSession: WorkoutSession | null = null,
+) {
+  saveDatabase({ ...initialDatabase, sessions, draftSession });
+  render(<App />);
+  clickButton("Log");
+}
+
+it("shows a workout's start time, duration and exercises in the Log tab", () => {
+  const time = todayAt(18);
+  const endTime = time + 52 * 60 * 1000;
+  openLogWithWorkouts([{ ...workoutAt(time, "Bench Press"), endTime }]);
+
+  const title = screen.getByText("Workout");
+  expect(title.nextElementSibling?.textContent).toBe(
+    `${showTime(time)} · 52 min`,
+  );
+  expect(screen.getByText("Bench Press")).toBeTruthy();
+  expect(screen.queryByText("72.5 kg × 8")).toBeNull();
+  expect(screen.queryByText("No workouts logged.")).toBeNull();
+});
+
+it("shows only the start time in the Log tab without an end time", () => {
+  const time = todayAt(18);
+  openLogWithWorkouts([workoutAt(time, "Bench Press")]);
+
+  const title = screen.getByText("Workout");
+  expect(title.nextElementSibling?.textContent).toBe(showTime(time));
+});
+
+it("shows the earliest workout first in the Log tab", () => {
+  // Saved in the wrong order, so the Log tab has to sort them.
+  openLogWithWorkouts([
+    workoutAt(todayAt(18), "Squat"),
+    workoutAt(todayAt(7), "Bench Press"),
+  ]);
+
+  const names = screen
+    .getAllByText(/^(Squat|Bench Press)$/)
+    .map((element) => element.textContent);
+  expect(names).toEqual(["Bench Press", "Squat"]);
+});
+
+it("says so in the Log tab when there are no workouts today", () => {
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  openLogWithWorkouts([workoutAt(yesterday.getTime(), "Bench Press")]);
+
+  expect(screen.getByText("No workouts logged.")).toBeTruthy();
+  expect(screen.queryByText("Bench Press")).toBeNull();
+});
+
+it("doesn't show an unfinished workout in the Log tab", () => {
+  openLogWithWorkouts([], workoutAt(todayAt(18), "Bench Press"));
+
+  expect(screen.getByText("No workouts logged.")).toBeTruthy();
+  expect(screen.queryByText("Bench Press")).toBeNull();
+});
