@@ -1,7 +1,8 @@
 import { describe, expect, it, test } from "vitest";
-import type { Routine, WorkoutSession } from "./types";
+import type { FoodItem, Routine, WorkoutSession } from "./types";
 import {
   findRoutinesUsing,
+  nutritionFor,
   showDuration,
   showSet,
   sortNewestFirst,
@@ -46,6 +47,40 @@ describe("findRoutinesUsing", () => {
 
   it("returns a routine once when it lists the exercise twice", () => {
     expect(findRoutinesUsing("squat", routines)).toEqual([legDay]);
+  });
+});
+
+describe("nutritionFor", () => {
+  const oats: FoodItem = {
+    id: 1,
+    name: "Oats",
+    calories_per_100g: 375,
+    carbs: 60.5,
+    protein: 13,
+    fat: 7,
+    common_portions: [],
+  };
+
+  it("works out nutrition for the weight", () => {
+    expect(nutritionFor(oats, { type: "weight", grams: 200 })).toEqual({
+      calories: 750,
+      carbs: 121,
+      protein: 26,
+      fat: 14,
+    });
+  });
+
+  it("doesn't round", () => {
+    expect(nutritionFor(oats, { type: "weight", grams: 12.5 })).toEqual({
+      calories: 46.875,
+      carbs: 7.5625,
+      protein: 1.625,
+      fat: 0.875,
+    });
+  });
+
+  it("returns null for millilitres", () => {
+    expect(nutritionFor(oats, { type: "volume", milliliters: 200 })).toBeNull();
   });
 });
 

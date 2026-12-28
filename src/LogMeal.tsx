@@ -12,6 +12,7 @@ import {
   showTotalQuantity,
   formatTotal,
   capitalise,
+  nutritionFor,
 } from "./utils";
 import { fuzzyMatch, fuzzyScore, highlightMatch } from "./fuzzy";
 import "./styles/meals.css";
@@ -94,7 +95,15 @@ export function LogMeal({
       pendingUnit === "weight"
         ? { type: "weight", grams: pendingAmount }
         : { type: "volume", milliliters: pendingAmount };
-    setSelectedFoods([...selectedFoods, { food: pendingFood.id, quantity }]);
+    setSelectedFoods([
+      ...selectedFoods,
+      {
+        food: pendingFood.id,
+        name: pendingFood.name,
+        quantity,
+        nutrition: nutritionFor(pendingFood, quantity),
+      },
+    ]);
     setPendingFood(null);
   }
 

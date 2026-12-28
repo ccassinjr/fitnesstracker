@@ -8,7 +8,11 @@
   - Weight entries: weight (kg), time
 - Food item: name, then calories, carbohydrates, protein and fat per 100g
   - Common portions: name, weight or volume
-- Meal: type, time, foods (food item + amount)
+- Meal: type, time, foods
+  - Food in a meal: food item, its name when logged, amount, and the
+    calories, carbohydrates, protein and fat for that amount
+  - Nutrition is saved as exact numbers. It's `null` (not available)
+    when the amount is in millilitres.
 - Exercise: name, category (strength / cardio)
   - Strength: muscle group
   - Cardio: round-based or not

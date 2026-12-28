@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, expect, it } from "vitest";
 import { App } from "./App";
 import { initialDatabase, loadDatabase, saveDatabase } from "./storage";
-import type { WorkoutSession } from "./types";
+import type { FoodItem, WorkoutSession } from "./types";
 import { showTimestamp } from "./utils";
 
 function clickButton(name: string) {
@@ -113,4 +113,69 @@ it("shows only the date for a past session without an end time", () => {
   expect(pastSessionHeading({ id: "old", time, entries: [] })).toBe(
     showTimestamp(time),
   );
+});
+
+function addFoodToMeal(name: string, amount: string, unit: string) {
+  fireEvent.change(screen.getByPlaceholderText("Search foods..."), {
+    target: { value: name },
+  });
+  clickButton(name);
+  fireEvent.change(screen.getByPlaceholderText("e.g. 100"), {
+    target: { value: amount },
+  });
+  fireEvent.change(screen.getByDisplayValue("Grams"), {
+    target: { value: unit },
+  });
+  clickButton("Add to meal");
+}
+
+it("saves each food's name and nutrition when a meal is logged", () => {
+  const oats: FoodItem = {
+    id: 1,
+    name: "Oats",
+    calories_per_100g: 375,
+    carbs: 60.5,
+    protein: 13,
+    fat: 7,
+    common_portions: [],
+  };
+  const milk: FoodItem = { ...oats, id: 2, name: "Milk" };
+  saveDatabase({ ...initialDatabase, foods: [oats, milk] });
+  const app = render(<App />);
+
+  clickButton("Nutrition");
+  fireEvent.click(screen.getByText("Meals"));
+  addFoodToMeal("Oats", "12.5", "weight");
+  addFoodToMeal("Milk", "200", "volume");
+  clickButton("Log meal");
+
+  const saved = loadDatabase();
+  expect(saved?.meals[0]?.foods).toEqual([
+    {
+      food: 1,
+      name: "Oats",
+      quantity: { type: "weight", grams: 12.5 },
+      nutrition: {
+        calories: 46.875,
+        carbs: 7.5625,
+        protein: 1.625,
+        fat: 0.875,
+      },
+    },
+    {
+      food: 2,
+      name: "Milk",
+      quantity: { type: "volume", milliliters: 200 },
+      nutrition: null,
+    },
+  ]);
+
+  // Rename one food and remove the other. Meal history keeps both names.
+  app.unmount();
+  saveDatabase({ ...saved!, foods: [{ ...oats, name: "Porridge" }] });
+  render(<App />);
+  clickButton("Nutrition");
+  fireEvent.click(screen.getByText("Meals"));
+  expect(screen.getByText("Oats")).toBeTruthy();
+  expect(screen.getByText("Milk")).toBeTruthy();
 });

@@ -45,6 +45,7 @@
 - Home: say "Weight not logged" on the empty weight card
 - Profile: show a message when weight history is empty
 - Profile: show "Not set" for sex and activity level until chosen
+- Meal history: shorten "Remove meal" to "Remove", so the date and button fit on one line
 
 ## Later
 

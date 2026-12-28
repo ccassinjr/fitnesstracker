@@ -10,8 +10,6 @@ export function MealLog({
   database: Database;
   setDatabase: SetDatabase;
 }): ReactElement {
-  const foodById = new Map(database.foods.map((f) => [f.id, f]));
-
   function deleteMeal(reversedIdx: number) {
     const originalIdx = database.meals.length - 1 - reversedIdx;
     setDatabase({
@@ -50,19 +48,14 @@ export function MealLog({
                   </button>
                 </div>
                 <ul className="meal-log__foods">
-                  {meal.foods.map((mfe, j) => {
-                    const food = foodById.get(mfe.food);
-                    return (
-                      <li key={j} className="meal-log__food">
-                        <span className="meal-log__food-name">
-                          {food?.name ?? "(unknown food)"}
-                        </span>
-                        <span className="meal-log__food-quantity">
-                          {showPortion(mfe.quantity)}
-                        </span>
-                      </li>
-                    );
-                  })}
+                  {meal.foods.map((mfe, j) => (
+                    <li key={j} className="meal-log__food">
+                      <span className="meal-log__food-name">{mfe.name}</span>
+                      <span className="meal-log__food-quantity">
+                        {showPortion(mfe.quantity)}
+                      </span>
+                    </li>
+                  ))}
                 </ul>
               </li>
             ))}

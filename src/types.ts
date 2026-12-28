@@ -59,9 +59,21 @@ export type MealEntry = {
   time: Timestamp;
 };
 
+export type Nutrition = {
+  calories: number;
+  carbs: Grams;
+  protein: Grams;
+  fat: Grams;
+};
+
+// The name and nutrition are saved when the meal is logged, so past
+// days don't change when a food is edited or removed.
 export type MealFoodEntry = {
   food: FoodId;
+  name: string;
   quantity: PortionAmount;
+  // null means not available, because the amount is in millilitres.
+  nutrition: Nutrition | null;
 };
 
 export type MuscleGroup =

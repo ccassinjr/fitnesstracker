@@ -1,6 +1,8 @@
 import type {
+  FoodItem,
   Timestamp,
   Grams,
+  Nutrition,
   PortionAmount,
   Routine,
   StrengthSet,
@@ -41,6 +43,22 @@ export function showTotalQuantity(grams: number, milliliters: number): string {
   if (grams > 0) parts.push(showWeight(grams));
   if (milliliters > 0) parts.push(`${milliliters} ml`);
   return parts.length === 0 ? "0 g" : parts.join(" + ");
+}
+
+// Exact numbers, not rounded. Returns null for millilitres, because
+// foods only have nutrition per 100g.
+export function nutritionFor(
+  food: FoodItem,
+  quantity: PortionAmount,
+): Nutrition | null {
+  if (quantity.type === "volume") return null;
+  const factor = quantity.grams / 100;
+  return {
+    calories: food.calories_per_100g * factor,
+    carbs: food.carbs * factor,
+    protein: food.protein * factor,
+    fat: food.fat * factor,
+  };
 }
 
 export function formatTotal(n: number): string {
