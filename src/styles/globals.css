@@ -211,8 +211,3 @@ select {
   background: var(--border);
   margin: 0 var(--space-lg);
 }
-
-.placeholder__message {
-  text-align: center;
-  padding: var(--space-xl) 0;
-}

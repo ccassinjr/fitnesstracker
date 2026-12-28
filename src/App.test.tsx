@@ -3,8 +3,13 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, expect, it } from "vitest";
 import { App } from "./App";
 import { initialDatabase, loadDatabase, saveDatabase } from "./storage";
-import type { FoodItem, WorkoutSession } from "./types";
-import { showTimestamp } from "./utils";
+import type {
+  FoodItem,
+  MealEntry,
+  MealFoodEntry,
+  WorkoutSession,
+} from "./types";
+import { showDay, showTime, showTimestamp } from "./utils";
 
 function clickButton(name: string) {
   fireEvent.click(screen.getByRole("button", { name }));
@@ -228,4 +233,86 @@ it("keeps today's calories after a food is edited or removed", () => {
   clickButton("Remove");
   expect(loadDatabase()?.foods).toEqual([]);
   expectCaloriesToday("750");
+});
+
+const loggedOats: MealFoodEntry = {
+  food: 1,
+  name: "Oats",
+  quantity: { type: "weight", grams: 12.5 },
+  nutrition: { calories: 46.875, carbs: 7.5625, protein: 1.625, fat: 0.875 },
+};
+const loggedRice: MealFoodEntry = {
+  food: 2,
+  name: "Rice",
+  quantity: { type: "weight", grams: 100 },
+  nutrition: { calories: 130, carbs: 28, protein: 2.5, fat: 0.25 },
+};
+const loggedMilk: MealFoodEntry = {
+  food: 3,
+  name: "Milk",
+  quantity: { type: "volume", milliliters: 200 },
+  nutrition: null,
+};
+const MILLILITRE_NOTE = "Foods in millilitres aren't included in these totals.";
+
+// Opens the Log tab with these meals saved. There are no saved foods,
+// so names and totals can only come from the meals.
+function openLog(meals: Array<MealEntry>) {
+  saveDatabase({ ...initialDatabase, foods: [], meals });
+  render(<App />);
+  clickButton("Log");
+}
+
+function logTotal(label: string) {
+  return screen.getByText(label).previousElementSibling?.textContent;
+}
+
+it("shows today's totals and meals in the Log tab", () => {
+  const time = Date.now();
+  openLog([
+    { type: "breakfast", foods: [loggedOats, loggedRice], time },
+    { type: "lunch", foods: [loggedRice], time },
+  ]);
+
+  expect(
+    screen.getByRole("heading", { name: showDay(new Date()) }),
+  ).toBeTruthy();
+  expect(logTotal("kcal")).toBe("307");
+  expect(logTotal("Carbohydrates")).toBe("63.6 g");
+  expect(logTotal("Protein")).toBe("6.6 g");
+  expect(logTotal("Fat")).toBe("1.4 g");
+
+  expect(screen.getByText("Breakfast")).toBeTruthy();
+  expect(screen.getByText("Lunch")).toBeTruthy();
+  expect(screen.getAllByText(showTime(time))).toHaveLength(2);
+  expect(screen.getByText("Oats")).toBeTruthy();
+  expect(screen.getByText("12.5 g")).toBeTruthy();
+  expect(screen.getAllByText("Rice")).toHaveLength(2);
+  expect(screen.queryByText("No meals logged.")).toBeNull();
+  expect(screen.queryByText(MILLILITRE_NOTE)).toBeNull();
+
+  // Home shows the same calories.
+  expectCaloriesToday("307");
+});
+
+it("shows a note in the Log tab when a food is in millilitres", () => {
+  openLog([
+    { type: "snack", foods: [loggedRice, loggedMilk], time: Date.now() },
+  ]);
+
+  expect(screen.getByText(MILLILITRE_NOTE)).toBeTruthy();
+  expect(logTotal("kcal")).toBe("130");
+  expect(screen.getByText("Milk")).toBeTruthy();
+  expect(screen.getByText("200 ml")).toBeTruthy();
+});
+
+it("says so in the Log tab when there are no meals today", () => {
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  openLog([{ type: "dinner", foods: [loggedMilk], time: yesterday.getTime() }]);
+
+  expect(screen.getByText("No meals logged.")).toBeTruthy();
+  expect(logTotal("kcal")).toBe("0");
+  expect(screen.queryByText("Dinner")).toBeNull();
+  expect(screen.queryByText(MILLILITRE_NOTE)).toBeNull();
 });

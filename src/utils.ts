@@ -27,6 +27,23 @@ export function showTimestamp(timestamp: Timestamp): string {
   });
 }
 
+// The time without the date, such as "13:05".
+export function showTime(timestamp: Timestamp): string {
+  return new Date(timestamp).toLocaleTimeString(undefined, {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+// The date without the time, such as "Tuesday 10 March".
+export function showDay(day: Date): string {
+  return day.toLocaleDateString("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
+}
+
 export function showWeight(grams: Grams): string {
   if (grams < 1000) {
     return grams + " g";

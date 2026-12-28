@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import type { Database, SetDatabase } from "./types";
-import { showTimestamp, showPortion, capitalise } from "./utils";
+import { showTimestamp, capitalise } from "./utils";
+import { MealFoods } from "./MealFoods";
 import "./styles/meals.css";
 
 export function MealLog({
@@ -47,16 +48,7 @@ export function MealLog({
                     Remove meal
                   </button>
                 </div>
-                <ul className="meal-log__foods">
-                  {meal.foods.map((mfe, j) => (
-                    <li key={j} className="meal-log__food">
-                      <span className="meal-log__food-name">{mfe.name}</span>
-                      <span className="meal-log__food-quantity">
-                        {showPortion(mfe.quantity)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                <MealFoods foods={meal.foods} />
               </li>
             ))}
         </ul>

@@ -1,0 +1,113 @@
+.daily-log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.daily-log__date {
+  padding: var(--space-xl) 0 var(--space-lg);
+  border-bottom: 1px solid var(--border);
+}
+
+.daily-log__summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.daily-log__totals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+/* Columns fit their labels, so "Carbohydrates" gets the room it needs. */
+.daily-log__macros {
+  display: flex;
+  justify-content: space-around;
+  gap: var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border);
+}
+
+.daily-log__total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.daily-log__calories,
+.daily-log__macro {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.daily-log__calories {
+  font-size: var(--text-2xl);
+  color: var(--accent);
+}
+
+.daily-log__macro {
+  font-size: var(--text-lg);
+  color: var(--text);
+}
+
+.daily-log__label {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.daily-log__note {
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+.daily-log__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.daily-log__empty {
+  text-align: center;
+  padding: var(--space-lg) 0;
+}
+
+.daily-log__meals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.daily-log__meal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.daily-log__meal-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.daily-log__meal-type {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.daily-log__meal-time {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
