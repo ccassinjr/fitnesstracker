@@ -175,7 +175,7 @@ it("saves each food's name and nutrition when a meal is logged", () => {
       food: 2,
       name: "Milk",
       quantity: { type: "volume", milliliters: 200 },
-      nutrition: null,
+      nutrition: { calories: 750, carbs: 121, protein: 26, fat: 14 },
     },
   ]);
 
@@ -194,6 +194,49 @@ function expectCaloriesToday(calories: string) {
   const label = screen.getByText("kcal today");
   expect(label.previousElementSibling?.textContent).toBe(calories);
 }
+
+it("counts grams and millilitres in the Log meal form, the same as Home", () => {
+  const oats: FoodItem = {
+    id: 1,
+    name: "Oats",
+    calories_per_100g: 375,
+    carbs: 60.5,
+    protein: 13,
+    fat: 7,
+    common_portions: [],
+  };
+  const milk: FoodItem = {
+    id: 2,
+    name: "Milk",
+    calories_per_100g: 50,
+    carbs: 4.75,
+    protein: 3.5,
+    fat: 1.75,
+    common_portions: [],
+  };
+  saveDatabase({ ...initialDatabase, foods: [oats, milk] });
+  render(<App />);
+
+  clickButton("Nutrition");
+  fireEvent.click(screen.getByText("Meals"));
+  addFoodToMeal("Oats", "200", "weight");
+  addFoodToMeal("Milk", "200", "volume");
+
+  // Each food in turn, then the total.
+  function shown(label: string) {
+    return screen
+      .getAllByText(label)
+      .map((element) => element.previousElementSibling?.textContent);
+  }
+  expect(shown("kcal")).toEqual(["750", "100", "850"]);
+  expect(shown("carbs")).toEqual(["121g", "9.5g", "130.5g"]);
+  expect(shown("protein")).toEqual(["26g", "7g", "33g"]);
+  expect(shown("fat")).toEqual(["14g", "3.5g", "17.5g"]);
+  expect(screen.getByText("200 g + 200 ml")).toBeTruthy();
+
+  clickButton("Log meal");
+  expectCaloriesToday("850");
+});
 
 it("keeps today's calories after a food is edited or removed", () => {
   const oats: FoodItem = {
@@ -255,9 +298,9 @@ const loggedMilk: MealFoodEntry = {
   food: 3,
   name: "Milk",
   quantity: { type: "volume", milliliters: 200 },
-  nutrition: null,
+  nutrition: { calories: 100, carbs: 9.5, protein: 7, fat: 3.5 },
 };
-const MILLILITRE_NOTE = "Foods in millilitres aren't included in these totals.";
+const MILLILITRE_NOTE = "Foods in millilitres are estimates.";
 
 // Opens the Log tab with these meals saved. There are no saved foods,
 // so names and totals can only come from the meals.
@@ -299,15 +342,21 @@ it("shows today's totals and meals in the Log tab", () => {
   expectCaloriesToday("307");
 });
 
-it("shows a note in the Log tab when a food is in millilitres", () => {
+it("counts foods in millilitres and shows a note in the Log tab", () => {
   openLog([
     { type: "snack", foods: [loggedRice, loggedMilk], time: Date.now() },
   ]);
 
   expect(screen.getByText(MILLILITRE_NOTE)).toBeTruthy();
-  expect(logTotal("kcal")).toBe("130");
+  expect(logTotal("kcal")).toBe("230");
+  expect(logTotal("Carbohydrates")).toBe("37.5 g");
+  expect(logTotal("Protein")).toBe("9.5 g");
+  expect(logTotal("Fat")).toBe("3.8 g");
   expect(screen.getByText("Milk")).toBeTruthy();
   expect(screen.getByText("200 ml")).toBeTruthy();
+
+  // Home counts them too.
+  expectCaloriesToday("230");
 });
 
 it("says so in the Log tab when there are no meals today", () => {
@@ -462,10 +511,10 @@ it("shows the chosen day's meals, workouts and totals in the Log tab", () => {
   // Yesterday.
   clickButton("Previous day");
   expectLogDay(addDays(new Date(), -1));
-  expect(logTotal("kcal")).toBe("47");
-  expect(logTotal("Carbohydrates")).toBe("7.6 g");
-  expect(logTotal("Protein")).toBe("1.6 g");
-  expect(logTotal("Fat")).toBe("0.9 g");
+  expect(logTotal("kcal")).toBe("147");
+  expect(logTotal("Carbohydrates")).toBe("17.1 g");
+  expect(logTotal("Protein")).toBe("8.6 g");
+  expect(logTotal("Fat")).toBe("4.4 g");
   expect(screen.getByText("Dinner")).toBeTruthy();
   expect(screen.getByText("Squat")).toBeTruthy();
   expect(screen.queryByText("Lunch")).toBeNull();

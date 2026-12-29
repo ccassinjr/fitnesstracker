@@ -63,14 +63,20 @@ export function showTotalQuantity(grams: number, milliliters: number): string {
   return parts.length === 0 ? "0 g" : parts.join(" + ");
 }
 
-// Exact numbers, not rounded. Returns null for millilitres, because
-// foods only have nutrition per 100g.
+// Foods only have nutrition per 100g, so millilitres are turned into
+// grams. This is an estimate: oils are 0.92 g per ml, the rest 1 g.
+function gramsFor(food: FoodItem, quantity: PortionAmount): Grams {
+  if (quantity.type === "weight") return quantity.grams;
+  const isOil = food.fat >= 95;
+  return quantity.milliliters * (isOil ? 0.92 : 1);
+}
+
+// Exact numbers, not rounded.
 export function nutritionFor(
   food: FoodItem,
   quantity: PortionAmount,
-): Nutrition | null {
-  if (quantity.type === "volume") return null;
-  const factor = quantity.grams / 100;
+): Nutrition {
+  const factor = gramsFor(food, quantity) / 100;
   return {
     calories: food.calories_per_100g * factor,
     carbs: food.carbs * factor,
@@ -79,12 +85,10 @@ export function nutritionFor(
   };
 }
 
-// Adds up the nutrition saved with each food. Not rounded. Foods
-// without nutrition (millilitres) are skipped.
+// Adds up the nutrition saved with each food. Not rounded.
 export function totalNutrition(meals: Array<MealEntry>): Nutrition {
   const total: Nutrition = { calories: 0, carbs: 0, protein: 0, fat: 0 };
   for (const { nutrition } of meals.flatMap((meal) => meal.foods)) {
-    if (nutrition === null) continue;
     total.calories += nutrition.calories;
     total.carbs += nutrition.carbs;
     total.protein += nutrition.protein;

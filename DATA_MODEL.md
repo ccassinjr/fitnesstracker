@@ -11,8 +11,9 @@
 - Meal: type, time, foods
   - Food in a meal: food item, its name when logged, amount, and the
     calories, carbohydrates, protein and fat for that amount
-  - Nutrition is saved as exact numbers. It's `null` (not available)
-    when the amount is in millilitres.
+  - Nutrition is saved as exact numbers. Amounts in millilitres are
+    turned into grams first, as an estimate: 1 ml is 0.92 g for oils
+    (95 g of fat or more per 100g) and 1 g for everything else.
 - Exercise: name, category (strength / cardio)
   - Strength: muscle group
   - Cardio: round-based or not
@@ -42,4 +43,3 @@
 ## Planned
 - Goal: cut / bulk / maintenance, target weight, daily targets, dates
 - Water intake: volume, time
-- Daily log: calculated from meals and sessions, not stored

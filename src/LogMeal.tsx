@@ -13,6 +13,7 @@ import {
   formatTotal,
   capitalise,
   nutritionFor,
+  totalNutrition,
 } from "./utils";
 import { fuzzyMatch, fuzzyScore, highlightMatch } from "./fuzzy";
 import "./styles/meals.css";
@@ -51,35 +52,15 @@ export function LogMeal({
     return matches.slice(0, 5);
   }, [query, database.foods]);
 
-  const foodById = useMemo(
-    () => new Map(database.foods.map((f) => [f.id, f])),
-    [database.foods],
-  );
-
-  const totals = useMemo(() => {
-    let grams = 0;
-    let milliliters = 0;
-    let calories = 0;
-    let carbs = 0;
-    let protein = 0;
-    let fat = 0;
-    for (const entry of selectedFoods) {
-      const food = foodById.get(entry.food);
-      if (entry.quantity.type === "volume") {
-        milliliters += entry.quantity.milliliters;
-        continue;
-      }
-      const g = entry.quantity.grams;
-      grams += g;
-      if (food === undefined) continue;
-      const factor = g / 100;
-      calories += food.calories_per_100g * factor;
-      carbs += food.carbs * factor;
-      protein += food.protein * factor;
-      fat += food.fat * factor;
-    }
-    return { grams, milliliters, calories, carbs, protein, fat };
-  }, [selectedFoods, foodById]);
+  const totals = totalNutrition([
+    { type: mealType, foods: selectedFoods, time: 0 },
+  ]);
+  let totalGrams = 0;
+  let totalMilliliters = 0;
+  for (const { quantity } of selectedFoods) {
+    if (quantity.type === "weight") totalGrams += quantity.grams;
+    else totalMilliliters += quantity.milliliters;
+  }
 
   function startAddingFood(food: FoodItem) {
     setPendingFood(food);
@@ -165,78 +146,65 @@ export function LogMeal({
           ) : (
             <>
               <ul className="meal-form__food-list">
-                {selectedFoods.map((entry, i) => {
-                  const food = foodById.get(entry.food);
-                  const isVolume = entry.quantity.type === "volume";
-                  const grams =
-                    entry.quantity.type === "weight" ? entry.quantity.grams : 0;
-                  const factor = grams / 100;
-                  return (
-                    <li key={i} className="meal-form__food-item">
-                      <div className="meal-form__food-item-header">
-                        <span className="meal-form__food-item-name">
-                          {food?.name ?? "(unknown food)"}
-                        </span>
-                        <button
-                          className="meal-form__remove"
-                          type="button"
-                          onClick={() => removeFood(i)}
-                        >
-                          Remove
-                        </button>
-                      </div>
-                      <span className="meal-form__food-item-quantity">
-                        {showPortion(entry.quantity)}
+                {selectedFoods.map((entry, i) => (
+                  <li key={i} className="meal-form__food-item">
+                    <div className="meal-form__food-item-header">
+                      <span className="meal-form__food-item-name">
+                        {entry.name}
                       </span>
-                      {!isVolume && food ? (
-                        <div className="meal-form__food-item-macros">
-                          <div className="meal-form__food-item-macro">
-                            <span className="meal-form__food-item-macro-value meal-form__food-item-macro-value--accent">
-                              {formatTotal(food.calories_per_100g * factor)}
-                            </span>
-                            <span className="meal-form__food-item-macro-label">
-                              kcal
-                            </span>
-                          </div>
-                          <div className="meal-form__food-item-macro">
-                            <span className="meal-form__food-item-macro-value">
-                              {formatTotal(food.carbs * factor)}g
-                            </span>
-                            <span className="meal-form__food-item-macro-label">
-                              carbs
-                            </span>
-                          </div>
-                          <div className="meal-form__food-item-macro">
-                            <span className="meal-form__food-item-macro-value">
-                              {formatTotal(food.protein * factor)}g
-                            </span>
-                            <span className="meal-form__food-item-macro-label">
-                              protein
-                            </span>
-                          </div>
-                          <div className="meal-form__food-item-macro">
-                            <span className="meal-form__food-item-macro-value">
-                              {formatTotal(food.fat * factor)}g
-                            </span>
-                            <span className="meal-form__food-item-macro-label">
-                              fat
-                            </span>
-                          </div>
-                        </div>
-                      ) : (
-                        <p className="meal-form__food-item-volume-note">
-                          Nutrition unavailable for volume entries
-                        </p>
-                      )}
-                    </li>
-                  );
-                })}
+                      <button
+                        className="meal-form__remove"
+                        type="button"
+                        onClick={() => removeFood(i)}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                    <span className="meal-form__food-item-quantity">
+                      {showPortion(entry.quantity)}
+                    </span>
+                    <div className="meal-form__food-item-macros">
+                      <div className="meal-form__food-item-macro">
+                        <span className="meal-form__food-item-macro-value meal-form__food-item-macro-value--accent">
+                          {formatTotal(entry.nutrition.calories)}
+                        </span>
+                        <span className="meal-form__food-item-macro-label">
+                          kcal
+                        </span>
+                      </div>
+                      <div className="meal-form__food-item-macro">
+                        <span className="meal-form__food-item-macro-value">
+                          {formatTotal(entry.nutrition.carbs)}g
+                        </span>
+                        <span className="meal-form__food-item-macro-label">
+                          carbs
+                        </span>
+                      </div>
+                      <div className="meal-form__food-item-macro">
+                        <span className="meal-form__food-item-macro-value">
+                          {formatTotal(entry.nutrition.protein)}g
+                        </span>
+                        <span className="meal-form__food-item-macro-label">
+                          protein
+                        </span>
+                      </div>
+                      <div className="meal-form__food-item-macro">
+                        <span className="meal-form__food-item-macro-value">
+                          {formatTotal(entry.nutrition.fat)}g
+                        </span>
+                        <span className="meal-form__food-item-macro-label">
+                          fat
+                        </span>
+                      </div>
+                    </div>
+                  </li>
+                ))}
               </ul>
               <div className="meal-form__totals">
                 <div className="meal-form__totals-header">
                   <span className="meal-form__totals-label">Total</span>
                   <span className="meal-form__totals-quantity">
-                    {showTotalQuantity(totals.grams, totals.milliliters)}
+                    {showTotalQuantity(totalGrams, totalMilliliters)}
                   </span>
                 </div>
                 <div className="meal-form__food-item-macros">

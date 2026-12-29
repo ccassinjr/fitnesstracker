@@ -28,8 +28,8 @@ export function DailyLog({ database }: { database: Database }): ReactElement {
 
   const meals = onDay(database.meals, day);
   const totals = totalNutrition(meals);
-  const hasUncountedFood = meals.some((meal) =>
-    meal.foods.some((food) => food.nutrition === null),
+  const hasMillilitres = meals.some((meal) =>
+    meal.foods.some((food) => food.quantity.type === "volume"),
   );
 
   // Earliest first, the same order as meals.
@@ -82,10 +82,8 @@ export function DailyLog({ database }: { database: Database }): ReactElement {
             ))}
           </div>
         </div>
-        {hasUncountedFood && (
-          <p className="daily-log__note">
-            Foods in millilitres aren't included in these totals.
-          </p>
+        {hasMillilitres && (
+          <p className="daily-log__note">Foods in millilitres are estimates.</p>
         )}
       </div>
       <div className="daily-log__section">

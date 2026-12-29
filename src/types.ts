@@ -72,8 +72,7 @@ export type MealFoodEntry = {
   food: FoodId;
   name: string;
   quantity: PortionAmount;
-  // null means not available, because the amount is in millilitres.
-  nutrition: Nutrition | null;
+  nutrition: Nutrition;
 };
 
 export type MuscleGroup =

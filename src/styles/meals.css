@@ -100,10 +100,6 @@
   color: var(--muted);
 }
 
-.meal-form__food-item-volume-note {
-  font-style: italic;
-}
-
 .meal-form__totals {
   background: var(--surface-2);
   border: 1px solid var(--border);

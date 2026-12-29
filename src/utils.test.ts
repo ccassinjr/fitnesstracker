@@ -88,8 +88,36 @@ describe("nutritionFor", () => {
     });
   });
 
-  it("returns null for millilitres", () => {
-    expect(nutritionFor(oats, { type: "volume", milliliters: 200 })).toBeNull();
+  it("counts 200 ml of milk as 200 g", () => {
+    const milk: FoodItem = {
+      ...oats,
+      name: "Milk",
+      calories_per_100g: 50,
+      carbs: 4.75,
+      protein: 3.5,
+      fat: 1.75,
+    };
+    expect(nutritionFor(milk, { type: "volume", milliliters: 200 })).toEqual({
+      calories: 100,
+      carbs: 9.5,
+      protein: 7,
+      fat: 3.5,
+    });
+  });
+
+  // With 100 kcal per 100g, the calories are the same as the grams.
+  function gramsCounted(fat: number, milliliters: number): number {
+    const food: FoodItem = { ...oats, calories_per_100g: 100, fat };
+    return nutritionFor(food, { type: "volume", milliliters }).calories;
+  }
+
+  it("counts 15 ml of oil as 13.8 g", () => {
+    expect(gramsCounted(100, 15)).toBeCloseTo(13.8);
+  });
+
+  it("counts a food as oil from exactly 95 g of fat", () => {
+    expect(gramsCounted(95, 100)).toBeCloseTo(92);
+    expect(gramsCounted(94.9, 100)).toBeCloseTo(100);
   });
 });
 
@@ -110,7 +138,7 @@ describe("totalNutrition", () => {
     food: 3,
     name: "Milk",
     quantity: { type: "volume", milliliters: 200 },
-    nutrition: null,
+    nutrition: { calories: 100, carbs: 9.5, protein: 7, fat: 3.5 },
   };
 
   function mealWith(foods: Array<MealFoodEntry>): MealEntry {
@@ -135,10 +163,13 @@ describe("totalNutrition", () => {
     });
   });
 
-  it("skips foods in millilitres", () => {
-    expect(totalNutrition([mealWith([milk, rice]), mealWith([milk])])).toEqual(
-      rice.nutrition,
-    );
+  it("includes foods in millilitres", () => {
+    expect(totalNutrition([mealWith([milk, rice]), mealWith([milk])])).toEqual({
+      calories: 330,
+      carbs: 47,
+      protein: 16.5,
+      fat: 7.25,
+    });
   });
 });
 

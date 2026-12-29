@@ -6,7 +6,6 @@
 
 - Add a daily calorie goal that the user types in
 - Home: show calories eaten against the goal, with macro totals
-- Home: show a note when foods logged in millilitres aren't counted
 - Home: label the weight card when nothing is logged
 
 ## Polish
@@ -44,6 +43,7 @@
 - Home: use showDay for the date, so the format is only in one place
 - Meal foods: keep the amount on one line next to a long food name
 - Meal history: shorten "Remove meal" to "Remove", so the date and button fit on one line
+- Log meal form: write "Carbohydrates" in full and add a space before "g", to match the Log tab
 
 ## Later
 
@@ -52,3 +52,5 @@
 - Cardio sessions
 - Boxing rounds in sessions
 - Water intake
+- Food data: the build script drops foods with 0 carbs, protein or fat, so many oils and plain meats may be missing
+- Food data: some values are wrong, such as Organic Extra Virgin Olive Oil at 163 kcal
