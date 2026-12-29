@@ -20,13 +20,11 @@
 - Number fields: negatives, NaN, decimals, "Hiit"
 - Unsaved weight on Profile is lost on save
 - Cancel should fully undo food and profile edits
-- Food search misses good matches
 - Keyboard access, linked labels, bigger routine arrows
 - Profile capitals and unused code
 - Replace or remove xlsx (only used by scripts/build-food-data.mjs)
 - Remove Reset button before release
 - Remove foods by id instead of position, to match the new key.
-- Check whether search results should be sorted by score. This code calculates it and uses it to filter out weak matches, but I can't see it being used for sorting.
 - Edit routine: after a save, the reopened form shows the name as typed, not as saved, and the picker keeps its last choice
 - Edit exercise: after changing strength to cardio, the form remembers the old muscle group
 - Profile: after logging a weight and saving, Save changes is enabled on reopening with no changes
@@ -52,5 +50,4 @@
 - Cardio sessions
 - Boxing rounds in sessions
 - Water intake
-- Food data: the build script drops foods with 0 carbs, protein or fat, so many oils and plain meats may be missing
 - Food data: some values are wrong, such as Organic Extra Virgin Olive Oil at 163 kcal

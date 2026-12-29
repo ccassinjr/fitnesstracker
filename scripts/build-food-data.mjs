@@ -4,7 +4,7 @@
  *  2. Open Food Facts API — UK (≤10,000), Portugal (≤2,000), Switzerland (≤1,000)
  *
  * Output format per item: { food, "Caloric Value", Carbohydrates, Protein, Fat }
- * All values per 100 g. Items missing or zero for any of the four are dropped.
+ * All values per 100 g. Missing values and 0 kcal are dropped (API: any 0).
  * Deduplication by food name (case-insensitive); McCance entries take priority.
  */
 
@@ -35,14 +35,14 @@ function parseMcCanceVal(v) {
   if (v === undefined || v === null) return null;
   const s = String(v).trim();
   if (s === '' || s === 'N' || s === 'N/A' || s === '-') return null;
-  if (s === 'Tr') return 0; // trace — will fail the >0 filter
+  if (s === 'Tr') return 0; // trace counts as 0
   const n = parseFloat(s);
   return isNaN(n) ? null : n;
 }
 
 function round1(n) { return Math.round(n * 10) / 10; }
 
-// Returns null if any value is <= 0 after rounding, or kcal > 900 (kJ mixup guard)
+// Returns null if kcal is <= 0 or > 900 (kJ mixup guard), or a macro is negative
 function makeEntry(name, kcal, carbs, protein, fat) {
   const r = {
     food: toTitleCase(name.trim()),
@@ -52,7 +52,7 @@ function makeEntry(name, kcal, carbs, protein, fat) {
     Fat: round1(fat),
   };
   if (r['Caloric Value'] <= 0 || r['Caloric Value'] > 900) return null;
-  if (r.Carbohydrates <= 0 || r.Protein <= 0 || r.Fat <= 0) return null;
+  if (r.Carbohydrates < 0 || r.Protein < 0 || r.Fat < 0) return null;
   return r;
 }
 
@@ -77,9 +77,9 @@ function parseMcCance() {
     const fat     = parseMcCanceVal(row[10]); // Fat (g)
 
     if (!kcal    || kcal    <= 0) continue;
-    if (carbs   === null || carbs   <= 0) continue;
-    if (protein === null || protein <= 0) continue;
-    if (fat     === null || fat     <= 0) continue;
+    if (carbs   === null || carbs   < 0) continue;
+    if (protein === null || protein < 0) continue;
+    if (fat     === null || fat     < 0) continue;
 
     const entry = makeEntry(name, kcal, carbs, protein, fat);
     if (entry) results.push(entry);
@@ -93,7 +93,7 @@ function parseMcCance() {
 
 const OFF_BASE = 'https://world.openfoodfacts.org/cgi/search.pl';
 const PAGE_SIZE = 100; // API maximum
-const UA = 'FitnessTrackerApp/1.0 (c.cassinjunior@gmail.com)';
+const UA = 'FitnessTrackerApp/1.0 (https://github.com/ccassinjr/fitnesstracker)';
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
@@ -165,6 +165,8 @@ async function fetchCountry(countryTag, targetCount) {
 
       const entry = makeEntry(name, kcal, carbs, protein, fat);
       if (!entry) continue;
+      // Small values can round to 0. Drop those here too.
+      if (entry.Carbohydrates <= 0 || entry.Protein <= 0 || entry.Fat <= 0) continue;
       results.push(entry);
       added++;
     }

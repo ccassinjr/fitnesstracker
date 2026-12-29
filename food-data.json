@@ -70803,5 +70803,5836 @@
     "Carbohydrates": 7.1,
     "Protein": 2.3,
     "Fat": 3.6
+  },
+  {
+    "food": "Agar, Dried",
+    "Caloric Value": 16,
+    "Carbohydrates": 0,
+    "Protein": 1.3,
+    "Fat": 1.2
+  },
+  {
+    "food": "Agar, Dried, Soaked and Drained",
+    "Caloric Value": 2,
+    "Carbohydrates": 0,
+    "Protein": 0.2,
+    "Fat": 0.1
+  },
+  {
+    "food": "Anchovies, Canned in Oil, Drained",
+    "Caloric Value": 191,
+    "Carbohydrates": 0,
+    "Protein": 25.2,
+    "Fat": 10
+  },
+  {
+    "food": "Apple Juice, Clear, Ambient and Chilled",
+    "Caloric Value": 37,
+    "Carbohydrates": 9.7,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "Ayr, Raw",
+    "Caloric Value": 75,
+    "Carbohydrates": 0,
+    "Protein": 15.9,
+    "Fat": 1.3
+  },
+  {
+    "food": "Bacha, Raw",
+    "Caloric Value": 123,
+    "Carbohydrates": 0,
+    "Protein": 18.1,
+    "Fat": 5.6
+  },
+  {
+    "food": "Bacon Rashers, Back, Dry-cured, Grilled",
+    "Caloric Value": 257,
+    "Carbohydrates": 0,
+    "Protein": 28.4,
+    "Fat": 15.9
+  },
+  {
+    "food": "Bacon Rashers, Back, Dry-fried",
+    "Caloric Value": 295,
+    "Carbohydrates": 0,
+    "Protein": 24.2,
+    "Fat": 22
+  },
+  {
+    "food": "Bacon Rashers, Back, Fat Trimmed, Grilled",
+    "Caloric Value": 214,
+    "Carbohydrates": 0,
+    "Protein": 25.7,
+    "Fat": 12.3
+  },
+  {
+    "food": "Bacon Rashers, Back, Fat Trimmed, Raw",
+    "Caloric Value": 136,
+    "Carbohydrates": 0,
+    "Protein": 18.8,
+    "Fat": 6.7
+  },
+  {
+    "food": "Bacon Rashers, Back, Grilled",
+    "Caloric Value": 287,
+    "Carbohydrates": 0,
+    "Protein": 23.2,
+    "Fat": 21.6
+  },
+  {
+    "food": "Bacon Rashers, Back, Grilled Crispy",
+    "Caloric Value": 313,
+    "Carbohydrates": 0,
+    "Protein": 36,
+    "Fat": 18.8
+  },
+  {
+    "food": "Bacon Rashers, Back, Microwaved",
+    "Caloric Value": 307,
+    "Carbohydrates": 0,
+    "Protein": 24.2,
+    "Fat": 23.3
+  },
+  {
+    "food": "Bacon Rashers, Back, Raw",
+    "Caloric Value": 215,
+    "Carbohydrates": 0,
+    "Protein": 16.5,
+    "Fat": 16.5
+  },
+  {
+    "food": "Bacon Rashers, Back, Reduced Salt, Grilled",
+    "Caloric Value": 282,
+    "Carbohydrates": 0,
+    "Protein": 24.1,
+    "Fat": 20.6
+  },
+  {
+    "food": "Bacon Rashers, Back, Smoked, Grilled",
+    "Caloric Value": 293,
+    "Carbohydrates": 0,
+    "Protein": 23.4,
+    "Fat": 22.1
+  },
+  {
+    "food": "Bacon Rashers, Back, 'tendersweet', Grilled",
+    "Caloric Value": 213,
+    "Carbohydrates": 0,
+    "Protein": 26.4,
+    "Fat": 11.9
+  },
+  {
+    "food": "Bacon Rashers, Middle, Fried in Corn Oil",
+    "Caloric Value": 350,
+    "Carbohydrates": 0,
+    "Protein": 23.4,
+    "Fat": 28.5
+  },
+  {
+    "food": "Bacon Rashers, Middle, Grilled",
+    "Caloric Value": 307,
+    "Carbohydrates": 0,
+    "Protein": 24.8,
+    "Fat": 23.1
+  },
+  {
+    "food": "Bacon Rashers, Middle, Raw",
+    "Caloric Value": 241,
+    "Carbohydrates": 0,
+    "Protein": 15.2,
+    "Fat": 20
+  },
+  {
+    "food": "Bacon Rashers, Streaky, Fried in Corn Oil",
+    "Caloric Value": 335,
+    "Carbohydrates": 0,
+    "Protein": 23.8,
+    "Fat": 26.6
+  },
+  {
+    "food": "Bacon Rashers, Streaky, Grilled",
+    "Caloric Value": 337,
+    "Carbohydrates": 0,
+    "Protein": 23.8,
+    "Fat": 26.9
+  },
+  {
+    "food": "Bacon Rashers, Streaky, Raw",
+    "Caloric Value": 276,
+    "Carbohydrates": 0,
+    "Protein": 15.8,
+    "Fat": 23.6
+  },
+  {
+    "food": "Bacon, Fat Only, Average, Cooked",
+    "Caloric Value": 692,
+    "Carbohydrates": 0,
+    "Protein": 9.3,
+    "Fat": 72.8
+  },
+  {
+    "food": "Bacon, Fat Only, Average, Raw",
+    "Caloric Value": 747,
+    "Carbohydrates": 0,
+    "Protein": 4.8,
+    "Fat": 80.9
+  },
+  {
+    "food": "Baking Fat and Margarine (75-90% Fat), Hard Block",
+    "Caloric Value": 688,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 76.4
+  },
+  {
+    "food": "Bananas, Raw, Flesh Only, Weighed with Skin",
+    "Caloric Value": 51,
+    "Carbohydrates": 12.8,
+    "Protein": 0.8,
+    "Fat": 0
+  },
+  {
+    "food": "Barley Water, Diluted",
+    "Caloric Value": 18,
+    "Carbohydrates": 4.7,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "Barley Water, Undiluted",
+    "Caloric Value": 90,
+    "Carbohydrates": 23.7,
+    "Protein": 0.3,
+    "Fat": 0
+  },
+  {
+    "food": "Bass, Sea, Flesh Only, Baked",
+    "Caloric Value": 154,
+    "Carbohydrates": 0,
+    "Protein": 23.2,
+    "Fat": 6.8
+  },
+  {
+    "food": "Bass, Sea, Flesh Only, Baked, Weighed with Bones and Skin",
+    "Caloric Value": 137,
+    "Carbohydrates": 0,
+    "Protein": 20.6,
+    "Fat": 6.1
+  },
+  {
+    "food": "Bass, Sea, Flesh Only, Raw",
+    "Caloric Value": 168,
+    "Carbohydrates": 0,
+    "Protein": 20,
+    "Fat": 9.8
+  },
+  {
+    "food": "Bass, Sea, Flesh Only, Raw, Weighed with Bones and Skin",
+    "Caloric Value": 144,
+    "Carbohydrates": 0,
+    "Protein": 17.2,
+    "Fat": 8.4
+  },
+  {
+    "food": "Beef, Braising Steak, Braised, Lean and Fat",
+    "Caloric Value": 246,
+    "Carbohydrates": 0,
+    "Protein": 32.9,
+    "Fat": 12.7
+  },
+  {
+    "food": "Beef, Braising Steak, Braised, Lean Only",
+    "Caloric Value": 225,
+    "Carbohydrates": 0,
+    "Protein": 34.4,
+    "Fat": 9.7
+  },
+  {
+    "food": "Beef, Braising Steak, Raw, Lean",
+    "Caloric Value": 139,
+    "Carbohydrates": 0,
+    "Protein": 21.8,
+    "Fat": 5.7
+  },
+  {
+    "food": "Beef, Braising Steak, Raw, Lean and Fat",
+    "Caloric Value": 160,
+    "Carbohydrates": 0,
+    "Protein": 20.7,
+    "Fat": 8.6
+  },
+  {
+    "food": "Beef, Braising Steak, Slow Cooked, Lean",
+    "Caloric Value": 197,
+    "Carbohydrates": 0,
+    "Protein": 31.4,
+    "Fat": 7.9
+  },
+  {
+    "food": "Beef, Braising Steak, Slow Cooked, Lean and Fat",
+    "Caloric Value": 217,
+    "Carbohydrates": 0,
+    "Protein": 29,
+    "Fat": 11.2
+  },
+  {
+    "food": "Beef, Brisket, Boiled, Lean",
+    "Caloric Value": 225,
+    "Carbohydrates": 0,
+    "Protein": 31.4,
+    "Fat": 11
+  },
+  {
+    "food": "Beef, Brisket, Boiled, Lean and Fat",
+    "Caloric Value": 268,
+    "Carbohydrates": 0,
+    "Protein": 27.8,
+    "Fat": 17.4
+  },
+  {
+    "food": "Beef, Brisket, Raw, Lean",
+    "Caloric Value": 139,
+    "Carbohydrates": 0,
+    "Protein": 21.1,
+    "Fat": 6.1
+  },
+  {
+    "food": "Beef, Brisket, Raw, Lean and Fat",
+    "Caloric Value": 218,
+    "Carbohydrates": 0,
+    "Protein": 18.4,
+    "Fat": 16
+  },
+  {
+    "food": "Beef, Fat, Average, Cooked",
+    "Caloric Value": 533,
+    "Carbohydrates": 0,
+    "Protein": 15.5,
+    "Fat": 52.3
+  },
+  {
+    "food": "Beef, Fat, Average, Raw",
+    "Caloric Value": 558,
+    "Carbohydrates": 0,
+    "Protein": 18.9,
+    "Fat": 53.6
+  },
+  {
+    "food": "Beef, Fat, Average, Raw, Extra Trimmed",
+    "Caloric Value": 677,
+    "Carbohydrates": 0,
+    "Protein": 6.8,
+    "Fat": 72.2
+  },
+  {
+    "food": "Beef, Fillet Steak, Fried in Corn Oil, Lean",
+    "Caloric Value": 184,
+    "Carbohydrates": 0,
+    "Protein": 28.2,
+    "Fat": 7.9
+  },
+  {
+    "food": "Beef, Fillet Steak, Fried in Corn Oil, Lean and Fat",
+    "Caloric Value": 192,
+    "Carbohydrates": 0,
+    "Protein": 28,
+    "Fat": 8.9
+  },
+  {
+    "food": "Beef, Fillet Steak, From Steakhouse, Lean",
+    "Caloric Value": 178,
+    "Carbohydrates": 0,
+    "Protein": 28.7,
+    "Fat": 7
+  },
+  {
+    "food": "Beef, Fillet Steak, From Steakhouse, Lean and Fat",
+    "Caloric Value": 184,
+    "Carbohydrates": 0,
+    "Protein": 28.5,
+    "Fat": 7.8
+  },
+  {
+    "food": "Beef, Fillet Steak, Grilled, Lean",
+    "Caloric Value": 188,
+    "Carbohydrates": 0,
+    "Protein": 29.1,
+    "Fat": 8
+  },
+  {
+    "food": "Beef, Fillet Steak, Grilled, Lean and Fat",
+    "Caloric Value": 200,
+    "Carbohydrates": 0,
+    "Protein": 28.7,
+    "Fat": 9.5
+  },
+  {
+    "food": "Beef, Fillet Steak, Raw, Lean",
+    "Caloric Value": 140,
+    "Carbohydrates": 0,
+    "Protein": 21.2,
+    "Fat": 6.1
+  },
+  {
+    "food": "Beef, Fillet Steak, Raw, Lean and Fat",
+    "Caloric Value": 155,
+    "Carbohydrates": 0,
+    "Protein": 20.9,
+    "Fat": 7.9
+  },
+  {
+    "food": "Beef, Flank, Pot-roasted, Lean",
+    "Caloric Value": 253,
+    "Carbohydrates": 0,
+    "Protein": 31.8,
+    "Fat": 14
+  },
+  {
+    "food": "Beef, Flank, Pot-roasted, Lean and Fat",
+    "Caloric Value": 309,
+    "Carbohydrates": 0,
+    "Protein": 27.1,
+    "Fat": 22.3
+  },
+  {
+    "food": "Beef, Flank, Raw, Lean",
+    "Caloric Value": 175,
+    "Carbohydrates": 0,
+    "Protein": 22.7,
+    "Fat": 9.3
+  },
+  {
+    "food": "Beef, Flank, Raw, Lean and Fat",
+    "Caloric Value": 266,
+    "Carbohydrates": 0,
+    "Protein": 19.7,
+    "Fat": 20.8
+  },
+  {
+    "food": "Beef, Fore-rib/rib-roast, Microwaved, Lean",
+    "Caloric Value": 243,
+    "Carbohydrates": 0,
+    "Protein": 35,
+    "Fat": 11.4
+  },
+  {
+    "food": "Beef, Fore-rib/rib-roast, Microwaved, Lean and Fat",
+    "Caloric Value": 306,
+    "Carbohydrates": 0,
+    "Protein": 30.4,
+    "Fat": 20.5
+  },
+  {
+    "food": "Beef, Fore-rib/rib-roast, Microwaved, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 254,
+    "Carbohydrates": 0,
+    "Protein": 25.2,
+    "Fat": 17
+  },
+  {
+    "food": "Beef, Fore-rib/rib-roast, Raw, Lean",
+    "Caloric Value": 145,
+    "Carbohydrates": 0,
+    "Protein": 21.5,
+    "Fat": 6.5
+  },
+  {
+    "food": "Beef, Fore-rib/rib-roast, Raw, Lean and Fat",
+    "Caloric Value": 253,
+    "Carbohydrates": 0,
+    "Protein": 18.8,
+    "Fat": 19.8
+  },
+  {
+    "food": "Beef, Fore-rib/rib-roast, Roasted, Lean",
+    "Caloric Value": 236,
+    "Carbohydrates": 0,
+    "Protein": 33.3,
+    "Fat": 11.4
+  },
+  {
+    "food": "Beef, Fore-rib/rib-roast, Roasted, Lean and Fat",
+    "Caloric Value": 300,
+    "Carbohydrates": 0,
+    "Protein": 29.1,
+    "Fat": 20.4
+  },
+  {
+    "food": "Beef, Fore-rib/rib-roast, Roasted, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 252,
+    "Carbohydrates": 0,
+    "Protein": 24.4,
+    "Fat": 17.1
+  },
+  {
+    "food": "Beef, Lean, Average, Raw",
+    "Caloric Value": 129,
+    "Carbohydrates": 0,
+    "Protein": 22.5,
+    "Fat": 4.3
+  },
+  {
+    "food": "Beef, Lean, Average, Raw, Extra Trimmed",
+    "Caloric Value": 132,
+    "Carbohydrates": 0,
+    "Protein": 21.6,
+    "Fat": 5.1
+  },
+  {
+    "food": "Beef, Mince Patties, Barbecued",
+    "Caloric Value": 264,
+    "Carbohydrates": 0,
+    "Protein": 29.6,
+    "Fat": 16.2
+  },
+  {
+    "food": "Beef, Mince, Extra Lean, Stewed",
+    "Caloric Value": 137,
+    "Carbohydrates": 0,
+    "Protein": 24.7,
+    "Fat": 4.2
+  },
+  {
+    "food": "Beef, Mince, Frozen, Stewed",
+    "Caloric Value": 204,
+    "Carbohydrates": 0,
+    "Protein": 19.3,
+    "Fat": 14.1
+  },
+  {
+    "food": "Beef, Mince, Microwaved",
+    "Caloric Value": 263,
+    "Carbohydrates": 0,
+    "Protein": 26.4,
+    "Fat": 17.5
+  },
+  {
+    "food": "Beef, Mince, Raw",
+    "Caloric Value": 225,
+    "Carbohydrates": 0,
+    "Protein": 19.7,
+    "Fat": 16.2
+  },
+  {
+    "food": "Beef, Mince, Raw, Extra Lean",
+    "Caloric Value": 130,
+    "Carbohydrates": 0,
+    "Protein": 21.9,
+    "Fat": 4.2
+  },
+  {
+    "food": "Beef, Rump Steak, Barbecued, Lean",
+    "Caloric Value": 176,
+    "Carbohydrates": 0,
+    "Protein": 31.2,
+    "Fat": 5.7
+  },
+  {
+    "food": "Beef, Rump Steak, Barbecued, Lean and Fat",
+    "Caloric Value": 203,
+    "Carbohydrates": 0,
+    "Protein": 29.5,
+    "Fat": 9.4
+  },
+  {
+    "food": "Beef, Rump Steak, Fried in Corn Oil, Lean and Fat",
+    "Caloric Value": 228,
+    "Carbohydrates": 0,
+    "Protein": 28.4,
+    "Fat": 12.7
+  },
+  {
+    "food": "Beef, Rump Steak, Fried in Corn Oil, Lean Only",
+    "Caloric Value": 183,
+    "Carbohydrates": 0,
+    "Protein": 30.9,
+    "Fat": 6.6
+  },
+  {
+    "food": "Beef, Rump Steak, From Steakhouse, Lean and Fat",
+    "Caloric Value": 213,
+    "Carbohydrates": 0,
+    "Protein": 27.5,
+    "Fat": 11.4
+  },
+  {
+    "food": "Beef, Rump Steak, From Steakhouse, Lean Only",
+    "Caloric Value": 162,
+    "Carbohydrates": 0,
+    "Protein": 29.8,
+    "Fat": 4.7
+  },
+  {
+    "food": "Beef, Rump Steak, Grilled, Lean Only",
+    "Caloric Value": 177,
+    "Carbohydrates": 0,
+    "Protein": 31,
+    "Fat": 5.9
+  },
+  {
+    "food": "Beef, Rump Steak, Raw, Lean",
+    "Caloric Value": 125,
+    "Carbohydrates": 0,
+    "Protein": 22,
+    "Fat": 4.1
+  },
+  {
+    "food": "Beef, Rump Steak, Raw, Lean and Fat",
+    "Caloric Value": 174,
+    "Carbohydrates": 0,
+    "Protein": 20.7,
+    "Fat": 10.1
+  },
+  {
+    "food": "Beef, Rump Steak, Strips, Stir-fried in Corn Oil, Lean",
+    "Caloric Value": 208,
+    "Carbohydrates": 0,
+    "Protein": 32.3,
+    "Fat": 8.8
+  },
+  {
+    "food": "Beef, Rump Steak, Strips, Stir-fried in Corn Oil, Lean and Fat",
+    "Caloric Value": 248,
+    "Carbohydrates": 0,
+    "Protein": 29.7,
+    "Fat": 14.4
+  },
+  {
+    "food": "Beef, Silverside, Pot-roasted, Lean",
+    "Caloric Value": 193,
+    "Carbohydrates": 0,
+    "Protein": 34,
+    "Fat": 6.3
+  },
+  {
+    "food": "Beef, Silverside, Pot-roasted, Lean and Fat",
+    "Caloric Value": 247,
+    "Carbohydrates": 0,
+    "Protein": 31,
+    "Fat": 13.7
+  },
+  {
+    "food": "Beef, Silverside, Raw, Lean",
+    "Caloric Value": 134,
+    "Carbohydrates": 0,
+    "Protein": 23.8,
+    "Fat": 4.3
+  },
+  {
+    "food": "Beef, Silverside, Raw, Lean and Fat",
+    "Caloric Value": 215,
+    "Carbohydrates": 0,
+    "Protein": 20.4,
+    "Fat": 14.8
+  },
+  {
+    "food": "Beef, Silverside, Salted, Boiled, Lean",
+    "Caloric Value": 184,
+    "Carbohydrates": 0,
+    "Protein": 30.4,
+    "Fat": 6.9
+  },
+  {
+    "food": "Beef, Silverside, Salted, Boiled, Lean and Fat",
+    "Caloric Value": 224,
+    "Carbohydrates": 0,
+    "Protein": 27.9,
+    "Fat": 12.5
+  },
+  {
+    "food": "Beef, Silverside, Salted, Raw, Lean",
+    "Caloric Value": 140,
+    "Carbohydrates": 0,
+    "Protein": 19.2,
+    "Fat": 7
+  },
+  {
+    "food": "Beef, Silverside, Salted, Raw, Lean and Fat",
+    "Caloric Value": 227,
+    "Carbohydrates": 0,
+    "Protein": 16.3,
+    "Fat": 18
+  },
+  {
+    "food": "Beef, Sirloin Joint, Roasted, Lean",
+    "Caloric Value": 188,
+    "Carbohydrates": 0,
+    "Protein": 32.4,
+    "Fat": 6.5
+  },
+  {
+    "food": "Beef, Sirloin Joint, Roasted, Lean and Fat",
+    "Caloric Value": 233,
+    "Carbohydrates": 0,
+    "Protein": 29.8,
+    "Fat": 12.6
+  },
+  {
+    "food": "Beef, Sirloin Steak, Fried in Corn Oil, Lean",
+    "Caloric Value": 189,
+    "Carbohydrates": 0,
+    "Protein": 28.8,
+    "Fat": 8.2
+  },
+  {
+    "food": "Beef, Sirloin Steak, Fried in Corn Oil, Lean and Fat",
+    "Caloric Value": 233,
+    "Carbohydrates": 0,
+    "Protein": 26.8,
+    "Fat": 14
+  },
+  {
+    "food": "Beef, Sirloin Steak, From Steakhouse, Lean",
+    "Caloric Value": 172,
+    "Carbohydrates": 0,
+    "Protein": 31.5,
+    "Fat": 5.1
+  },
+  {
+    "food": "Beef, Sirloin Steak, From Steakhouse, Lean and Fat",
+    "Caloric Value": 215,
+    "Carbohydrates": 0,
+    "Protein": 29.6,
+    "Fat": 10.7
+  },
+  {
+    "food": "Beef, Sirloin Steak, Grilled Medium-rare, Lean",
+    "Caloric Value": 176,
+    "Carbohydrates": 0,
+    "Protein": 26.6,
+    "Fat": 7.7
+  },
+  {
+    "food": "Beef, Sirloin Steak, Grilled Medium-rare, Lean and Fat",
+    "Caloric Value": 213,
+    "Carbohydrates": 0,
+    "Protein": 24.8,
+    "Fat": 12.6
+  },
+  {
+    "food": "Beef, Sirloin Steak, Grilled Rare, Lean",
+    "Caloric Value": 166,
+    "Carbohydrates": 0,
+    "Protein": 26.4,
+    "Fat": 6.7
+  },
+  {
+    "food": "Beef, Sirloin Steak, Grilled Rare, Lean and Fat",
+    "Caloric Value": 216,
+    "Carbohydrates": 0,
+    "Protein": 25.1,
+    "Fat": 12.8
+  },
+  {
+    "food": "Beef, Sirloin Steak, Grilled Well-done, Lean",
+    "Caloric Value": 225,
+    "Carbohydrates": 0,
+    "Protein": 33.9,
+    "Fat": 9.9
+  },
+  {
+    "food": "Beef, Sirloin Steak, Grilled Well-done, Lean and Fat",
+    "Caloric Value": 257,
+    "Carbohydrates": 0,
+    "Protein": 31.8,
+    "Fat": 14.4
+  },
+  {
+    "food": "Beef, Sirloin Steak, Raw, Lean",
+    "Caloric Value": 135,
+    "Carbohydrates": 0,
+    "Protein": 23.5,
+    "Fat": 4.5
+  },
+  {
+    "food": "Beef, Sirloin Steak, Raw, Lean and Fat",
+    "Caloric Value": 201,
+    "Carbohydrates": 0,
+    "Protein": 21.6,
+    "Fat": 12.7
+  },
+  {
+    "food": "Beef, Stewing Steak, Frozen, Stewed, Lean",
+    "Caloric Value": 195,
+    "Carbohydrates": 0,
+    "Protein": 29.7,
+    "Fat": 8.5
+  },
+  {
+    "food": "Beef, Stewing Steak, Frozen, Stewed, Lean and Fat",
+    "Caloric Value": 212,
+    "Carbohydrates": 0,
+    "Protein": 26.9,
+    "Fat": 11.6
+  },
+  {
+    "food": "Beef, Stewing Steak, Pressure Cooked, Lean",
+    "Caloric Value": 199,
+    "Carbohydrates": 0,
+    "Protein": 35.1,
+    "Fat": 6.5
+  },
+  {
+    "food": "Beef, Stewing Steak, Pressure Cooked, Lean and Fat",
+    "Caloric Value": 217,
+    "Carbohydrates": 0,
+    "Protein": 34,
+    "Fat": 9
+  },
+  {
+    "food": "Beef, Stewing Steak, Raw, Lean",
+    "Caloric Value": 122,
+    "Carbohydrates": 0,
+    "Protein": 22.6,
+    "Fat": 3.5
+  },
+  {
+    "food": "Beef, Stewing Steak, Raw, Lean and Fat",
+    "Caloric Value": 146,
+    "Carbohydrates": 0,
+    "Protein": 22.1,
+    "Fat": 6.4
+  },
+  {
+    "food": "Beef, Stewing Steak, Stewed, Lean",
+    "Caloric Value": 185,
+    "Carbohydrates": 0,
+    "Protein": 32,
+    "Fat": 6.3
+  },
+  {
+    "food": "Beef, Stewing Steak, Stewed, Lean and Fat",
+    "Caloric Value": 203,
+    "Carbohydrates": 0,
+    "Protein": 29.2,
+    "Fat": 9.6
+  },
+  {
+    "food": "Beef, Topside, Microwaved, Lean",
+    "Caloric Value": 181,
+    "Carbohydrates": 0,
+    "Protein": 35,
+    "Fat": 4.6
+  },
+  {
+    "food": "Beef, Topside, Microwaved, Lean and Fat",
+    "Caloric Value": 228,
+    "Carbohydrates": 0,
+    "Protein": 32.1,
+    "Fat": 11.1
+  },
+  {
+    "food": "Beef, Topside, Raw, Lean",
+    "Caloric Value": 116,
+    "Carbohydrates": 0,
+    "Protein": 23,
+    "Fat": 2.7
+  },
+  {
+    "food": "Beef, Topside, Raw, Lean and Fat",
+    "Caloric Value": 198,
+    "Carbohydrates": 0,
+    "Protein": 20.4,
+    "Fat": 12.9
+  },
+  {
+    "food": "Beef, Topside, Roasted Medium-rare, Lean",
+    "Caloric Value": 175,
+    "Carbohydrates": 0,
+    "Protein": 32.2,
+    "Fat": 5.1
+  },
+  {
+    "food": "Beef, Topside, Roasted Medium-rare, Lean and Fat",
+    "Caloric Value": 222,
+    "Carbohydrates": 0,
+    "Protein": 29.9,
+    "Fat": 11.4
+  },
+  {
+    "food": "Beef, Topside, Roasted Well-done, Lean",
+    "Caloric Value": 202,
+    "Carbohydrates": 0,
+    "Protein": 36.2,
+    "Fat": 6.3
+  },
+  {
+    "food": "Beef, Topside, Roasted Well-done, Lean and Fat",
+    "Caloric Value": 244,
+    "Carbohydrates": 0,
+    "Protein": 32.8,
+    "Fat": 12.5
+  },
+  {
+    "food": "Beer, Bitter, Average (<4% Abv)",
+    "Caloric Value": 30,
+    "Carbohydrates": 2.2,
+    "Protein": 0.3,
+    "Fat": 0
+  },
+  {
+    "food": "Beer, Bitter, Best, Premium",
+    "Caloric Value": 33,
+    "Carbohydrates": 2.2,
+    "Protein": 0.3,
+    "Fat": 0
+  },
+  {
+    "food": "Beer, Bitter, Strong (>5% Abv)",
+    "Caloric Value": 42,
+    "Carbohydrates": 2.2,
+    "Protein": 0.3,
+    "Fat": 0
+  },
+  {
+    "food": "Bele, Raw",
+    "Caloric Value": 67,
+    "Carbohydrates": 0,
+    "Protein": 15.3,
+    "Fat": 0.7
+  },
+  {
+    "food": "Blackcurrant Juice Drink/squash, Diluted",
+    "Caloric Value": 27,
+    "Carbohydrates": 7.2,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Blackcurrant Juice Drink/squash, Undiluted",
+    "Caloric Value": 204,
+    "Carbohydrates": 54.2,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "Blackcurrants, Raw",
+    "Caloric Value": 28,
+    "Carbohydrates": 6.6,
+    "Protein": 0.9,
+    "Fat": 0
+  },
+  {
+    "food": "Blackcurrants, Stewed with Sugar",
+    "Caloric Value": 58,
+    "Carbohydrates": 15,
+    "Protein": 0.7,
+    "Fat": 0
+  },
+  {
+    "food": "Blackcurrants, Stewed Without Sugar",
+    "Caloric Value": 24,
+    "Carbohydrates": 5.6,
+    "Protein": 0.8,
+    "Fat": 0
+  },
+  {
+    "food": "Bloater, Flesh Only, Grilled",
+    "Caloric Value": 251,
+    "Carbohydrates": 0,
+    "Protein": 23.5,
+    "Fat": 17.4
+  },
+  {
+    "food": "Bloater, Flesh Only, Grilled, Weighed with Bones and Skin",
+    "Caloric Value": 163,
+    "Carbohydrates": 0,
+    "Protein": 15.3,
+    "Fat": 11.3
+  },
+  {
+    "food": "Boal, Raw",
+    "Caloric Value": 86,
+    "Carbohydrates": 0,
+    "Protein": 15.4,
+    "Fat": 2.7
+  },
+  {
+    "food": "Bombay Duck",
+    "Caloric Value": 283,
+    "Carbohydrates": 0,
+    "Protein": 61.7,
+    "Fat": 4
+  },
+  {
+    "food": "Brain, Lamb, Boiled",
+    "Caloric Value": 126,
+    "Carbohydrates": 0,
+    "Protein": 11.6,
+    "Fat": 8.8
+  },
+  {
+    "food": "Brawn",
+    "Caloric Value": 153,
+    "Carbohydrates": 0,
+    "Protein": 12.4,
+    "Fat": 11.5
+  },
+  {
+    "food": "Bream, Sea, Raw",
+    "Caloric Value": 96,
+    "Carbohydrates": 0,
+    "Protein": 17.5,
+    "Fat": 2.9
+  },
+  {
+    "food": "Butteroil, Unsalted",
+    "Caloric Value": 896,
+    "Carbohydrates": 0,
+    "Protein": 0.6,
+    "Fat": 99.3
+  },
+  {
+    "food": "Carp, Raw",
+    "Caloric Value": 112,
+    "Carbohydrates": 0,
+    "Protein": 17.5,
+    "Fat": 4.7
+  },
+  {
+    "food": "Catfish, Flesh Only, Steamed",
+    "Caloric Value": 119,
+    "Carbohydrates": 0,
+    "Protein": 21.4,
+    "Fat": 3.7
+  },
+  {
+    "food": "Catfish, Flesh Only, Steamed, Weighed with Bones",
+    "Caloric Value": 101,
+    "Carbohydrates": 0,
+    "Protein": 18.2,
+    "Fat": 3.1
+  },
+  {
+    "food": "Catfish, Raw",
+    "Caloric Value": 96,
+    "Carbohydrates": 0,
+    "Protein": 17.6,
+    "Fat": 2.8
+  },
+  {
+    "food": "Caviare, Bottled in Brine, Drained",
+    "Caloric Value": 92,
+    "Carbohydrates": 0,
+    "Protein": 10.9,
+    "Fat": 5.4
+  },
+  {
+    "food": "Cheese, Brie, with Outer Rind Removed",
+    "Caloric Value": 343,
+    "Carbohydrates": 0,
+    "Protein": 20.3,
+    "Fat": 29.1
+  },
+  {
+    "food": "Cheese, Camembert",
+    "Caloric Value": 290,
+    "Carbohydrates": 0,
+    "Protein": 21.5,
+    "Fat": 22.7
+  },
+  {
+    "food": "Cheese, Cheddar Type, Half Fat",
+    "Caloric Value": 273,
+    "Carbohydrates": 0,
+    "Protein": 32.7,
+    "Fat": 15.8
+  },
+  {
+    "food": "Cheese, Danish Blue",
+    "Caloric Value": 342,
+    "Carbohydrates": 0,
+    "Protein": 20.5,
+    "Fat": 28.9
+  },
+  {
+    "food": "Cheese, Dolcelatte, Rind Removed",
+    "Caloric Value": 394,
+    "Carbohydrates": 0,
+    "Protein": 18,
+    "Fat": 35.8
+  },
+  {
+    "food": "Cheese, Edam",
+    "Caloric Value": 341,
+    "Carbohydrates": 0,
+    "Protein": 26.7,
+    "Fat": 26
+  },
+  {
+    "food": "Cheese, Emmental",
+    "Caloric Value": 399,
+    "Carbohydrates": 0,
+    "Protein": 30.2,
+    "Fat": 30.9
+  },
+  {
+    "food": "Cheese, Gouda",
+    "Caloric Value": 377,
+    "Carbohydrates": 0,
+    "Protein": 25.3,
+    "Fat": 30.6
+  },
+  {
+    "food": "Cheese, Gruyere",
+    "Caloric Value": 409,
+    "Carbohydrates": 0,
+    "Protein": 27.2,
+    "Fat": 33.3
+  },
+  {
+    "food": "Cheese, Mozzarella, Fresh",
+    "Caloric Value": 257,
+    "Carbohydrates": 0,
+    "Protein": 18.6,
+    "Fat": 20.3
+  },
+  {
+    "food": "Cheese, Port Salut, St Paulin Type",
+    "Caloric Value": 333,
+    "Carbohydrates": 0,
+    "Protein": 25.5,
+    "Fat": 25.7
+  },
+  {
+    "food": "Cheese, Quark",
+    "Caloric Value": 74,
+    "Carbohydrates": 4,
+    "Protein": 14.6,
+    "Fat": 0
+  },
+  {
+    "food": "Cheese, Red Windsor",
+    "Caloric Value": 401,
+    "Carbohydrates": 0,
+    "Protein": 24.4,
+    "Fat": 33.7
+  },
+  {
+    "food": "Cheese, Roquefort",
+    "Caloric Value": 375,
+    "Carbohydrates": 0,
+    "Protein": 19.7,
+    "Fat": 32.9
+  },
+  {
+    "food": "Cherries, Glace",
+    "Caloric Value": 294,
+    "Carbohydrates": 78.1,
+    "Protein": 0.4,
+    "Fat": 0
+  },
+  {
+    "food": "Chicken, Breast, Casseroled, Meat and Skin",
+    "Caloric Value": 184,
+    "Carbohydrates": 0,
+    "Protein": 26.9,
+    "Fat": 8.5
+  },
+  {
+    "food": "Chicken, Breast, Casseroled, Meat and Skin, Weighed with Bone",
+    "Caloric Value": 165,
+    "Carbohydrates": 0,
+    "Protein": 24.2,
+    "Fat": 7.6
+  },
+  {
+    "food": "Chicken, Breast, Casseroled, Meat Only",
+    "Caloric Value": 160,
+    "Carbohydrates": 0,
+    "Protein": 28.4,
+    "Fat": 5.2
+  },
+  {
+    "food": "Chicken, Breast, Grilled with Skin, Meat Only",
+    "Caloric Value": 147,
+    "Carbohydrates": 0,
+    "Protein": 29.8,
+    "Fat": 3.1
+  },
+  {
+    "food": "Chicken, Breast, Grilled Without Skin, Meat Only",
+    "Caloric Value": 148,
+    "Carbohydrates": 0,
+    "Protein": 32,
+    "Fat": 2.2
+  },
+  {
+    "food": "Chicken, Breast, Grilled, Meat and Skin",
+    "Caloric Value": 173,
+    "Carbohydrates": 0,
+    "Protein": 28.9,
+    "Fat": 6.4
+  },
+  {
+    "food": "Chicken, Breast, Strips, Stir-fried in Corn Oil",
+    "Caloric Value": 161,
+    "Carbohydrates": 0,
+    "Protein": 29.7,
+    "Fat": 4.6
+  },
+  {
+    "food": "Chicken, Corn-fed, Raw, Dark Meat Only",
+    "Caloric Value": 143,
+    "Carbohydrates": 0,
+    "Protein": 19.5,
+    "Fat": 7.2
+  },
+  {
+    "food": "Chicken, Corn-fed, Raw, Light Meat Only",
+    "Caloric Value": 118,
+    "Carbohydrates": 0,
+    "Protein": 23,
+    "Fat": 2.8
+  },
+  {
+    "food": "Chicken, Corn-fed, Raw, Meat Only",
+    "Caloric Value": 129,
+    "Carbohydrates": 0,
+    "Protein": 21.4,
+    "Fat": 4.8
+  },
+  {
+    "food": "Chicken, Corn-fed, Raw, Skin Only",
+    "Caloric Value": 514,
+    "Carbohydrates": 0,
+    "Protein": 10.1,
+    "Fat": 52.7
+  },
+  {
+    "food": "Chicken, Corn-fed, Roasted, Dark Meat Only",
+    "Caloric Value": 185,
+    "Carbohydrates": 0,
+    "Protein": 24,
+    "Fat": 9.8
+  },
+  {
+    "food": "Chicken, Corn-fed, Roasted, Light Meat Only",
+    "Caloric Value": 141,
+    "Carbohydrates": 0,
+    "Protein": 25.8,
+    "Fat": 4.2
+  },
+  {
+    "food": "Chicken, Corn-fed, Roasted, Meat Only",
+    "Caloric Value": 164,
+    "Carbohydrates": 0,
+    "Protein": 24.9,
+    "Fat": 7.2
+  },
+  {
+    "food": "Chicken, Dark Meat, Raw",
+    "Caloric Value": 109,
+    "Carbohydrates": 0,
+    "Protein": 20.9,
+    "Fat": 2.8
+  },
+  {
+    "food": "Chicken, Dark Meat, Roasted",
+    "Caloric Value": 196,
+    "Carbohydrates": 0,
+    "Protein": 24.4,
+    "Fat": 10.9
+  },
+  {
+    "food": "Chicken, Drumsticks, Casseroled, Meat and Skin",
+    "Caloric Value": 217,
+    "Carbohydrates": 0,
+    "Protein": 22.3,
+    "Fat": 14.2
+  },
+  {
+    "food": "Chicken, Drumsticks, Casseroled, Meat and Skin, Weighed with Bone",
+    "Caloric Value": 141,
+    "Carbohydrates": 0,
+    "Protein": 14.5,
+    "Fat": 9.2
+  },
+  {
+    "food": "Chicken, Drumsticks, Casseroled, Meat Only",
+    "Caloric Value": 185,
+    "Carbohydrates": 0,
+    "Protein": 24.3,
+    "Fat": 9.7
+  },
+  {
+    "food": "Chicken, Drumsticks, Roasted, Meat and Skin",
+    "Caloric Value": 185,
+    "Carbohydrates": 0,
+    "Protein": 25.8,
+    "Fat": 9.1
+  },
+  {
+    "food": "Chicken, Drumsticks, Roasted, Meat and Skin, Weighed with Bone",
+    "Caloric Value": 116,
+    "Carbohydrates": 0,
+    "Protein": 16.2,
+    "Fat": 5.7
+  },
+  {
+    "food": "Chicken, Drumsticks, Roasted, Meat Only",
+    "Caloric Value": 152,
+    "Carbohydrates": 0,
+    "Protein": 26.6,
+    "Fat": 5.1
+  },
+  {
+    "food": "Chicken, Leg Quarter, Casseroled, Meat and Skin",
+    "Caloric Value": 217,
+    "Carbohydrates": 0,
+    "Protein": 22.9,
+    "Fat": 13.9
+  },
+  {
+    "food": "Chicken, Leg Quarter, Casseroled, Meat and Skin, Weighed with Bone",
+    "Caloric Value": 137,
+    "Carbohydrates": 0,
+    "Protein": 14.4,
+    "Fat": 8.8
+  },
+  {
+    "food": "Chicken, Leg Quarter, Casseroled, Meat Only",
+    "Caloric Value": 176,
+    "Carbohydrates": 0,
+    "Protein": 25,
+    "Fat": 8.4
+  },
+  {
+    "food": "Chicken, Leg Quarter, Raw, Meat and Skin",
+    "Caloric Value": 193,
+    "Carbohydrates": 0,
+    "Protein": 18.3,
+    "Fat": 13.3
+  },
+  {
+    "food": "Chicken, Leg Quarter, Raw, Meat and Skin, Weighed with Bone",
+    "Caloric Value": 133,
+    "Carbohydrates": 0,
+    "Protein": 12.6,
+    "Fat": 9.2
+  },
+  {
+    "food": "Chicken, Leg Quarter, Roasted, Meat and Skin",
+    "Caloric Value": 236,
+    "Carbohydrates": 0,
+    "Protein": 20.9,
+    "Fat": 16.9
+  },
+  {
+    "food": "Chicken, Leg Quarter, Roasted, Meat and Skin, Weighed with Bone",
+    "Caloric Value": 120,
+    "Carbohydrates": 0,
+    "Protein": 10.7,
+    "Fat": 8.6
+  },
+  {
+    "food": "Chicken, Light Meat, Raw",
+    "Caloric Value": 106,
+    "Carbohydrates": 0,
+    "Protein": 24,
+    "Fat": 1.1
+  },
+  {
+    "food": "Chicken, Light Meat, Roasted",
+    "Caloric Value": 153,
+    "Carbohydrates": 0,
+    "Protein": 30.2,
+    "Fat": 3.6
+  },
+  {
+    "food": "Chicken, Meat, Average, Raw",
+    "Caloric Value": 108,
+    "Carbohydrates": 0,
+    "Protein": 22.3,
+    "Fat": 2.1
+  },
+  {
+    "food": "Chicken, Meat, Average, Roasted",
+    "Caloric Value": 177,
+    "Carbohydrates": 0,
+    "Protein": 27.3,
+    "Fat": 7.5
+  },
+  {
+    "food": "Chicken, Portions, Not Coated, Deep-fried, Meat and Skin",
+    "Caloric Value": 259,
+    "Carbohydrates": 0,
+    "Protein": 26.9,
+    "Fat": 16.8
+  },
+  {
+    "food": "Chicken, Portions, Not Coated, Deep-fried, Meat and Skin, Weighed with Bone",
+    "Caloric Value": 179,
+    "Carbohydrates": 0,
+    "Protein": 18.6,
+    "Fat": 11.6
+  },
+  {
+    "food": "Chicken, Skin, Casseroled",
+    "Caloric Value": 407,
+    "Carbohydrates": 0,
+    "Protein": 13.4,
+    "Fat": 39.3
+  },
+  {
+    "food": "Chicken, Skin, Raw",
+    "Caloric Value": 474,
+    "Carbohydrates": 0,
+    "Protein": 9.7,
+    "Fat": 48.3
+  },
+  {
+    "food": "Chicken, Skin, Roasted/grilled, Dry",
+    "Caloric Value": 501,
+    "Carbohydrates": 0,
+    "Protein": 21.5,
+    "Fat": 46.1
+  },
+  {
+    "food": "Chicken, Skin, Roasted/grilled, Moist",
+    "Caloric Value": 452,
+    "Carbohydrates": 0,
+    "Protein": 17,
+    "Fat": 42.6
+  },
+  {
+    "food": "Chicken, Thighs, Casseroled, Meat and Skin",
+    "Caloric Value": 233,
+    "Carbohydrates": 0,
+    "Protein": 21.5,
+    "Fat": 16.3
+  },
+  {
+    "food": "Chicken, Thighs, Casseroled, Meat and Skin, Weighed with Bone",
+    "Caloric Value": 193,
+    "Carbohydrates": 0,
+    "Protein": 17.8,
+    "Fat": 13.5
+  },
+  {
+    "food": "Chicken, Thighs, Casseroled, Meat Only, Diced",
+    "Caloric Value": 180,
+    "Carbohydrates": 0,
+    "Protein": 25.6,
+    "Fat": 8.6
+  },
+  {
+    "food": "Chicken, Whole, Corn-fed, Raw, Meat and Skin",
+    "Caloric Value": 218,
+    "Carbohydrates": 0,
+    "Protein": 18.8,
+    "Fat": 15.9
+  },
+  {
+    "food": "Chicken, Whole, Corn-fed, Raw, Meat and Skin, Weighed with Bone",
+    "Caloric Value": 142,
+    "Carbohydrates": 0,
+    "Protein": 12.2,
+    "Fat": 10.3
+  },
+  {
+    "food": "Chicken, Whole, Corn-fed, Roasted, Meat and Skin",
+    "Caloric Value": 215,
+    "Carbohydrates": 0,
+    "Protein": 24,
+    "Fat": 13.2
+  },
+  {
+    "food": "Chicken, Whole, Corn-fed, Roasted, Meat and Skin, Weighed with Bone",
+    "Caloric Value": 129,
+    "Carbohydrates": 0,
+    "Protein": 14.4,
+    "Fat": 7.9
+  },
+  {
+    "food": "Chicken, Whole, Raw, Meat and Skin",
+    "Caloric Value": 201,
+    "Carbohydrates": 0,
+    "Protein": 19.1,
+    "Fat": 13.8
+  },
+  {
+    "food": "Chicken, Whole, Raw, Meat and Skin, Weighed with Bone",
+    "Caloric Value": 131,
+    "Carbohydrates": 0,
+    "Protein": 12.4,
+    "Fat": 9
+  },
+  {
+    "food": "Chicken, Whole, Roasted, Meat and Skin",
+    "Caloric Value": 218,
+    "Carbohydrates": 0,
+    "Protein": 26.3,
+    "Fat": 12.5
+  },
+  {
+    "food": "Chicken, Whole, Roasted, Meat and Skin, Weighed with Bone",
+    "Caloric Value": 138,
+    "Carbohydrates": 0,
+    "Protein": 16.6,
+    "Fat": 7.9
+  },
+  {
+    "food": "Chicken, Wing Quarter, Casseroled, Meat and Skin",
+    "Caloric Value": 210,
+    "Carbohydrates": 0,
+    "Protein": 24.4,
+    "Fat": 12.5
+  },
+  {
+    "food": "Chicken, Wing Quarter, Casseroled, Meat and Skin, Weighed with Bone",
+    "Caloric Value": 141,
+    "Carbohydrates": 0,
+    "Protein": 16.3,
+    "Fat": 8.4
+  },
+  {
+    "food": "Chicken, Wing Quarter, Casseroled, Meat Only",
+    "Caloric Value": 164,
+    "Carbohydrates": 0,
+    "Protein": 26.9,
+    "Fat": 6.3
+  },
+  {
+    "food": "Chicken, Wing Quarter, Raw, Meat and Skin",
+    "Caloric Value": 193,
+    "Carbohydrates": 0,
+    "Protein": 20.3,
+    "Fat": 12.4
+  },
+  {
+    "food": "Chicken, Wing Quarter, Raw, Meat and Skin, Weighed with Bone",
+    "Caloric Value": 127,
+    "Carbohydrates": 0,
+    "Protein": 13.4,
+    "Fat": 8.2
+  },
+  {
+    "food": "Chicken, Wing Quarter, Roasted, Meat and Skin",
+    "Caloric Value": 226,
+    "Carbohydrates": 0,
+    "Protein": 24.8,
+    "Fat": 14.1
+  },
+  {
+    "food": "Chicken, Wing Quarter, Roasted, Meat and Skin, Weighed with Bone",
+    "Caloric Value": 120,
+    "Carbohydrates": 0,
+    "Protein": 13.1,
+    "Fat": 7.5
+  },
+  {
+    "food": "Chital, Raw",
+    "Caloric Value": 90,
+    "Carbohydrates": 0,
+    "Protein": 18.1,
+    "Fat": 1.9
+  },
+  {
+    "food": "Cider, Dry",
+    "Caloric Value": 36,
+    "Carbohydrates": 2.6,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Cider, Low Alcohol",
+    "Caloric Value": 17,
+    "Carbohydrates": 3.6,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Cider, Strong",
+    "Caloric Value": 68,
+    "Carbohydrates": 7.3,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Cider, Sweet",
+    "Caloric Value": 42,
+    "Carbohydrates": 4.3,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Cockles, Boiled",
+    "Caloric Value": 53,
+    "Carbohydrates": 0,
+    "Protein": 12,
+    "Fat": 0.6
+  },
+  {
+    "food": "Cocoa Butter",
+    "Caloric Value": 896,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99.5
+  },
+  {
+    "food": "Cod, Dried, Salted, Boiled",
+    "Caloric Value": 138,
+    "Carbohydrates": 0,
+    "Protein": 32.5,
+    "Fat": 0.9
+  },
+  {
+    "food": "Cod, Flesh Only, Baked",
+    "Caloric Value": 100,
+    "Carbohydrates": 0,
+    "Protein": 23.9,
+    "Fat": 0.5
+  },
+  {
+    "food": "Cod, Flesh Only, Baked, Weighed with Bones and Skin",
+    "Caloric Value": 89,
+    "Carbohydrates": 0,
+    "Protein": 21.3,
+    "Fat": 0.4
+  },
+  {
+    "food": "Cod, Flesh Only, Grilled",
+    "Caloric Value": 106,
+    "Carbohydrates": 0,
+    "Protein": 24.6,
+    "Fat": 0.8
+  },
+  {
+    "food": "Cod, Flesh Only, Microwaved",
+    "Caloric Value": 98,
+    "Carbohydrates": 0,
+    "Protein": 23.5,
+    "Fat": 0.4
+  },
+  {
+    "food": "Cod, Flesh Only, Poached in Milk, Butter and Salt Added",
+    "Caloric Value": 94,
+    "Carbohydrates": 0,
+    "Protein": 20.9,
+    "Fat": 1.1
+  },
+  {
+    "food": "Cod, Flesh Only, Poached in Milk, Butter and Salt Added, Weighed with Bones and Skin",
+    "Caloric Value": 81,
+    "Carbohydrates": 0,
+    "Protein": 18.2,
+    "Fat": 1
+  },
+  {
+    "food": "Cod, Flesh Only, Raw",
+    "Caloric Value": 75,
+    "Carbohydrates": 0,
+    "Protein": 17.5,
+    "Fat": 0.6
+  },
+  {
+    "food": "Cod, Flesh Only, Salted and Smoked, Raw",
+    "Caloric Value": 79,
+    "Carbohydrates": 0,
+    "Protein": 18.3,
+    "Fat": 0.6
+  },
+  {
+    "food": "Cod, Flesh Only, Steamed",
+    "Caloric Value": 98,
+    "Carbohydrates": 0,
+    "Protein": 22.8,
+    "Fat": 0.8
+  },
+  {
+    "food": "Cod, Flesh Only, Steamed, Weighed with Bones and Skin",
+    "Caloric Value": 86,
+    "Carbohydrates": 0,
+    "Protein": 19.9,
+    "Fat": 0.7
+  },
+  {
+    "food": "Coffee and Chicory Essence, with Water",
+    "Caloric Value": 9,
+    "Carbohydrates": 2.4,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "Coffee, Infusion, Average",
+    "Caloric Value": 2,
+    "Carbohydrates": 0.3,
+    "Protein": 0.2,
+    "Fat": 0
+  },
+  {
+    "food": "Coffee, Infusion, Strong",
+    "Caloric Value": 2,
+    "Carbohydrates": 0.3,
+    "Protein": 0.2,
+    "Fat": 0
+  },
+  {
+    "food": "Coffee, Infusion, Weak",
+    "Caloric Value": 2,
+    "Carbohydrates": 0.3,
+    "Protein": 0.2,
+    "Fat": 0
+  },
+  {
+    "food": "Coffee, Powder, Instant",
+    "Caloric Value": 75,
+    "Carbohydrates": 4.5,
+    "Protein": 14.6,
+    "Fat": 0
+  },
+  {
+    "food": "Cola, Diet",
+    "Caloric Value": 1,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Coley, Flesh Only, Baked",
+    "Caloric Value": 111,
+    "Carbohydrates": 0,
+    "Protein": 24.4,
+    "Fat": 1.5
+  },
+  {
+    "food": "Coley, Flesh Only, Grilled",
+    "Caloric Value": 105,
+    "Carbohydrates": 0,
+    "Protein": 27.2,
+    "Fat": 1.4
+  },
+  {
+    "food": "Coley, Flesh Only, Poached",
+    "Caloric Value": 114,
+    "Carbohydrates": 0,
+    "Protein": 25,
+    "Fat": 1.5
+  },
+  {
+    "food": "Coley, Flesh Only, Raw",
+    "Caloric Value": 82,
+    "Carbohydrates": 0,
+    "Protein": 18,
+    "Fat": 1.1
+  },
+  {
+    "food": "Coley, Flesh Only, Steamed",
+    "Caloric Value": 105,
+    "Carbohydrates": 0,
+    "Protein": 23,
+    "Fat": 1.4
+  },
+  {
+    "food": "Coley, Flesh Only, Steamed, Weighed with Bones and Skin",
+    "Caloric Value": 95,
+    "Carbohydrates": 0,
+    "Protein": 20.9,
+    "Fat": 1.3
+  },
+  {
+    "food": "Cooking Fat, Compound, Not Polyunsaturated",
+    "Caloric Value": 900,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 100
+  },
+  {
+    "food": "Crab, Brown Meat, Purchased Cooked",
+    "Caloric Value": 145,
+    "Carbohydrates": 0,
+    "Protein": 18.8,
+    "Fat": 7.8
+  },
+  {
+    "food": "Crab, Canned in Brine, Drained",
+    "Caloric Value": 77,
+    "Carbohydrates": 0,
+    "Protein": 18.1,
+    "Fat": 0.5
+  },
+  {
+    "food": "Crab, Purchased Cooked",
+    "Caloric Value": 115,
+    "Carbohydrates": 0,
+    "Protein": 19.7,
+    "Fat": 4.1
+  },
+  {
+    "food": "Crab, White and Brown Meat, Purchased Cooked, Weighed with Shell",
+    "Caloric Value": 51,
+    "Carbohydrates": 0,
+    "Protein": 8.6,
+    "Fat": 1.8
+  },
+  {
+    "food": "Crab, White Meat, Purchased Cooked",
+    "Caloric Value": 85,
+    "Carbohydrates": 0,
+    "Protein": 20.5,
+    "Fat": 0.3
+  },
+  {
+    "food": "Cranberry Fruit Juice Drink",
+    "Caloric Value": 45,
+    "Carbohydrates": 12.1,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Crayfish, Raw",
+    "Caloric Value": 67,
+    "Carbohydrates": 0,
+    "Protein": 14.9,
+    "Fat": 0.8
+  },
+  {
+    "food": "Cream of Tartar",
+    "Caloric Value": 239,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Cuttlefish, Raw",
+    "Caloric Value": 71,
+    "Carbohydrates": 0,
+    "Protein": 16.1,
+    "Fat": 0.7
+  },
+  {
+    "food": "Dab, Raw",
+    "Caloric Value": 74,
+    "Carbohydrates": 0,
+    "Protein": 15.7,
+    "Fat": 1.2
+  },
+  {
+    "food": "Damsons, Flesh and Skin, Raw",
+    "Caloric Value": 38,
+    "Carbohydrates": 9.6,
+    "Protein": 0.5,
+    "Fat": 0
+  },
+  {
+    "food": "Damsons, Flesh and Skin, Raw, Weighed with Stones",
+    "Caloric Value": 34,
+    "Carbohydrates": 8.6,
+    "Protein": 0.5,
+    "Fat": 0
+  },
+  {
+    "food": "Damsons, Stewed with Sugar",
+    "Caloric Value": 74,
+    "Carbohydrates": 19.3,
+    "Protein": 0.4,
+    "Fat": 0
+  },
+  {
+    "food": "Damsons, Stewed with Sugar, Weighed with Stones",
+    "Caloric Value": 68,
+    "Carbohydrates": 17.6,
+    "Protein": 0.4,
+    "Fat": 0
+  },
+  {
+    "food": "Damsons, Stewed Without Sugar",
+    "Caloric Value": 34,
+    "Carbohydrates": 8.7,
+    "Protein": 0.5,
+    "Fat": 0
+  },
+  {
+    "food": "Damsons, Stewed Without Sugar, Weighed with Stones",
+    "Caloric Value": 31,
+    "Carbohydrates": 7.9,
+    "Protein": 0.4,
+    "Fat": 0
+  },
+  {
+    "food": "Doner Kebabs, Meat Only",
+    "Caloric Value": 377,
+    "Carbohydrates": 0,
+    "Protein": 23.5,
+    "Fat": 31.4
+  },
+  {
+    "food": "Dover Sole, Raw",
+    "Caloric Value": 89,
+    "Carbohydrates": 0,
+    "Protein": 18.1,
+    "Fat": 1.8
+  },
+  {
+    "food": "Dressing, French, Fat Free",
+    "Caloric Value": 33,
+    "Carbohydrates": 8.7,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "Dripping, Beef",
+    "Caloric Value": 891,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99
+  },
+  {
+    "food": "Duck, Meat Only, Raw",
+    "Caloric Value": 137,
+    "Carbohydrates": 0,
+    "Protein": 19.7,
+    "Fat": 6.5
+  },
+  {
+    "food": "Duck, Raw, Meat Only, Weighed with Fat, Skin and Bone",
+    "Caloric Value": 38,
+    "Carbohydrates": 0,
+    "Protein": 5.5,
+    "Fat": 1.8
+  },
+  {
+    "food": "Duck, Raw, Meat, Fat and Skin",
+    "Caloric Value": 388,
+    "Carbohydrates": 0,
+    "Protein": 13.1,
+    "Fat": 37.3
+  },
+  {
+    "food": "Duck, Roasted, Meat Only",
+    "Caloric Value": 195,
+    "Carbohydrates": 0,
+    "Protein": 25.3,
+    "Fat": 10.4
+  },
+  {
+    "food": "Duck, Roasted, Meat Only, Weighed with Fat, Skin and Bone",
+    "Caloric Value": 41,
+    "Carbohydrates": 0,
+    "Protein": 5.3,
+    "Fat": 2.2
+  },
+  {
+    "food": "Duck, Roasted, Meat, Fat and Skin",
+    "Caloric Value": 423,
+    "Carbohydrates": 0,
+    "Protein": 20,
+    "Fat": 38.1
+  },
+  {
+    "food": "Eel, Conger, Flesh Only, Grilled",
+    "Caloric Value": 137,
+    "Carbohydrates": 0,
+    "Protein": 21.7,
+    "Fat": 5.5
+  },
+  {
+    "food": "Eel, Conger, Flesh Only, Grilled, Weighed with Bones and Skin",
+    "Caloric Value": 71,
+    "Carbohydrates": 0,
+    "Protein": 11.3,
+    "Fat": 2.9
+  },
+  {
+    "food": "Eel, Conger, Flesh Only, Raw",
+    "Caloric Value": 114,
+    "Carbohydrates": 0,
+    "Protein": 18.1,
+    "Fat": 4.6
+  },
+  {
+    "food": "Eel, Yellow, Raw",
+    "Caloric Value": 168,
+    "Carbohydrates": 0,
+    "Protein": 16.6,
+    "Fat": 11.3
+  },
+  {
+    "food": "Eggs, Chicken, White, Boiled",
+    "Caloric Value": 52,
+    "Carbohydrates": 0,
+    "Protein": 13,
+    "Fat": 0
+  },
+  {
+    "food": "Eggs, Chicken, White, Dried",
+    "Caloric Value": 327,
+    "Carbohydrates": 0,
+    "Protein": 81.7,
+    "Fat": 0
+  },
+  {
+    "food": "Eggs, Chicken, White, Raw",
+    "Caloric Value": 43,
+    "Carbohydrates": 0,
+    "Protein": 10.8,
+    "Fat": 0
+  },
+  {
+    "food": "Eggs, Chicken, Whole, Boiled",
+    "Caloric Value": 143,
+    "Carbohydrates": 0,
+    "Protein": 14.1,
+    "Fat": 9.6
+  },
+  {
+    "food": "Eggs, Chicken, Whole, Dried",
+    "Caloric Value": 507,
+    "Carbohydrates": 0,
+    "Protein": 48.6,
+    "Fat": 34.7
+  },
+  {
+    "food": "Eggs, Chicken, Whole, Fried in Sunflower Oil",
+    "Caloric Value": 200,
+    "Carbohydrates": 0,
+    "Protein": 14.7,
+    "Fat": 15.7
+  },
+  {
+    "food": "Eggs, Chicken, Whole, Fried, Without Fat",
+    "Caloric Value": 167,
+    "Carbohydrates": 0,
+    "Protein": 16,
+    "Fat": 11.4
+  },
+  {
+    "food": "Eggs, Chicken, Whole, Poached",
+    "Caloric Value": 149,
+    "Carbohydrates": 0,
+    "Protein": 13.3,
+    "Fat": 10.6
+  },
+  {
+    "food": "Eggs, Chicken, Whole, Raw",
+    "Caloric Value": 131,
+    "Carbohydrates": 0,
+    "Protein": 12.6,
+    "Fat": 9
+  },
+  {
+    "food": "Eggs, Chicken, Whole, Scrambled, Without Milk",
+    "Caloric Value": 152,
+    "Carbohydrates": 0,
+    "Protein": 14.6,
+    "Fat": 10.4
+  },
+  {
+    "food": "Eggs, Chicken, Yolk, Boiled",
+    "Caloric Value": 360,
+    "Carbohydrates": 0,
+    "Protein": 16.7,
+    "Fat": 32.6
+  },
+  {
+    "food": "Eggs, Chicken, Yolk, Raw",
+    "Caloric Value": 347,
+    "Carbohydrates": 0,
+    "Protein": 16.4,
+    "Fat": 31.3
+  },
+  {
+    "food": "Eggs, Duck, Boiled and Salted",
+    "Caloric Value": 198,
+    "Carbohydrates": 0,
+    "Protein": 14.6,
+    "Fat": 15.5
+  },
+  {
+    "food": "Eggs, Duck, Whole, Raw",
+    "Caloric Value": 163,
+    "Carbohydrates": 0,
+    "Protein": 14.3,
+    "Fat": 11.8
+  },
+  {
+    "food": "Eggs, Quail, Whole, Raw",
+    "Caloric Value": 151,
+    "Carbohydrates": 0,
+    "Protein": 12.9,
+    "Fat": 11.1
+  },
+  {
+    "food": "Eggs, Turkey, Whole, Raw",
+    "Caloric Value": 165,
+    "Carbohydrates": 0,
+    "Protein": 13.7,
+    "Fat": 12.2
+  },
+  {
+    "food": "Energy Drink, Carbonated",
+    "Caloric Value": 42,
+    "Carbohydrates": 11.1,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Fat Spread, Low Fat (26-39%), Polyunsaturated",
+    "Caloric Value": 339,
+    "Carbohydrates": 1.8,
+    "Protein": 0,
+    "Fat": 36.9
+  },
+  {
+    "food": "Fat Spread, Reduced Fat (41-62%), Polyunsaturated",
+    "Caloric Value": 533,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 59.2
+  },
+  {
+    "food": "Fat Spread, Reduced Fat (62-75%), Not Polyunsaturated",
+    "Caloric Value": 660,
+    "Carbohydrates": 0,
+    "Protein": 0.3,
+    "Fat": 73.2
+  },
+  {
+    "food": "Flounder, Flesh Only, Steamed",
+    "Caloric Value": 101,
+    "Carbohydrates": 0,
+    "Protein": 20.3,
+    "Fat": 2.2
+  },
+  {
+    "food": "Flounder, Flesh Only, Steamed, Weighed with Bones and Skin",
+    "Caloric Value": 57,
+    "Carbohydrates": 0,
+    "Protein": 11.4,
+    "Fat": 1.2
+  },
+  {
+    "food": "Flounder, Raw",
+    "Caloric Value": 82,
+    "Carbohydrates": 0,
+    "Protein": 16.4,
+    "Fat": 1.8
+  },
+  {
+    "food": "Flying Fish, Raw",
+    "Caloric Value": 86,
+    "Carbohydrates": 0,
+    "Protein": 21,
+    "Fat": 0.3
+  },
+  {
+    "food": "Fruit Cocktail, Canned in Juice, Whole Contents",
+    "Caloric Value": 45,
+    "Carbohydrates": 11.7,
+    "Protein": 0.4,
+    "Fat": 0
+  },
+  {
+    "food": "Fruit Cocktail, Canned in Syrup, Whole Contents",
+    "Caloric Value": 57,
+    "Carbohydrates": 14.8,
+    "Protein": 0.4,
+    "Fat": 0
+  },
+  {
+    "food": "Fruit Gums/jellies",
+    "Caloric Value": 324,
+    "Carbohydrates": 79.5,
+    "Protein": 6.5,
+    "Fat": 0
+  },
+  {
+    "food": "Fruit Juice Drink, Carbonated, No Added Sugar, Ready to Drink",
+    "Caloric Value": 2,
+    "Carbohydrates": 0.6,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Fruit Juice Drink, Carbonated, Ready to Drink",
+    "Caloric Value": 27,
+    "Carbohydrates": 7.2,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Fruit Juice Drink, No Added Sugar, Ready to Drink",
+    "Caloric Value": 4,
+    "Carbohydrates": 0.9,
+    "Protein": 0.2,
+    "Fat": 0
+  },
+  {
+    "food": "Fruit Juice Drink/squash, Diluted",
+    "Caloric Value": 7,
+    "Carbohydrates": 1.8,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Fruit Juice Drink/squash, No Sugar Added, Diluted",
+    "Caloric Value": 1,
+    "Carbohydrates": 0.3,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Fruit Juice Drink/squash, No Sugar Added, Undiluted",
+    "Caloric Value": 6,
+    "Carbohydrates": 1.4,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "Fruit Juice Drink/squash, Ready to Drink",
+    "Caloric Value": 37,
+    "Carbohydrates": 9.8,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "Fruit Juice Drink/squash, Undiluted",
+    "Caloric Value": 34,
+    "Carbohydrates": 8.9,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "Fruit Juice, Mixed",
+    "Caloric Value": 40,
+    "Carbohydrates": 10.3,
+    "Protein": 0.4,
+    "Fat": 0
+  },
+  {
+    "food": "Gelatine",
+    "Caloric Value": 338,
+    "Carbohydrates": 0,
+    "Protein": 84.4,
+    "Fat": 0
+  },
+  {
+    "food": "Ghee Made From Vegetable Oil",
+    "Caloric Value": 900,
+    "Carbohydrates": 0,
+    "Protein": 0.1,
+    "Fat": 100
+  },
+  {
+    "food": "Ghee, Butter",
+    "Caloric Value": 878,
+    "Carbohydrates": 0,
+    "Protein": 0.1,
+    "Fat": 97.6
+  },
+  {
+    "food": "Giblets, Chicken, Boiled",
+    "Caloric Value": 156,
+    "Carbohydrates": 0,
+    "Protein": 22.9,
+    "Fat": 7.1
+  },
+  {
+    "food": "Giblets, Chicken, Raw",
+    "Caloric Value": 142,
+    "Carbohydrates": 0,
+    "Protein": 17.1,
+    "Fat": 8.2
+  },
+  {
+    "food": "Giblets, Turkey, Boiled",
+    "Caloric Value": 192,
+    "Carbohydrates": 0,
+    "Protein": 28.1,
+    "Fat": 8.8
+  },
+  {
+    "food": "Glucose Liquid, Bp",
+    "Caloric Value": 318,
+    "Carbohydrates": 84.7,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Goose, Meat, Raw, Fat and Skin",
+    "Caloric Value": 361,
+    "Carbohydrates": 0,
+    "Protein": 16.5,
+    "Fat": 32.8
+  },
+  {
+    "food": "Goose, Meat, Roasted, Fat and Skin",
+    "Caloric Value": 301,
+    "Carbohydrates": 0,
+    "Protein": 27.5,
+    "Fat": 21.2
+  },
+  {
+    "food": "Grapefruit, Canned in Juice, Whole Contents",
+    "Caloric Value": 30,
+    "Carbohydrates": 7.3,
+    "Protein": 0.6,
+    "Fat": 0
+  },
+  {
+    "food": "Grouse, Meat Only, Roasted",
+    "Caloric Value": 128,
+    "Carbohydrates": 0,
+    "Protein": 27.6,
+    "Fat": 2
+  },
+  {
+    "food": "Grouse, Meat Only, Roasted, Weighed with Bone",
+    "Caloric Value": 59,
+    "Carbohydrates": 0,
+    "Protein": 12.7,
+    "Fat": 0.9
+  },
+  {
+    "food": "Haddock, Flesh Only, Grilled",
+    "Caloric Value": 98,
+    "Carbohydrates": 0,
+    "Protein": 23.9,
+    "Fat": 0.3
+  },
+  {
+    "food": "Haddock, Flesh Only, Grilled, Fillets Weighed with Bones and Skin",
+    "Caloric Value": 87,
+    "Carbohydrates": 0,
+    "Protein": 21,
+    "Fat": 0.3
+  },
+  {
+    "food": "Haddock, Flesh Only, Poached",
+    "Caloric Value": 96,
+    "Carbohydrates": 0,
+    "Protein": 22.8,
+    "Fat": 0.5
+  },
+  {
+    "food": "Haddock, Flesh Only, Poached, Fillets Weighed with Bones and Skin",
+    "Caloric Value": 84,
+    "Carbohydrates": 0,
+    "Protein": 19.8,
+    "Fat": 0.5
+  },
+  {
+    "food": "Haddock, Flesh Only, Raw",
+    "Caloric Value": 75,
+    "Carbohydrates": 0,
+    "Protein": 17.8,
+    "Fat": 0.4
+  },
+  {
+    "food": "Haddock, Flesh Only, Smoked, Poached",
+    "Caloric Value": 92,
+    "Carbohydrates": 0,
+    "Protein": 21.8,
+    "Fat": 0.5
+  },
+  {
+    "food": "Haddock, Flesh Only, Smoked, Poached, Fillets Weighed with Bones and Skin",
+    "Caloric Value": 80,
+    "Carbohydrates": 0,
+    "Protein": 19.2,
+    "Fat": 0.4
+  },
+  {
+    "food": "Haddock, Flesh Only, Smoked, Raw",
+    "Caloric Value": 83,
+    "Carbohydrates": 0,
+    "Protein": 19.7,
+    "Fat": 0.5
+  },
+  {
+    "food": "Haddock, Flesh Only, Smoked, Steamed",
+    "Caloric Value": 95,
+    "Carbohydrates": 0,
+    "Protein": 22.5,
+    "Fat": 0.5
+  },
+  {
+    "food": "Haddock, Flesh Only, Smoked, Steamed, Weighed with Bones and Skin",
+    "Caloric Value": 84,
+    "Carbohydrates": 0,
+    "Protein": 20,
+    "Fat": 0.5
+  },
+  {
+    "food": "Haddock, Flesh Only, Steamed",
+    "Caloric Value": 93,
+    "Carbohydrates": 0,
+    "Protein": 21.8,
+    "Fat": 0.6
+  },
+  {
+    "food": "Haddock, Flesh Only, Steamed, Fillets Weighed with Bones and Skin",
+    "Caloric Value": 81,
+    "Carbohydrates": 0,
+    "Protein": 19,
+    "Fat": 0.5
+  },
+  {
+    "food": "Hake, Flesh Only, Grilled",
+    "Caloric Value": 113,
+    "Carbohydrates": 0,
+    "Protein": 22.2,
+    "Fat": 2.7
+  },
+  {
+    "food": "Hake, Flesh Only, Grilled, Weighed with Bones and Skin",
+    "Caloric Value": 74,
+    "Carbohydrates": 0,
+    "Protein": 14.4,
+    "Fat": 1.8
+  },
+  {
+    "food": "Hake, Flesh Only, Raw",
+    "Caloric Value": 92,
+    "Carbohydrates": 0,
+    "Protein": 18,
+    "Fat": 2.2
+  },
+  {
+    "food": "Halibut, Flesh Only, Grilled",
+    "Caloric Value": 121,
+    "Carbohydrates": 0,
+    "Protein": 25.3,
+    "Fat": 2.2
+  },
+  {
+    "food": "Halibut, Flesh Only, Raw",
+    "Caloric Value": 103,
+    "Carbohydrates": 0,
+    "Protein": 21.5,
+    "Fat": 1.9
+  },
+  {
+    "food": "Halibut, Grilled, Weighed with Bones and Skin",
+    "Caloric Value": 95,
+    "Carbohydrates": 0,
+    "Protein": 19.7,
+    "Fat": 1.7
+  },
+  {
+    "food": "Ham, Gammon Joint, Boiled",
+    "Caloric Value": 204,
+    "Carbohydrates": 0,
+    "Protein": 23.3,
+    "Fat": 12.3
+  },
+  {
+    "food": "Ham, Gammon Joint, Raw",
+    "Caloric Value": 138,
+    "Carbohydrates": 0,
+    "Protein": 17.5,
+    "Fat": 7.5
+  },
+  {
+    "food": "Ham, Gammon Rashers, Grilled",
+    "Caloric Value": 199,
+    "Carbohydrates": 0,
+    "Protein": 27.5,
+    "Fat": 9.9
+  },
+  {
+    "food": "Hare, Meat Only, Stewed",
+    "Caloric Value": 192,
+    "Carbohydrates": 0,
+    "Protein": 29.9,
+    "Fat": 8
+  },
+  {
+    "food": "Hare, Meat Only, Stewed, Weighed with Bone",
+    "Caloric Value": 139,
+    "Carbohydrates": 0,
+    "Protein": 21.8,
+    "Fat": 5.8
+  },
+  {
+    "food": "Heart, Lamb, Raw",
+    "Caloric Value": 129,
+    "Carbohydrates": 0,
+    "Protein": 17.1,
+    "Fat": 6.8
+  },
+  {
+    "food": "Heart, Lamb, Roasted",
+    "Caloric Value": 226,
+    "Carbohydrates": 0,
+    "Protein": 25.3,
+    "Fat": 13.9
+  },
+  {
+    "food": "Heart, Ox, Raw",
+    "Caloric Value": 104,
+    "Carbohydrates": 0,
+    "Protein": 18.2,
+    "Fat": 3.5
+  },
+  {
+    "food": "Heart, Ox, Stewed",
+    "Caloric Value": 157,
+    "Carbohydrates": 0,
+    "Protein": 27.8,
+    "Fat": 5.1
+  },
+  {
+    "food": "Heart, Pig, Raw",
+    "Caloric Value": 97,
+    "Carbohydrates": 0,
+    "Protein": 17.1,
+    "Fat": 3.2
+  },
+  {
+    "food": "Heart, Pig, Stewed",
+    "Caloric Value": 162,
+    "Carbohydrates": 0,
+    "Protein": 25.1,
+    "Fat": 6.8
+  },
+  {
+    "food": "Herring, Flesh Only, Grilled",
+    "Caloric Value": 181,
+    "Carbohydrates": 0,
+    "Protein": 20.1,
+    "Fat": 11.2
+  },
+  {
+    "food": "Herring, Flesh Only, Grilled, Weighed with Bones and Skin",
+    "Caloric Value": 123,
+    "Carbohydrates": 0,
+    "Protein": 13.7,
+    "Fat": 7.6
+  },
+  {
+    "food": "Herring, Flesh Only, Raw",
+    "Caloric Value": 190,
+    "Carbohydrates": 0,
+    "Protein": 17.8,
+    "Fat": 13.2
+  },
+  {
+    "food": "High Juice Drink, Diluted",
+    "Caloric Value": 32,
+    "Carbohydrates": 8.5,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "High Juice Drink, No Added Sugar, Undiluted",
+    "Caloric Value": 18,
+    "Carbohydrates": 4.6,
+    "Protein": 0.3,
+    "Fat": 0
+  },
+  {
+    "food": "High Juice Drink, Undiluted",
+    "Caloric Value": 161,
+    "Carbohydrates": 42.6,
+    "Protein": 0.3,
+    "Fat": 0
+  },
+  {
+    "food": "Hilsa, Raw",
+    "Caloric Value": 262,
+    "Carbohydrates": 0,
+    "Protein": 21.8,
+    "Fat": 19.4
+  },
+  {
+    "food": "Hoki, Grilled",
+    "Caloric Value": 121,
+    "Carbohydrates": 0,
+    "Protein": 24.1,
+    "Fat": 2.7
+  },
+  {
+    "food": "Hoki, Raw",
+    "Caloric Value": 85,
+    "Carbohydrates": 0,
+    "Protein": 16.9,
+    "Fat": 1.9
+  },
+  {
+    "food": "Icing, Fondant, Homemade",
+    "Caloric Value": 343,
+    "Carbohydrates": 90.1,
+    "Protein": 1.3,
+    "Fat": 0
+  },
+  {
+    "food": "Icing, Glace, Homemade",
+    "Caloric Value": 333,
+    "Carbohydrates": 88.9,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Icing, Royal, Homemade",
+    "Caloric Value": 354,
+    "Carbohydrates": 93.4,
+    "Protein": 1.1,
+    "Fat": 0
+  },
+  {
+    "food": "Jackfish, Raw",
+    "Caloric Value": 108,
+    "Carbohydrates": 0,
+    "Protein": 21.7,
+    "Fat": 2.4
+  },
+  {
+    "food": "Jam, Fruit with Edible Seeds",
+    "Caloric Value": 261,
+    "Carbohydrates": 69,
+    "Protein": 0.6,
+    "Fat": 0
+  },
+  {
+    "food": "Jam, Stone Fruit",
+    "Caloric Value": 261,
+    "Carbohydrates": 69.3,
+    "Protein": 0.4,
+    "Fat": 0
+  },
+  {
+    "food": "Jelly, Made with Skimmed Milk",
+    "Caloric Value": 73,
+    "Carbohydrates": 16.8,
+    "Protein": 2.6,
+    "Fat": 0
+  },
+  {
+    "food": "Jelly, Made with Water",
+    "Caloric Value": 61,
+    "Carbohydrates": 15.1,
+    "Protein": 1.2,
+    "Fat": 0
+  },
+  {
+    "food": "Jelly, Sugar Free, Made with Water",
+    "Caloric Value": 6,
+    "Carbohydrates": 0,
+    "Protein": 1.6,
+    "Fat": 0
+  },
+  {
+    "food": "John Dory, Raw",
+    "Caloric Value": 89,
+    "Carbohydrates": 0,
+    "Protein": 19,
+    "Fat": 1.4
+  },
+  {
+    "food": "Kalabasu, Raw",
+    "Caloric Value": 68,
+    "Carbohydrates": 0,
+    "Protein": 14.7,
+    "Fat": 1
+  },
+  {
+    "food": "Katla, Raw",
+    "Caloric Value": 100,
+    "Carbohydrates": 0,
+    "Protein": 19.5,
+    "Fat": 2.4
+  },
+  {
+    "food": "Kidney, Lamb, Fried in Corn Oil",
+    "Caloric Value": 188,
+    "Carbohydrates": 0,
+    "Protein": 23.7,
+    "Fat": 10.3
+  },
+  {
+    "food": "Kidney, Lamb, Raw",
+    "Caloric Value": 91,
+    "Carbohydrates": 0,
+    "Protein": 17,
+    "Fat": 2.6
+  },
+  {
+    "food": "Kidney, Ox, Raw",
+    "Caloric Value": 88,
+    "Carbohydrates": 0,
+    "Protein": 17.2,
+    "Fat": 2.1
+  },
+  {
+    "food": "Kidney, Ox, Stewed",
+    "Caloric Value": 138,
+    "Carbohydrates": 0,
+    "Protein": 24.5,
+    "Fat": 4.4
+  },
+  {
+    "food": "Kidney, Pig, Fried",
+    "Caloric Value": 202,
+    "Carbohydrates": 0,
+    "Protein": 29.2,
+    "Fat": 9.5
+  },
+  {
+    "food": "Kidney, Pig, Raw",
+    "Caloric Value": 86,
+    "Carbohydrates": 0,
+    "Protein": 15.5,
+    "Fat": 2.7
+  },
+  {
+    "food": "Kidney, Pig, Stewed",
+    "Caloric Value": 153,
+    "Carbohydrates": 0,
+    "Protein": 24.4,
+    "Fat": 6.1
+  },
+  {
+    "food": "Kippers, Flesh Only, Boil in the Bag, with Butter, Cooked",
+    "Caloric Value": 193,
+    "Carbohydrates": 0,
+    "Protein": 18.6,
+    "Fat": 13.2
+  },
+  {
+    "food": "Kippers, Flesh Only, Grilled",
+    "Caloric Value": 245,
+    "Carbohydrates": 0,
+    "Protein": 21.7,
+    "Fat": 17.6
+  },
+  {
+    "food": "Kippers, Flesh Only, Grilled, Fillets Weighed with Bones and Skin",
+    "Caloric Value": 219,
+    "Carbohydrates": 0,
+    "Protein": 19.3,
+    "Fat": 15.7
+  },
+  {
+    "food": "Lager, Alcohol-free",
+    "Caloric Value": 7,
+    "Carbohydrates": 1.5,
+    "Protein": 0.4,
+    "Fat": 0
+  },
+  {
+    "food": "Lager, Extra Strong",
+    "Caloric Value": 60,
+    "Carbohydrates": 2.4,
+    "Protein": 0.3,
+    "Fat": 0
+  },
+  {
+    "food": "Lager, Low Alcohol",
+    "Caloric Value": 16,
+    "Carbohydrates": 0.5,
+    "Protein": 0.3,
+    "Fat": 0
+  },
+  {
+    "food": "Lager, Premium",
+    "Caloric Value": 29,
+    "Carbohydrates": 0,
+    "Protein": 0.3,
+    "Fat": 0
+  },
+  {
+    "food": "Lager, Standard",
+    "Caloric Value": 24,
+    "Carbohydrates": 0,
+    "Protein": 0.3,
+    "Fat": 0
+  },
+  {
+    "food": "Lamb, Average, Raw, Lean and Fat",
+    "Caloric Value": 187,
+    "Carbohydrates": 0,
+    "Protein": 19,
+    "Fat": 12.3
+  },
+  {
+    "food": "Lamb, Best End Neck Cutlets, Barbecued, Lean",
+    "Caloric Value": 236,
+    "Carbohydrates": 0,
+    "Protein": 27.7,
+    "Fat": 13.9
+  },
+  {
+    "food": "Lamb, Best End Neck Cutlets, Barbecued, Lean and Fat",
+    "Caloric Value": 342,
+    "Carbohydrates": 0,
+    "Protein": 24.3,
+    "Fat": 27.2
+  },
+  {
+    "food": "Lamb, Best End Neck Cutlets, Barbecued, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 246,
+    "Carbohydrates": 0,
+    "Protein": 17.5,
+    "Fat": 19.6
+  },
+  {
+    "food": "Lamb, Best End Neck Cutlets, Barbecued, Lean, Weighed with Fat and Bone",
+    "Caloric Value": 120,
+    "Carbohydrates": 0,
+    "Protein": 14.1,
+    "Fat": 7.1
+  },
+  {
+    "food": "Lamb, Best End Neck Cutlets, Grilled, Lean",
+    "Caloric Value": 238,
+    "Carbohydrates": 0,
+    "Protein": 28.5,
+    "Fat": 13.8
+  },
+  {
+    "food": "Lamb, Best End Neck Cutlets, Grilled, Lean and Fat",
+    "Caloric Value": 367,
+    "Carbohydrates": 0,
+    "Protein": 24.5,
+    "Fat": 29.9
+  },
+  {
+    "food": "Lamb, Best End Neck Cutlets, Grilled, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 259,
+    "Carbohydrates": 0,
+    "Protein": 17.6,
+    "Fat": 21
+  },
+  {
+    "food": "Lamb, Best End Neck Cutlets, Grilled, Lean, Weighed with Fat and Bone",
+    "Caloric Value": 114,
+    "Carbohydrates": 0,
+    "Protein": 13.7,
+    "Fat": 6.6
+  },
+  {
+    "food": "Lamb, Best End Neck Cutlets, Raw, Lean and Fat",
+    "Caloric Value": 316,
+    "Carbohydrates": 0,
+    "Protein": 16.3,
+    "Fat": 27.9
+  },
+  {
+    "food": "Lamb, Best End Neck Cutlets, Raw, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 231,
+    "Carbohydrates": 0,
+    "Protein": 11.9,
+    "Fat": 20.4
+  },
+  {
+    "food": "Lamb, Breast, Raw, Lean",
+    "Caloric Value": 179,
+    "Carbohydrates": 0,
+    "Protein": 19.6,
+    "Fat": 11.2
+  },
+  {
+    "food": "Lamb, Breast, Raw, Lean and Fat",
+    "Caloric Value": 287,
+    "Carbohydrates": 0,
+    "Protein": 16.2,
+    "Fat": 24.7
+  },
+  {
+    "food": "Lamb, Breast, Roasted, Lean",
+    "Caloric Value": 273,
+    "Carbohydrates": 0,
+    "Protein": 26.7,
+    "Fat": 18.5
+  },
+  {
+    "food": "Lamb, Breast, Roasted, Lean and Fat",
+    "Caloric Value": 359,
+    "Carbohydrates": 0,
+    "Protein": 22.4,
+    "Fat": 29.9
+  },
+  {
+    "food": "Lamb, Chump Chops, Fried, Lean",
+    "Caloric Value": 213,
+    "Carbohydrates": 0,
+    "Protein": 28.1,
+    "Fat": 11.2
+  },
+  {
+    "food": "Lamb, Chump Chops, Fried, Lean and Fat",
+    "Caloric Value": 308,
+    "Carbohydrates": 0,
+    "Protein": 24.7,
+    "Fat": 23.2
+  },
+  {
+    "food": "Lamb, Chump Chops, Fried, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 256,
+    "Carbohydrates": 0,
+    "Protein": 20.5,
+    "Fat": 19.3
+  },
+  {
+    "food": "Lamb, Chump Chops, Fried, Lean, Weighed with Fat and Bone",
+    "Caloric Value": 135,
+    "Carbohydrates": 0,
+    "Protein": 17.7,
+    "Fat": 7.1
+  },
+  {
+    "food": "Lamb, Chump Chops, Raw, Lean and Fat",
+    "Caloric Value": 242,
+    "Carbohydrates": 0,
+    "Protein": 18.3,
+    "Fat": 18.8
+  },
+  {
+    "food": "Lamb, Chump Chops, Raw, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 211,
+    "Carbohydrates": 0,
+    "Protein": 15.9,
+    "Fat": 16.4
+  },
+  {
+    "food": "Lamb, Chump Steaks, Fried, Lean and Fat",
+    "Caloric Value": 283,
+    "Carbohydrates": 0,
+    "Protein": 24.8,
+    "Fat": 20.4
+  },
+  {
+    "food": "Lamb, Chump Steaks, Raw, Lean and Fat",
+    "Caloric Value": 222,
+    "Carbohydrates": 0,
+    "Protein": 18.6,
+    "Fat": 16.4
+  },
+  {
+    "food": "Lamb, Fat, Average, Cooked",
+    "Caloric Value": 568,
+    "Carbohydrates": 0,
+    "Protein": 15.4,
+    "Fat": 56.3
+  },
+  {
+    "food": "Lamb, Fat, Average, Raw",
+    "Caloric Value": 518,
+    "Carbohydrates": 0,
+    "Protein": 13.3,
+    "Fat": 51.6
+  },
+  {
+    "food": "Lamb, Fat, Raw, Average, Extra Trimmed",
+    "Caloric Value": 721,
+    "Carbohydrates": 0,
+    "Protein": 6.5,
+    "Fat": 77.2
+  },
+  {
+    "food": "Lamb, Lean Only, Raw, Average",
+    "Caloric Value": 153,
+    "Carbohydrates": 0,
+    "Protein": 20.2,
+    "Fat": 8
+  },
+  {
+    "food": "Lamb, Lean Only, Raw, Average, Extra Trimmed",
+    "Caloric Value": 148,
+    "Carbohydrates": 0,
+    "Protein": 20,
+    "Fat": 7.5
+  },
+  {
+    "food": "Lamb, Leg Chops, Grilled, Lean and Fat",
+    "Caloric Value": 221,
+    "Carbohydrates": 0,
+    "Protein": 28.3,
+    "Fat": 12
+  },
+  {
+    "food": "Lamb, Leg Chops, Grilled, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 186,
+    "Carbohydrates": 0,
+    "Protein": 23.8,
+    "Fat": 10.1
+  },
+  {
+    "food": "Lamb, Leg Joint, Roasted, Lean",
+    "Caloric Value": 210,
+    "Carbohydrates": 0,
+    "Protein": 30.8,
+    "Fat": 9.6
+  },
+  {
+    "food": "Lamb, Leg Joint, Roasted, Lean and Fat",
+    "Caloric Value": 236,
+    "Carbohydrates": 0,
+    "Protein": 29.7,
+    "Fat": 13
+  },
+  {
+    "food": "Lamb, Leg Steaks, Grilled, Lean",
+    "Caloric Value": 198,
+    "Carbohydrates": 0,
+    "Protein": 29.2,
+    "Fat": 9
+  },
+  {
+    "food": "Lamb, Leg Steaks, Grilled, Lean and Fat",
+    "Caloric Value": 231,
+    "Carbohydrates": 0,
+    "Protein": 28,
+    "Fat": 13.2
+  },
+  {
+    "food": "Lamb, Leg, Half Fillet, Braised, Lean",
+    "Caloric Value": 204,
+    "Carbohydrates": 0,
+    "Protein": 27.3,
+    "Fat": 10.5
+  },
+  {
+    "food": "Lamb, Leg, Half Fillet, Braised, Lean and Fat",
+    "Caloric Value": 256,
+    "Carbohydrates": 0,
+    "Protein": 25.6,
+    "Fat": 17.1
+  },
+  {
+    "food": "Lamb, Leg, Half Knuckle, Pot-roasted, Lean",
+    "Caloric Value": 201,
+    "Carbohydrates": 0,
+    "Protein": 29.4,
+    "Fat": 9.3
+  },
+  {
+    "food": "Lamb, Leg, Half Knuckle, Pot-roasted, Lean and Fat",
+    "Caloric Value": 237,
+    "Carbohydrates": 0,
+    "Protein": 28.1,
+    "Fat": 13.8
+  },
+  {
+    "food": "Lamb, Leg, Half Knuckle, Pot-roasted, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 173,
+    "Carbohydrates": 0,
+    "Protein": 20.5,
+    "Fat": 10.1
+  },
+  {
+    "food": "Lamb, Leg, Whole, Roasted Well Done, Lean",
+    "Caloric Value": 208,
+    "Carbohydrates": 0,
+    "Protein": 31.3,
+    "Fat": 9.2
+  },
+  {
+    "food": "Lamb, Leg, Whole, Roasted Well Done, Lean and Fat",
+    "Caloric Value": 242,
+    "Carbohydrates": 0,
+    "Protein": 29.8,
+    "Fat": 13.6
+  },
+  {
+    "food": "Lamb, Leg, Whole, Roasted, Lean and Fat",
+    "Caloric Value": 240,
+    "Carbohydrates": 0,
+    "Protein": 28.1,
+    "Fat": 14.2
+  },
+  {
+    "food": "Lamb, Leg, Whole, Roasted, Lean Only",
+    "Caloric Value": 203,
+    "Carbohydrates": 0,
+    "Protein": 29.7,
+    "Fat": 9.4
+  },
+  {
+    "food": "Lamb, Loin Chops, Grilled, Lean",
+    "Caloric Value": 213,
+    "Carbohydrates": 0,
+    "Protein": 29.2,
+    "Fat": 10.7
+  },
+  {
+    "food": "Lamb, Loin Chops, Grilled, Lean and Fat",
+    "Caloric Value": 305,
+    "Carbohydrates": 0,
+    "Protein": 26.5,
+    "Fat": 22.1
+  },
+  {
+    "food": "Lamb, Loin Chops, Grilled, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 247,
+    "Carbohydrates": 0,
+    "Protein": 21.5,
+    "Fat": 17.9
+  },
+  {
+    "food": "Lamb, Loin Chops, Grilled, Lean, Weighed with Fat and Bone",
+    "Caloric Value": 130,
+    "Carbohydrates": 0,
+    "Protein": 17.8,
+    "Fat": 6.5
+  },
+  {
+    "food": "Lamb, Loin Chops, Microwaved, Lean",
+    "Caloric Value": 242,
+    "Carbohydrates": 0,
+    "Protein": 32.4,
+    "Fat": 12.5
+  },
+  {
+    "food": "Lamb, Loin Chops, Microwaved, Lean and Fat",
+    "Caloric Value": 352,
+    "Carbohydrates": 0,
+    "Protein": 27.5,
+    "Fat": 26.9
+  },
+  {
+    "food": "Lamb, Loin Chops, Microwaved, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 289,
+    "Carbohydrates": 0,
+    "Protein": 22.5,
+    "Fat": 22.1
+  },
+  {
+    "food": "Lamb, Loin Chops, Microwaved, Lean, Weighed with Fat and Bone",
+    "Caloric Value": 141,
+    "Carbohydrates": 0,
+    "Protein": 18.8,
+    "Fat": 7.3
+  },
+  {
+    "food": "Lamb, Loin Chops, Raw, Lean and Fat",
+    "Caloric Value": 277,
+    "Carbohydrates": 0,
+    "Protein": 17.6,
+    "Fat": 23
+  },
+  {
+    "food": "Lamb, Loin Chops, Raw, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 216,
+    "Carbohydrates": 0,
+    "Protein": 13.7,
+    "Fat": 17.9
+  },
+  {
+    "food": "Lamb, Loin Chops, Roasted, Lean",
+    "Caloric Value": 257,
+    "Carbohydrates": 0,
+    "Protein": 34.4,
+    "Fat": 13.3
+  },
+  {
+    "food": "Lamb, Loin Chops, Roasted, Lean and Fat",
+    "Caloric Value": 359,
+    "Carbohydrates": 0,
+    "Protein": 29.1,
+    "Fat": 26.9
+  },
+  {
+    "food": "Lamb, Loin Chops, Roasted, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 316,
+    "Carbohydrates": 0,
+    "Protein": 22.4,
+    "Fat": 20.7
+  },
+  {
+    "food": "Lamb, Loin Chops, Roasted, Lean, Weighed with Fat and Bone",
+    "Caloric Value": 144,
+    "Carbohydrates": 0,
+    "Protein": 19.3,
+    "Fat": 7.4
+  },
+  {
+    "food": "Lamb, Loin Joint, Raw, Lean and Fat",
+    "Caloric Value": 307,
+    "Carbohydrates": 0,
+    "Protein": 16.9,
+    "Fat": 26.6
+  },
+  {
+    "food": "Lamb, Loin Joint, Raw, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 236,
+    "Carbohydrates": 0,
+    "Protein": 13,
+    "Fat": 20.5
+  },
+  {
+    "food": "Lamb, Loin Joint, Roasted, Lean",
+    "Caloric Value": 209,
+    "Carbohydrates": 0,
+    "Protein": 28.2,
+    "Fat": 10.7
+  },
+  {
+    "food": "Lamb, Loin Joint, Roasted, Lean and Fat",
+    "Caloric Value": 303,
+    "Carbohydrates": 0,
+    "Protein": 25.3,
+    "Fat": 22.4
+  },
+  {
+    "food": "Lamb, Loin Joint, Roasted, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 224,
+    "Carbohydrates": 0,
+    "Protein": 18.7,
+    "Fat": 16.6
+  },
+  {
+    "food": "Lamb, Mince, Raw",
+    "Caloric Value": 196,
+    "Carbohydrates": 0,
+    "Protein": 19.1,
+    "Fat": 13.3
+  },
+  {
+    "food": "Lamb, Mince, Stewed",
+    "Caloric Value": 208,
+    "Carbohydrates": 0,
+    "Protein": 24.4,
+    "Fat": 12.3
+  },
+  {
+    "food": "Lamb, Neck Fillet, Raw, Lean",
+    "Caloric Value": 203,
+    "Carbohydrates": 0,
+    "Protein": 19.4,
+    "Fat": 13.9
+  },
+  {
+    "food": "Lamb, Neck Fillet, Raw, Lean and Fat",
+    "Caloric Value": 232,
+    "Carbohydrates": 0,
+    "Protein": 18.4,
+    "Fat": 17.6
+  },
+  {
+    "food": "Lamb, Neck Fillet, Slices, Grilled, Lean",
+    "Caloric Value": 284,
+    "Carbohydrates": 0,
+    "Protein": 27.9,
+    "Fat": 19.1
+  },
+  {
+    "food": "Lamb, Neck Fillet, Slices, Grilled, Lean and Fat",
+    "Caloric Value": 302,
+    "Carbohydrates": 0,
+    "Protein": 26.3,
+    "Fat": 21.9
+  },
+  {
+    "food": "Lamb, Neck Fillet, Strips, Stir-fried  in Corn Oil, Lean",
+    "Caloric Value": 278,
+    "Carbohydrates": 0,
+    "Protein": 24.4,
+    "Fat": 20
+  },
+  {
+    "food": "Lamb, Neck Fillet, Strips, Stir-fried in Corn Oil, Lean and Fat",
+    "Caloric Value": 301,
+    "Carbohydrates": 0,
+    "Protein": 23.2,
+    "Fat": 23.1
+  },
+  {
+    "food": "Lamb, New Zealand, Leg, Whole, Chilled, Roasted, Lean",
+    "Caloric Value": 207,
+    "Carbohydrates": 0,
+    "Protein": 28.8,
+    "Fat": 10.2
+  },
+  {
+    "food": "Lamb, New Zealand, Leg, Whole, Chilled, Roasted, Lean and Fat",
+    "Caloric Value": 230,
+    "Carbohydrates": 0,
+    "Protein": 28,
+    "Fat": 13.1
+  },
+  {
+    "food": "Lamb, New Zealand, Leg, Whole, Frozen, Raw, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 160,
+    "Carbohydrates": 0,
+    "Protein": 15,
+    "Fat": 11.1
+  },
+  {
+    "food": "Lamb, New Zealand, Leg, Whole, Frozen, Roasted, Lean",
+    "Caloric Value": 206,
+    "Carbohydrates": 0,
+    "Protein": 30.6,
+    "Fat": 9.3
+  },
+  {
+    "food": "Lamb, New Zealand, Leg, Whole, Frozen, Roasted, Lean and Fat",
+    "Caloric Value": 243,
+    "Carbohydrates": 0,
+    "Protein": 29,
+    "Fat": 14.1
+  },
+  {
+    "food": "Lamb, New Zealand, Leg, Whole, Frozen, Roasted, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 178,
+    "Carbohydrates": 0,
+    "Protein": 21.2,
+    "Fat": 10.3
+  },
+  {
+    "food": "Lamb, New Zealand, Loin Chops, Frozen, Grilled, Lean",
+    "Caloric Value": 249,
+    "Carbohydrates": 0,
+    "Protein": 31.4,
+    "Fat": 13.7
+  },
+  {
+    "food": "Lamb, New Zealand, Loin Chops, Frozen, Grilled, Lean and Fat",
+    "Caloric Value": 364,
+    "Carbohydrates": 0,
+    "Protein": 26.9,
+    "Fat": 28.5
+  },
+  {
+    "food": "Lamb, New Zealand, Loin Chops, Frozen, Grilled, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 287,
+    "Carbohydrates": 0,
+    "Protein": 21.2,
+    "Fat": 22.5
+  },
+  {
+    "food": "Lamb, New Zealand, Loin Chops, Frozen, Grilled, Lean, Weighed with Fat and Bone",
+    "Caloric Value": 147,
+    "Carbohydrates": 0,
+    "Protein": 18.5,
+    "Fat": 8.1
+  },
+  {
+    "food": "Lamb, New Zealand, Mince, Frozen, Stewed",
+    "Caloric Value": 243,
+    "Carbohydrates": 0,
+    "Protein": 20.9,
+    "Fat": 17.7
+  },
+  {
+    "food": "Lamb, New Zealand, Shoulder, Whole, Frozen, Roasted, Lean",
+    "Caloric Value": 251,
+    "Carbohydrates": 0,
+    "Protein": 27.6,
+    "Fat": 15.6
+  },
+  {
+    "food": "Lamb, New Zealand, Shoulder, Whole, Frozen, Roasted, Lean and Fat",
+    "Caloric Value": 350,
+    "Carbohydrates": 0,
+    "Protein": 24.6,
+    "Fat": 27.9
+  },
+  {
+    "food": "Lamb, Rack of, Lean, Roasted",
+    "Caloric Value": 225,
+    "Carbohydrates": 0,
+    "Protein": 27.1,
+    "Fat": 13
+  },
+  {
+    "food": "Lamb, Rack of, Raw, Lean and Fat",
+    "Caloric Value": 283,
+    "Carbohydrates": 0,
+    "Protein": 17.3,
+    "Fat": 23.8
+  },
+  {
+    "food": "Lamb, Rack of, Raw, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 204,
+    "Carbohydrates": 0,
+    "Protein": 12.5,
+    "Fat": 17.1
+  },
+  {
+    "food": "Lamb, Rack of, Roasted, Lean and Fat",
+    "Caloric Value": 363,
+    "Carbohydrates": 0,
+    "Protein": 23,
+    "Fat": 30.1
+  },
+  {
+    "food": "Lamb, Shoulder Joint, Roasted, Lean",
+    "Caloric Value": 235,
+    "Carbohydrates": 0,
+    "Protein": 28.4,
+    "Fat": 13.5
+  },
+  {
+    "food": "Lamb, Shoulder Joint, Roasted, Lean and Fat",
+    "Caloric Value": 282,
+    "Carbohydrates": 0,
+    "Protein": 25.9,
+    "Fat": 19.8
+  },
+  {
+    "food": "Lamb, Shoulder, Diced, Kebabs, Grilled, Lean and Fat",
+    "Caloric Value": 288,
+    "Carbohydrates": 0,
+    "Protein": 28.5,
+    "Fat": 19.3
+  },
+  {
+    "food": "Lamb, Shoulder, Half Bladeside, Pot-roasted, Lean",
+    "Caloric Value": 234,
+    "Carbohydrates": 0,
+    "Protein": 26.2,
+    "Fat": 14.3
+  },
+  {
+    "food": "Lamb, Shoulder, Half Bladeside, Pot-roasted, Lean and Fat",
+    "Caloric Value": 324,
+    "Carbohydrates": 0,
+    "Protein": 23.5,
+    "Fat": 25.6
+  },
+  {
+    "food": "Lamb, Shoulder, Half Knuckle, Braised, Lean",
+    "Caloric Value": 212,
+    "Carbohydrates": 0,
+    "Protein": 25.1,
+    "Fat": 12.4
+  },
+  {
+    "food": "Lamb, Shoulder, Half Knuckle, Braised, Lean and Fat",
+    "Caloric Value": 302,
+    "Carbohydrates": 0,
+    "Protein": 22.9,
+    "Fat": 23.4
+  },
+  {
+    "food": "Lamb, Shoulder, Raw, Lean and Fat",
+    "Caloric Value": 235,
+    "Carbohydrates": 0,
+    "Protein": 17.6,
+    "Fat": 18.3
+  },
+  {
+    "food": "Lamb, Shoulder, Raw, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 188,
+    "Carbohydrates": 0,
+    "Protein": 14.1,
+    "Fat": 14.6
+  },
+  {
+    "food": "Lamb, Shoulder, Whole, Roasted, Lean",
+    "Caloric Value": 218,
+    "Carbohydrates": 0,
+    "Protein": 27.2,
+    "Fat": 12.1
+  },
+  {
+    "food": "Lamb, Shoulder, Whole, Roasted, Lean and Fat",
+    "Caloric Value": 298,
+    "Carbohydrates": 0,
+    "Protein": 24.7,
+    "Fat": 22.1
+  },
+  {
+    "food": "Lamb, Shoulder, Whole, Roasted, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 235,
+    "Carbohydrates": 0,
+    "Protein": 19.5,
+    "Fat": 17.5
+  },
+  {
+    "food": "Lamb, Stewing, Pressure Cooked, Lean",
+    "Caloric Value": 248,
+    "Carbohydrates": 0,
+    "Protein": 28.7,
+    "Fat": 14.8
+  },
+  {
+    "food": "Lamb, Stewing, Pressure Cooked, Lean and Fat",
+    "Caloric Value": 291,
+    "Carbohydrates": 0,
+    "Protein": 25.7,
+    "Fat": 20.9
+  },
+  {
+    "food": "Lamb, Stewing, Raw, Lean and Fat",
+    "Caloric Value": 203,
+    "Carbohydrates": 0,
+    "Protein": 22.5,
+    "Fat": 12.6
+  },
+  {
+    "food": "Lamb, Stewing, Raw, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 136,
+    "Carbohydrates": 0,
+    "Protein": 15.1,
+    "Fat": 8.4
+  },
+  {
+    "food": "Lamb, Stewing, Stewed, Lean",
+    "Caloric Value": 240,
+    "Carbohydrates": 0,
+    "Protein": 26.6,
+    "Fat": 14.8
+  },
+  {
+    "food": "Lamb, Stewing, Stewed, Lean and Fat",
+    "Caloric Value": 279,
+    "Carbohydrates": 0,
+    "Protein": 24.4,
+    "Fat": 20.1
+  },
+  {
+    "food": "Langoustine, Boiled",
+    "Caloric Value": 86,
+    "Carbohydrates": 0,
+    "Protein": 19.7,
+    "Fat": 0.8
+  },
+  {
+    "food": "Lard",
+    "Caloric Value": 891,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99
+  },
+  {
+    "food": "Lemon Juice, Fresh",
+    "Caloric Value": 7,
+    "Carbohydrates": 1.6,
+    "Protein": 0.3,
+    "Fat": 0
+  },
+  {
+    "food": "Lemon Juice, Fresh, Weighed as Whole Fruit",
+    "Caloric Value": 2,
+    "Carbohydrates": 0.6,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "Lemon Sole, Flesh Only, Grilled",
+    "Caloric Value": 91,
+    "Carbohydrates": 0,
+    "Protein": 21.5,
+    "Fat": 0.6
+  },
+  {
+    "food": "Lemon Sole, Flesh Only, Raw",
+    "Caloric Value": 73,
+    "Carbohydrates": 0,
+    "Protein": 16.7,
+    "Fat": 0.7
+  },
+  {
+    "food": "Lemon Sole, Flesh Only, Steamed",
+    "Caloric Value": 95,
+    "Carbohydrates": 0,
+    "Protein": 21.7,
+    "Fat": 0.9
+  },
+  {
+    "food": "Lemon Sole, Flesh Only, Steamed, Weighed with Bones and Skin",
+    "Caloric Value": 73,
+    "Carbohydrates": 0,
+    "Protein": 16.7,
+    "Fat": 0.7
+  },
+  {
+    "food": "Lemonade",
+    "Caloric Value": 22,
+    "Carbohydrates": 5.8,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Lemonade, Homemade",
+    "Caloric Value": 63,
+    "Carbohydrates": 16.7,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Lime Juice Cordial, Diluted",
+    "Caloric Value": 22,
+    "Carbohydrates": 6,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Lime Juice Cordial, Undiluted",
+    "Caloric Value": 112,
+    "Carbohydrates": 29.8,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "Ling, Raw",
+    "Caloric Value": 82,
+    "Carbohydrates": 0,
+    "Protein": 18.8,
+    "Fat": 0.7
+  },
+  {
+    "food": "Liqueurs, High Strength",
+    "Caloric Value": 314,
+    "Carbohydrates": 24.4,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Liqueurs, Low-medium Strength",
+    "Caloric Value": 262,
+    "Carbohydrates": 32.8,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Liver and Bacon, Fried, Homemade",
+    "Caloric Value": 247,
+    "Carbohydrates": 0,
+    "Protein": 28.9,
+    "Fat": 14.7
+  },
+  {
+    "food": "Liver, Calf, Fried in Corn Oil",
+    "Caloric Value": 176,
+    "Carbohydrates": 0,
+    "Protein": 22.3,
+    "Fat": 9.6
+  },
+  {
+    "food": "Liver, Calf, Raw",
+    "Caloric Value": 104,
+    "Carbohydrates": 0,
+    "Protein": 18.3,
+    "Fat": 3.4
+  },
+  {
+    "food": "Liver, Chicken, Fried in Corn Oil",
+    "Caloric Value": 169,
+    "Carbohydrates": 0,
+    "Protein": 22.1,
+    "Fat": 8.9
+  },
+  {
+    "food": "Liver, Chicken, Raw",
+    "Caloric Value": 92,
+    "Carbohydrates": 0,
+    "Protein": 17.7,
+    "Fat": 2.3
+  },
+  {
+    "food": "Liver, Lamb, Fried in Corn Oil",
+    "Caloric Value": 237,
+    "Carbohydrates": 0,
+    "Protein": 30.1,
+    "Fat": 12.9
+  },
+  {
+    "food": "Liver, Lamb, Raw",
+    "Caloric Value": 137,
+    "Carbohydrates": 0,
+    "Protein": 20.3,
+    "Fat": 6.2
+  },
+  {
+    "food": "Liver, Ox, Raw",
+    "Caloric Value": 155,
+    "Carbohydrates": 0,
+    "Protein": 21.1,
+    "Fat": 7.8
+  },
+  {
+    "food": "Liver, Pig, Raw",
+    "Caloric Value": 113,
+    "Carbohydrates": 0,
+    "Protein": 21.3,
+    "Fat": 3.1
+  },
+  {
+    "food": "Lobster, Boiled",
+    "Caloric Value": 103,
+    "Carbohydrates": 0,
+    "Protein": 22.1,
+    "Fat": 1.6
+  },
+  {
+    "food": "Lobster, Boiled, Weighed with Shell",
+    "Caloric Value": 37,
+    "Carbohydrates": 0,
+    "Protein": 8,
+    "Fat": 0.6
+  },
+  {
+    "food": "Loganberries, Raw",
+    "Caloric Value": 17,
+    "Carbohydrates": 3.4,
+    "Protein": 1.1,
+    "Fat": 0
+  },
+  {
+    "food": "Loganberries, Stewed with Sugar",
+    "Caloric Value": 50,
+    "Carbohydrates": 12.5,
+    "Protein": 0.8,
+    "Fat": 0
+  },
+  {
+    "food": "Loganberries, Stewed Without Sugar",
+    "Caloric Value": 14,
+    "Carbohydrates": 2.9,
+    "Protein": 0.9,
+    "Fat": 0
+  },
+  {
+    "food": "Lucozade",
+    "Caloric Value": 60,
+    "Carbohydrates": 16,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Mackerel, Flesh Only, Grilled",
+    "Caloric Value": 283,
+    "Carbohydrates": 0,
+    "Protein": 20.3,
+    "Fat": 22.4
+  },
+  {
+    "food": "Mackerel, Flesh Only, Grilled, Fillets Weighed with Bones and Skin",
+    "Caloric Value": 278,
+    "Carbohydrates": 0,
+    "Protein": 19.9,
+    "Fat": 22
+  },
+  {
+    "food": "Mackerel, Flesh Only, Raw",
+    "Caloric Value": 233,
+    "Carbohydrates": 0,
+    "Protein": 18,
+    "Fat": 17.9
+  },
+  {
+    "food": "Mackerel, Flesh Only, Smoked",
+    "Caloric Value": 301,
+    "Carbohydrates": 0,
+    "Protein": 21.1,
+    "Fat": 24.1
+  },
+  {
+    "food": "Mandarin Oranges, Canned in Juice, Whole Contents",
+    "Caloric Value": 32,
+    "Carbohydrates": 7.7,
+    "Protein": 0.7,
+    "Fat": 0
+  },
+  {
+    "food": "Marrow, Parwal, Raw",
+    "Caloric Value": 14,
+    "Carbohydrates": 2.1,
+    "Protein": 1.6,
+    "Fat": 0
+  },
+  {
+    "food": "Medlars, Flesh Only",
+    "Caloric Value": 42,
+    "Carbohydrates": 10.6,
+    "Protein": 0.5,
+    "Fat": 0
+  },
+  {
+    "food": "Meringue, Homemade",
+    "Caloric Value": 385,
+    "Carbohydrates": 96,
+    "Protein": 6.3,
+    "Fat": 0
+  },
+  {
+    "food": "Mint Sauce",
+    "Caloric Value": 101,
+    "Carbohydrates": 21.5,
+    "Protein": 1.6,
+    "Fat": 0
+  },
+  {
+    "food": "Molasses",
+    "Caloric Value": 266,
+    "Carbohydrates": 68.8,
+    "Protein": 0,
+    "Fat": 0.1
+  },
+  {
+    "food": "Monkfish, Flesh Only, Grilled",
+    "Caloric Value": 96,
+    "Carbohydrates": 0,
+    "Protein": 22.7,
+    "Fat": 0.6
+  },
+  {
+    "food": "Monkfish, Flesh Only, Grilled, Weighed with Bones",
+    "Caloric Value": 74,
+    "Carbohydrates": 0,
+    "Protein": 17.5,
+    "Fat": 0.4
+  },
+  {
+    "food": "Monkfish, Flesh Only, Raw",
+    "Caloric Value": 66,
+    "Carbohydrates": 0,
+    "Protein": 15.7,
+    "Fat": 0.4
+  },
+  {
+    "food": "Mulberries, Whole Fruit, Raw",
+    "Caloric Value": 36,
+    "Carbohydrates": 8.1,
+    "Protein": 1.3,
+    "Fat": 0
+  },
+  {
+    "food": "Mulberries, Whole Fruit, Stewed with Sugar",
+    "Caloric Value": 65,
+    "Carbohydrates": 16.2,
+    "Protein": 1,
+    "Fat": 0
+  },
+  {
+    "food": "Mulberries, Whole Fruit, Stewed Without Sugar",
+    "Caloric Value": 30,
+    "Carbohydrates": 6.9,
+    "Protein": 1.1,
+    "Fat": 0
+  },
+  {
+    "food": "Mullet, Grey, Flesh Only, Grilled",
+    "Caloric Value": 150,
+    "Carbohydrates": 0,
+    "Protein": 25.7,
+    "Fat": 5.2
+  },
+  {
+    "food": "Mullet, Grey, Flesh Only, Raw",
+    "Caloric Value": 115,
+    "Carbohydrates": 0,
+    "Protein": 19.8,
+    "Fat": 4
+  },
+  {
+    "food": "Mullet, Grey, Grilled, Weighed with Bones and Skin",
+    "Caloric Value": 82,
+    "Carbohydrates": 0,
+    "Protein": 14.1,
+    "Fat": 2.9
+  },
+  {
+    "food": "Mullet, Red, Flesh Only, Grilled",
+    "Caloric Value": 121,
+    "Carbohydrates": 0,
+    "Protein": 20.4,
+    "Fat": 4.4
+  },
+  {
+    "food": "Mullet, Red, Flesh Only, Grilled, Weighed with Bones and Skin",
+    "Caloric Value": 57,
+    "Carbohydrates": 0,
+    "Protein": 9.6,
+    "Fat": 2.1
+  },
+  {
+    "food": "Mullet, Red, Flesh Only, Raw",
+    "Caloric Value": 109,
+    "Carbohydrates": 0,
+    "Protein": 18.7,
+    "Fat": 3.8
+  },
+  {
+    "food": "Mushrooms, Oyster, Raw",
+    "Caloric Value": 8,
+    "Carbohydrates": 0,
+    "Protein": 1.6,
+    "Fat": 0.2
+  },
+  {
+    "food": "Octopus, Raw",
+    "Caloric Value": 83,
+    "Carbohydrates": 0,
+    "Protein": 17.9,
+    "Fat": 1.3
+  },
+  {
+    "food": "Oil, Coconut",
+    "Caloric Value": 899,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99.9
+  },
+  {
+    "food": "Oil, Cod Liver",
+    "Caloric Value": 899,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99.9
+  },
+  {
+    "food": "Oil, Corn",
+    "Caloric Value": 899,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99.9
+  },
+  {
+    "food": "Oil, Cottonseed",
+    "Caloric Value": 891,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99
+  },
+  {
+    "food": "Oil, Evening Primrose",
+    "Caloric Value": 899,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99.9
+  },
+  {
+    "food": "Oil, Grapeseed",
+    "Caloric Value": 899,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99.9
+  },
+  {
+    "food": "Oil, Hazelnut",
+    "Caloric Value": 899,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99.9
+  },
+  {
+    "food": "Oil, Olive",
+    "Caloric Value": 899,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99.9
+  },
+  {
+    "food": "Oil, Palm",
+    "Caloric Value": 899,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99.9
+  },
+  {
+    "food": "Oil, Peanut (groundnut)",
+    "Caloric Value": 899,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99.9
+  },
+  {
+    "food": "Oil, Rapeseed",
+    "Caloric Value": 899,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99.9
+  },
+  {
+    "food": "Oil, Safflower",
+    "Caloric Value": 899,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99.9
+  },
+  {
+    "food": "Oil, Sesame",
+    "Caloric Value": 898,
+    "Carbohydrates": 0,
+    "Protein": 0.2,
+    "Fat": 99.7
+  },
+  {
+    "food": "Oil, Soya",
+    "Caloric Value": 899,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99.9
+  },
+  {
+    "food": "Oil, Sunflower",
+    "Caloric Value": 899,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99.9
+  },
+  {
+    "food": "Oil, Vegetable, Average",
+    "Caloric Value": 899,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99.9
+  },
+  {
+    "food": "Oil, Walnut",
+    "Caloric Value": 899,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99.9
+  },
+  {
+    "food": "Oil, Wheatgerm",
+    "Caloric Value": 899,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 99.9
+  },
+  {
+    "food": "Olives, Green, in Brine, Drained, Flesh and Skin",
+    "Caloric Value": 103,
+    "Carbohydrates": 0,
+    "Protein": 0.9,
+    "Fat": 11
+  },
+  {
+    "food": "Olives, Green, in Brine, Drained, Flesh and Skin, Weighed with Stones",
+    "Caloric Value": 82,
+    "Carbohydrates": 0,
+    "Protein": 0.7,
+    "Fat": 8.8
+  },
+  {
+    "food": "Omelette, Cheese, Homemade",
+    "Caloric Value": 268,
+    "Carbohydrates": 0,
+    "Protein": 15.9,
+    "Fat": 22.7
+  },
+  {
+    "food": "Omelette, Plain, Homemade",
+    "Caloric Value": 191,
+    "Carbohydrates": 0,
+    "Protein": 10.9,
+    "Fat": 16.4
+  },
+  {
+    "food": "Orange Juice, Ambient, Uht",
+    "Caloric Value": 34,
+    "Carbohydrates": 8.5,
+    "Protein": 0.6,
+    "Fat": 0
+  },
+  {
+    "food": "Orange Juice, Chilled",
+    "Caloric Value": 36,
+    "Carbohydrates": 8.6,
+    "Protein": 0.9,
+    "Fat": 0
+  },
+  {
+    "food": "Orange Juice, Freshly Squeezed",
+    "Caloric Value": 33,
+    "Carbohydrates": 8.1,
+    "Protein": 0.6,
+    "Fat": 0
+  },
+  {
+    "food": "Orange Juice, Freshly Squeezed, Weighed as Whole Fruit",
+    "Caloric Value": 15,
+    "Carbohydrates": 3.7,
+    "Protein": 0.3,
+    "Fat": 0
+  },
+  {
+    "food": "Orange Roughy, Raw",
+    "Caloric Value": 126,
+    "Carbohydrates": 0,
+    "Protein": 14.7,
+    "Fat": 7
+  },
+  {
+    "food": "Oxtail, Meat Only, Stewed with Added Salt",
+    "Caloric Value": 243,
+    "Carbohydrates": 0,
+    "Protein": 30.5,
+    "Fat": 13.4
+  },
+  {
+    "food": "Oxtail, Meat Only, Stewed, Weighed with Fat and Bones",
+    "Caloric Value": 92,
+    "Carbohydrates": 0,
+    "Protein": 11.6,
+    "Fat": 5.1
+  },
+  {
+    "food": "Oxtail, Raw",
+    "Caloric Value": 171,
+    "Carbohydrates": 0,
+    "Protein": 20,
+    "Fat": 10.1
+  },
+  {
+    "food": "Pangasius, Flesh Only, Baked",
+    "Caloric Value": 109,
+    "Carbohydrates": 0,
+    "Protein": 21.8,
+    "Fat": 2.3
+  },
+  {
+    "food": "Pangasius, Flesh Only, Poached",
+    "Caloric Value": 102,
+    "Carbohydrates": 0,
+    "Protein": 20.5,
+    "Fat": 2.2
+  },
+  {
+    "food": "Pangasius, Flesh Only, Raw",
+    "Caloric Value": 74,
+    "Carbohydrates": 0,
+    "Protein": 14.9,
+    "Fat": 1.6
+  },
+  {
+    "food": "Parrot Fish, Raw",
+    "Caloric Value": 83,
+    "Carbohydrates": 0,
+    "Protein": 19.9,
+    "Fat": 0.4
+  },
+  {
+    "food": "Partridge, Meat Only, Roasted",
+    "Caloric Value": 212,
+    "Carbohydrates": 0,
+    "Protein": 36.7,
+    "Fat": 7.2
+  },
+  {
+    "food": "Partridge, Meat Only, Roasted, Weighed with Bone",
+    "Caloric Value": 127,
+    "Carbohydrates": 0,
+    "Protein": 22,
+    "Fat": 4.3
+  },
+  {
+    "food": "Peaches, Canned in Juice, Whole Contents",
+    "Caloric Value": 39,
+    "Carbohydrates": 9.7,
+    "Protein": 0.6,
+    "Fat": 0
+  },
+  {
+    "food": "Peaches, Canned in Syrup, Whole Contents",
+    "Caloric Value": 55,
+    "Carbohydrates": 14,
+    "Protein": 0.5,
+    "Fat": 0
+  },
+  {
+    "food": "Pears, Canned in Juice, Whole Contents",
+    "Caloric Value": 33,
+    "Carbohydrates": 8.5,
+    "Protein": 0.3,
+    "Fat": 0
+  },
+  {
+    "food": "Peppermint Creams, Homemade",
+    "Caloric Value": 366,
+    "Carbohydrates": 96.9,
+    "Protein": 0.7,
+    "Fat": 0
+  },
+  {
+    "food": "Pheasant, Meat Only, Roasted",
+    "Caloric Value": 220,
+    "Carbohydrates": 0,
+    "Protein": 27.9,
+    "Fat": 12
+  },
+  {
+    "food": "Pheasant, Meat Only, Roasted, Weighed with Bone",
+    "Caloric Value": 114,
+    "Carbohydrates": 0,
+    "Protein": 14.5,
+    "Fat": 6.2
+  },
+  {
+    "food": "Pigeon, Meat Only, Roasted",
+    "Caloric Value": 187,
+    "Carbohydrates": 0,
+    "Protein": 29,
+    "Fat": 7.9
+  },
+  {
+    "food": "Pigeon, Meat Only, Roasted, Weighed with Bone",
+    "Caloric Value": 88,
+    "Carbohydrates": 0,
+    "Protein": 13.6,
+    "Fat": 3.7
+  },
+  {
+    "food": "Pineapple, Canned in Juice, Whole Contents",
+    "Caloric Value": 47,
+    "Carbohydrates": 12.2,
+    "Protein": 0.3,
+    "Fat": 0
+  },
+  {
+    "food": "Pineapple, Canned in Syrup, Whole Contents",
+    "Caloric Value": 64,
+    "Carbohydrates": 16.5,
+    "Protein": 0.5,
+    "Fat": 0
+  },
+  {
+    "food": "Plaice, Flesh Only, Baked",
+    "Caloric Value": 99,
+    "Carbohydrates": 0,
+    "Protein": 21.3,
+    "Fat": 1.6
+  },
+  {
+    "food": "Plaice, Flesh Only, Raw",
+    "Caloric Value": 76,
+    "Carbohydrates": 0,
+    "Protein": 16.4,
+    "Fat": 1.2
+  },
+  {
+    "food": "Plaice, Flesh Only, Steamed",
+    "Caloric Value": 91,
+    "Carbohydrates": 0,
+    "Protein": 19.5,
+    "Fat": 1.4
+  },
+  {
+    "food": "Plaice, Flesh Only, Steamed, Fillets Weighed with Bones and Skin",
+    "Caloric Value": 68,
+    "Carbohydrates": 0,
+    "Protein": 14.5,
+    "Fat": 1.1
+  },
+  {
+    "food": "Pollock, Alaskan, Flesh Only, Baked",
+    "Caloric Value": 124,
+    "Carbohydrates": 0,
+    "Protein": 28.2,
+    "Fat": 1.2
+  },
+  {
+    "food": "Pollock, Alaskan, Flesh Only, Raw",
+    "Caloric Value": 72,
+    "Carbohydrates": 0,
+    "Protein": 16.4,
+    "Fat": 0.7
+  },
+  {
+    "food": "Pollock, Alaskan, Flesh Only, Steamed",
+    "Caloric Value": 120,
+    "Carbohydrates": 0,
+    "Protein": 27.4,
+    "Fat": 1.2
+  },
+  {
+    "food": "Pomegranate Juice Drink",
+    "Caloric Value": 44,
+    "Carbohydrates": 11.6,
+    "Protein": 0.2,
+    "Fat": 0
+  },
+  {
+    "food": "Pomfret, Black, Raw",
+    "Caloric Value": 99,
+    "Carbohydrates": 0,
+    "Protein": 18.8,
+    "Fat": 2.6
+  },
+  {
+    "food": "Pomfret, White, Raw",
+    "Caloric Value": 92,
+    "Carbohydrates": 0,
+    "Protein": 18.3,
+    "Fat": 2.1
+  },
+  {
+    "food": "Pork, Belly Joint, Roasted, Lean and Fat",
+    "Caloric Value": 293,
+    "Carbohydrates": 0,
+    "Protein": 25.1,
+    "Fat": 21.4
+  },
+  {
+    "food": "Pork, Belly Joint/slices, Grilled, Lean and Fat",
+    "Caloric Value": 320,
+    "Carbohydrates": 0,
+    "Protein": 27.4,
+    "Fat": 23.4
+  },
+  {
+    "food": "Pork, Belly Joint/slices, Raw, Lean and Fat",
+    "Caloric Value": 258,
+    "Carbohydrates": 0,
+    "Protein": 19.1,
+    "Fat": 20.2
+  },
+  {
+    "food": "Pork, Belly Joint/slices, Raw, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 238,
+    "Carbohydrates": 0,
+    "Protein": 17.6,
+    "Fat": 18.6
+  },
+  {
+    "food": "Pork, Crackling, Cooked",
+    "Caloric Value": 550,
+    "Carbohydrates": 0,
+    "Protein": 36.2,
+    "Fat": 45
+  },
+  {
+    "food": "Pork, Diced, Casseroled, Lean",
+    "Caloric Value": 195,
+    "Carbohydrates": 0,
+    "Protein": 36.8,
+    "Fat": 5.3
+  },
+  {
+    "food": "Pork, Diced, Casseroled, Lean and Fat",
+    "Caloric Value": 203,
+    "Carbohydrates": 0,
+    "Protein": 36.3,
+    "Fat": 6.4
+  },
+  {
+    "food": "Pork, Diced, Kebabs, Grilled, Lean",
+    "Caloric Value": 200,
+    "Carbohydrates": 0,
+    "Protein": 37.9,
+    "Fat": 5.4
+  },
+  {
+    "food": "Pork, Diced, Kebabs, Grilled, Lean and Fat",
+    "Caloric Value": 208,
+    "Carbohydrates": 0,
+    "Protein": 37.4,
+    "Fat": 6.5
+  },
+  {
+    "food": "Pork, Diced, Raw, Lean",
+    "Caloric Value": 122,
+    "Carbohydrates": 0,
+    "Protein": 23.1,
+    "Fat": 3.3
+  },
+  {
+    "food": "Pork, Diced, Raw, Lean and Fat",
+    "Caloric Value": 132,
+    "Carbohydrates": 0,
+    "Protein": 22.8,
+    "Fat": 4.5
+  },
+  {
+    "food": "Pork, Fat, Average, Cooked",
+    "Caloric Value": 515,
+    "Carbohydrates": 0,
+    "Protein": 14.2,
+    "Fat": 50.9
+  },
+  {
+    "food": "Pork, Fat, Average, Raw",
+    "Caloric Value": 548,
+    "Carbohydrates": 0,
+    "Protein": 10.1,
+    "Fat": 56.4
+  },
+  {
+    "food": "Pork, Fillet Medallions, Grilled Lean",
+    "Caloric Value": 152,
+    "Carbohydrates": 0,
+    "Protein": 36.3,
+    "Fat": 0.8
+  },
+  {
+    "food": "Pork, Fillet Medallions, Grilled, Lean and Fat",
+    "Caloric Value": 161,
+    "Carbohydrates": 0,
+    "Protein": 35.9,
+    "Fat": 1.9
+  },
+  {
+    "food": "Pork, Fillet Medallions, Raw, Lean",
+    "Caloric Value": 96,
+    "Carbohydrates": 0,
+    "Protein": 22.8,
+    "Fat": 0.5
+  },
+  {
+    "food": "Pork, Fillet Medallions, Raw, Lean and Fat",
+    "Caloric Value": 106,
+    "Carbohydrates": 0,
+    "Protein": 22.6,
+    "Fat": 1.8
+  },
+  {
+    "food": "Pork, Fillet Strips, Stir-fried in Rapeseed Oil, Lean",
+    "Caloric Value": 168,
+    "Carbohydrates": 0,
+    "Protein": 35.8,
+    "Fat": 2.7
+  },
+  {
+    "food": "Pork, Hand, Shoulder Joint, Raw, Lean",
+    "Caloric Value": 121,
+    "Carbohydrates": 0,
+    "Protein": 20.8,
+    "Fat": 4.2
+  },
+  {
+    "food": "Pork, Hand, Shoulder Joint, Raw, Lean and Fat",
+    "Caloric Value": 218,
+    "Carbohydrates": 0,
+    "Protein": 18.1,
+    "Fat": 16.2
+  },
+  {
+    "food": "Pork, Hand, Shoulder Joint, Roasted, Lean",
+    "Caloric Value": 202,
+    "Carbohydrates": 0,
+    "Protein": 30.8,
+    "Fat": 8.8
+  },
+  {
+    "food": "Pork, Hand, Shoulder Joint, Roasted, Lean and Fat",
+    "Caloric Value": 259,
+    "Carbohydrates": 0,
+    "Protein": 27.5,
+    "Fat": 16.5
+  },
+  {
+    "food": "Pork, Lean, Average, Raw",
+    "Caloric Value": 116,
+    "Carbohydrates": 0,
+    "Protein": 22.2,
+    "Fat": 3.1
+  },
+  {
+    "food": "Pork, Leg Joint, Raw, Lean",
+    "Caloric Value": 122,
+    "Carbohydrates": 0,
+    "Protein": 23.1,
+    "Fat": 3.3
+  },
+  {
+    "food": "Pork, Leg Joint, Raw, Lean and Fat",
+    "Caloric Value": 215,
+    "Carbohydrates": 0,
+    "Protein": 19.9,
+    "Fat": 15
+  },
+  {
+    "food": "Pork, Leg Joint, Raw, Lean and Fat, Trimmed",
+    "Caloric Value": 142,
+    "Carbohydrates": 0,
+    "Protein": 22.4,
+    "Fat": 5.8
+  },
+  {
+    "food": "Pork, Leg Joint, Roasted, Lean and Fat",
+    "Caloric Value": 261,
+    "Carbohydrates": 0,
+    "Protein": 29.6,
+    "Fat": 15.9
+  },
+  {
+    "food": "Pork, Leg Joint, Roasted, Lean and Fat, Trimmed",
+    "Caloric Value": 203,
+    "Carbohydrates": 0,
+    "Protein": 32.5,
+    "Fat": 8.1
+  },
+  {
+    "food": "Pork, Leg Joint, Roasted, Lean",
+    "Caloric Value": 186,
+    "Carbohydrates": 0,
+    "Protein": 33.3,
+    "Fat": 5.9
+  },
+  {
+    "food": "Pork, Loin Chops, Grilled, Lean",
+    "Caloric Value": 194,
+    "Carbohydrates": 0,
+    "Protein": 35.1,
+    "Fat": 5.9
+  },
+  {
+    "food": "Pork, Loin Chops, Grilled, Lean and Fat",
+    "Caloric Value": 237,
+    "Carbohydrates": 0,
+    "Protein": 33.3,
+    "Fat": 11.5
+  },
+  {
+    "food": "Pork, Loin Chops, Raw, Lean and Fat",
+    "Caloric Value": 191,
+    "Carbohydrates": 0,
+    "Protein": 21.3,
+    "Fat": 11.7
+  },
+  {
+    "food": "Pork, Loin Chops, Raw, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 162,
+    "Carbohydrates": 0,
+    "Protein": 18.1,
+    "Fat": 10
+  },
+  {
+    "food": "Pork, Loin Chops, Roasted, Lean",
+    "Caloric Value": 196,
+    "Carbohydrates": 0,
+    "Protein": 39.6,
+    "Fat": 4.2
+  },
+  {
+    "food": "Pork, Loin Chops, Roasted, Lean and Fat",
+    "Caloric Value": 247,
+    "Carbohydrates": 0,
+    "Protein": 36.2,
+    "Fat": 11.4
+  },
+  {
+    "food": "Pork, Loin Chops, Roasted, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 191,
+    "Carbohydrates": 0,
+    "Protein": 27.9,
+    "Fat": 8.8
+  },
+  {
+    "food": "Pork, Loin Medallions, Raw, Lean",
+    "Caloric Value": 116,
+    "Carbohydrates": 0,
+    "Protein": 24.8,
+    "Fat": 1.9
+  },
+  {
+    "food": "Pork, Loin Medallions, Raw, Lean and Fat",
+    "Caloric Value": 141,
+    "Carbohydrates": 0,
+    "Protein": 23,
+    "Fat": 5.4
+  },
+  {
+    "food": "Pork, Loin Medallions, Raw, Lean and Fat, Trimmed",
+    "Caloric Value": 122,
+    "Carbohydrates": 0,
+    "Protein": 23.4,
+    "Fat": 3.1
+  },
+  {
+    "food": "Pork, Loin Steaks, Fried in Rapeseed Oil, Lean",
+    "Caloric Value": 178,
+    "Carbohydrates": 0,
+    "Protein": 33.9,
+    "Fat": 4.7
+  },
+  {
+    "food": "Pork, Loin Steaks, Fried in Rapeseed Oil, Lean and Fat",
+    "Caloric Value": 235,
+    "Carbohydrates": 0,
+    "Protein": 31.7,
+    "Fat": 12
+  },
+  {
+    "food": "Pork, Loin Steaks, Grilled, Lean",
+    "Caloric Value": 194,
+    "Carbohydrates": 0,
+    "Protein": 35.1,
+    "Fat": 5.9
+  },
+  {
+    "food": "Pork, Loin Steaks, Grilled, Lean and Fat",
+    "Caloric Value": 247,
+    "Carbohydrates": 0,
+    "Protein": 32.7,
+    "Fat": 12.9
+  },
+  {
+    "food": "Pork, Loin Steaks, Grilled, Lean and Fat, Trimmed",
+    "Caloric Value": 210,
+    "Carbohydrates": 0,
+    "Protein": 34.4,
+    "Fat": 8
+  },
+  {
+    "food": "Pork, Loin Steaks, Raw, Lean",
+    "Caloric Value": 110,
+    "Carbohydrates": 0,
+    "Protein": 23.2,
+    "Fat": 1.9
+  },
+  {
+    "food": "Pork, Loin Steaks, Raw, Lean and Fat",
+    "Caloric Value": 187,
+    "Carbohydrates": 0,
+    "Protein": 21.4,
+    "Fat": 11.2
+  },
+  {
+    "food": "Pork, Loin Steaks, Raw, Lean and Fat, Trimmed",
+    "Caloric Value": 140,
+    "Carbohydrates": 0,
+    "Protein": 22.5,
+    "Fat": 5.5
+  },
+  {
+    "food": "Pork, Loin Steaks, Stewed, Lean",
+    "Caloric Value": 157,
+    "Carbohydrates": 0,
+    "Protein": 33.2,
+    "Fat": 2.7
+  },
+  {
+    "food": "Pork, Loin Steaks, Stewed, Lean and Fat",
+    "Caloric Value": 212,
+    "Carbohydrates": 0,
+    "Protein": 31.3,
+    "Fat": 9.7
+  },
+  {
+    "food": "Pork, Mince, Raw",
+    "Caloric Value": 164,
+    "Carbohydrates": 0,
+    "Protein": 19.2,
+    "Fat": 9.7
+  },
+  {
+    "food": "Pork, Mince, Stewed",
+    "Caloric Value": 191,
+    "Carbohydrates": 0,
+    "Protein": 24.4,
+    "Fat": 10.4
+  },
+  {
+    "food": "Pork, Shoulder Chops (collar), Braised, Lean",
+    "Caloric Value": 213,
+    "Carbohydrates": 0,
+    "Protein": 30.5,
+    "Fat": 10.1
+  },
+  {
+    "food": "Pork, Shoulder Chops (collar), Braised, Lean and Fat",
+    "Caloric Value": 247,
+    "Carbohydrates": 0,
+    "Protein": 28.1,
+    "Fat": 15
+  },
+  {
+    "food": "Pork, Shoulder Chops (collar), Braised, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 190,
+    "Carbohydrates": 0,
+    "Protein": 21.6,
+    "Fat": 11.5
+  },
+  {
+    "food": "Pork, Shoulder Chops (collar), Raw, Lean and Fat",
+    "Caloric Value": 186,
+    "Carbohydrates": 0,
+    "Protein": 18.5,
+    "Fat": 12.4
+  },
+  {
+    "food": "Pork, Shoulder Chops (collar), Raw, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 147,
+    "Carbohydrates": 0,
+    "Protein": 14.6,
+    "Fat": 9.8
+  },
+  {
+    "food": "Pork, Shoulder Joint (collar), Pot-roasted, Lean",
+    "Caloric Value": 201,
+    "Carbohydrates": 0,
+    "Protein": 30,
+    "Fat": 9
+  },
+  {
+    "food": "Pork, Shoulder Joint (collar), Pot-roasted, Lean and Fat",
+    "Caloric Value": 260,
+    "Carbohydrates": 0,
+    "Protein": 24.4,
+    "Fat": 18
+  },
+  {
+    "food": "Pork, Shoulder Joint (collar), Raw, Lean and Fat",
+    "Caloric Value": 218,
+    "Carbohydrates": 0,
+    "Protein": 17.6,
+    "Fat": 16.4
+  },
+  {
+    "food": "Pork, Shoulder Joint (collar), Raw, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 161,
+    "Carbohydrates": 0,
+    "Protein": 13.1,
+    "Fat": 12.1
+  },
+  {
+    "food": "Pork, Shoulder Steaks (collar), Grilled, Lean and Fat",
+    "Caloric Value": 292,
+    "Carbohydrates": 0,
+    "Protein": 29.2,
+    "Fat": 19.5
+  },
+  {
+    "food": "Pork, Shoulder Steaks (collar), Grilled, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 132,
+    "Carbohydrates": 0,
+    "Protein": 13.1,
+    "Fat": 8.8
+  },
+  {
+    "food": "Pork, Shoulder Steaks (collar), Raw, Lean and Fat",
+    "Caloric Value": 168,
+    "Carbohydrates": 0,
+    "Protein": 18.7,
+    "Fat": 10.4
+  },
+  {
+    "food": "Pork, Shoulder Steaks (collar), Raw, Lean and Fat, Weighed with Bone",
+    "Caloric Value": 94,
+    "Carbohydrates": 0,
+    "Protein": 9,
+    "Fat": 6.4
+  },
+  {
+    "food": "Pork, Spare Ribs, Raw, Lean and Fat",
+    "Caloric Value": 195,
+    "Carbohydrates": 0,
+    "Protein": 18.7,
+    "Fat": 13.4
+  },
+  {
+    "food": "Pork, Trotters and Tails, Boiled with Added Salt",
+    "Caloric Value": 280,
+    "Carbohydrates": 0,
+    "Protein": 19.8,
+    "Fat": 22.3
+  },
+  {
+    "food": "Port",
+    "Caloric Value": 157,
+    "Carbohydrates": 12,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "Poussin, Raw, Meat and Skin",
+    "Caloric Value": 202,
+    "Carbohydrates": 0,
+    "Protein": 19.1,
+    "Fat": 13.9
+  },
+  {
+    "food": "Poussin, Raw, Meat and Skin, Weighed with Bone",
+    "Caloric Value": 117,
+    "Carbohydrates": 0,
+    "Protein": 11.1,
+    "Fat": 8.1
+  },
+  {
+    "food": "Prawns, King, Grilled From Raw",
+    "Caloric Value": 102,
+    "Carbohydrates": 0,
+    "Protein": 23.5,
+    "Fat": 0.9
+  },
+  {
+    "food": "Prawns, King, Purchased Cooked",
+    "Caloric Value": 68,
+    "Carbohydrates": 0,
+    "Protein": 16.2,
+    "Fat": 0.4
+  },
+  {
+    "food": "Prawns, King, Purchased Cooked, Weighed with Shells",
+    "Caloric Value": 37,
+    "Carbohydrates": 0,
+    "Protein": 8.7,
+    "Fat": 0.2
+  },
+  {
+    "food": "Prawns, King, Raw",
+    "Caloric Value": 77,
+    "Carbohydrates": 0,
+    "Protein": 17.6,
+    "Fat": 0.7
+  },
+  {
+    "food": "Prawns, Standard, Dried",
+    "Caloric Value": 377,
+    "Carbohydrates": 0,
+    "Protein": 83.1,
+    "Fat": 4.9
+  },
+  {
+    "food": "Prawns, Standard, Purchased Cooked",
+    "Caloric Value": 70,
+    "Carbohydrates": 0,
+    "Protein": 15.4,
+    "Fat": 0.9
+  },
+  {
+    "food": "Pre-mixed Spirit Based Drinks",
+    "Caloric Value": 52,
+    "Carbohydrates": 8,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Rabbit, Raw, Meat Only",
+    "Caloric Value": 137,
+    "Carbohydrates": 0,
+    "Protein": 21.9,
+    "Fat": 5.5
+  },
+  {
+    "food": "Rabbit, Stewed, Meat Only",
+    "Caloric Value": 114,
+    "Carbohydrates": 0,
+    "Protein": 21.2,
+    "Fat": 3.2
+  },
+  {
+    "food": "Rabbit, Stewed, Meat Only, Weighed with Bone",
+    "Caloric Value": 68,
+    "Carbohydrates": 0,
+    "Protein": 12.7,
+    "Fat": 1.9
+  },
+  {
+    "food": "Red Snapper, Flesh Only, Fried in Blended Oil, Weighed with Bones and Skin",
+    "Caloric Value": 126,
+    "Carbohydrates": 0,
+    "Protein": 24.5,
+    "Fat": 3.1
+  },
+  {
+    "food": "Red Snapper, Flesh Only, Fried in Sunflower Oil",
+    "Caloric Value": 126,
+    "Carbohydrates": 0,
+    "Protein": 24.5,
+    "Fat": 3.1
+  },
+  {
+    "food": "Red Snapper, Flesh Only, Fried in Sunflower Oil, Weighed with Bones and Skin",
+    "Caloric Value": 64,
+    "Carbohydrates": 0,
+    "Protein": 12.5,
+    "Fat": 1.6
+  },
+  {
+    "food": "Red Snapper, Flesh Only, Raw",
+    "Caloric Value": 90,
+    "Carbohydrates": 0,
+    "Protein": 19.6,
+    "Fat": 1.3
+  },
+  {
+    "food": "Redcurrants, Raw",
+    "Caloric Value": 21,
+    "Carbohydrates": 4.4,
+    "Protein": 1.1,
+    "Fat": 0
+  },
+  {
+    "food": "Redcurrants, Stewed with Sugar",
+    "Caloric Value": 53,
+    "Carbohydrates": 13.3,
+    "Protein": 0.9,
+    "Fat": 0
+  },
+  {
+    "food": "Redcurrants, Stewed Without Sugar",
+    "Caloric Value": 17,
+    "Carbohydrates": 3.8,
+    "Protein": 0.9,
+    "Fat": 0
+  },
+  {
+    "food": "Redfish, Raw",
+    "Caloric Value": 98,
+    "Carbohydrates": 0,
+    "Protein": 18.4,
+    "Fat": 2.7
+  },
+  {
+    "food": "Rock Salmon/dogfish, Raw",
+    "Caloric Value": 154,
+    "Carbohydrates": 0,
+    "Protein": 16.6,
+    "Fat": 9.7
+  },
+  {
+    "food": "Rocket, Raw",
+    "Caloric Value": 18,
+    "Carbohydrates": 0,
+    "Protein": 3.6,
+    "Fat": 0.4
+  },
+  {
+    "food": "Roe, Cod, Hard, Raw",
+    "Caloric Value": 104,
+    "Carbohydrates": 0,
+    "Protein": 21.7,
+    "Fat": 1.9
+  },
+  {
+    "food": "Roe, Herring, Soft, Raw",
+    "Caloric Value": 91,
+    "Carbohydrates": 0,
+    "Protein": 16.8,
+    "Fat": 2.6
+  },
+  {
+    "food": "Rohu, Raw",
+    "Caloric Value": 79,
+    "Carbohydrates": 0,
+    "Protein": 16.6,
+    "Fat": 1.4
+  },
+  {
+    "food": "Salmon, Farmed, Flesh Only, Baked",
+    "Caloric Value": 232,
+    "Carbohydrates": 0,
+    "Protein": 25.2,
+    "Fat": 14.6
+  },
+  {
+    "food": "Salmon, Farmed, Flesh Only, Grilled",
+    "Caloric Value": 239,
+    "Carbohydrates": 0,
+    "Protein": 24.6,
+    "Fat": 15.6
+  },
+  {
+    "food": "Salmon, Farmed, Flesh Only, Grilled, Weighed with Bones and Skin",
+    "Caloric Value": 208,
+    "Carbohydrates": 0,
+    "Protein": 21.4,
+    "Fat": 13.6
+  },
+  {
+    "food": "Salmon, Farmed, Flesh Only, Raw",
+    "Caloric Value": 217,
+    "Carbohydrates": 0,
+    "Protein": 20.4,
+    "Fat": 15
+  },
+  {
+    "food": "Salmon, Farmed, Flesh Only, Steamed",
+    "Caloric Value": 261,
+    "Carbohydrates": 0,
+    "Protein": 23.6,
+    "Fat": 18.5
+  },
+  {
+    "food": "Salmon, Farmed, Flesh Only, Steamed, Fillets Weighed with Bones and Skin",
+    "Caloric Value": 227,
+    "Carbohydrates": 0,
+    "Protein": 20.5,
+    "Fat": 16.1
+  },
+  {
+    "food": "Salmon, Pink, Canned in Brine, Drained",
+    "Caloric Value": 138,
+    "Carbohydrates": 0,
+    "Protein": 23.6,
+    "Fat": 4.8
+  },
+  {
+    "food": "Salmon, Red, Canned in Brine, Drained",
+    "Caloric Value": 160,
+    "Carbohydrates": 0,
+    "Protein": 23.5,
+    "Fat": 7.3
+  },
+  {
+    "food": "Salmon, Red, Canned in Brine, Skinless and Boneless, Drained",
+    "Caloric Value": 153,
+    "Carbohydrates": 0,
+    "Protein": 23.2,
+    "Fat": 6.7
+  },
+  {
+    "food": "Salmon, Wild, Baked",
+    "Caloric Value": 215,
+    "Carbohydrates": 0,
+    "Protein": 26.5,
+    "Fat": 12.1
+  },
+  {
+    "food": "Salmon, Wild, Flesh Only, Raw",
+    "Caloric Value": 179,
+    "Carbohydrates": 0,
+    "Protein": 22.1,
+    "Fat": 10.1
+  },
+  {
+    "food": "Salmon, Wild, Grilled",
+    "Caloric Value": 210,
+    "Carbohydrates": 0,
+    "Protein": 25.9,
+    "Fat": 11.8
+  },
+  {
+    "food": "Salmon, Wild, Steamed",
+    "Caloric Value": 206,
+    "Carbohydrates": 0,
+    "Protein": 25.3,
+    "Fat": 11.6
+  },
+  {
+    "food": "Salted Fish, Chinese, Bones Removed, Steamed",
+    "Caloric Value": 155,
+    "Carbohydrates": 0,
+    "Protein": 33.9,
+    "Fat": 2.2
+  },
+  {
+    "food": "Sardines, Canned in Brine, Drained",
+    "Caloric Value": 170,
+    "Carbohydrates": 0,
+    "Protein": 22.1,
+    "Fat": 9.1
+  },
+  {
+    "food": "Sardines, Canned in Olive Oil, Drained",
+    "Caloric Value": 220,
+    "Carbohydrates": 0,
+    "Protein": 23.3,
+    "Fat": 14.1
+  },
+  {
+    "food": "Sardines, Canned in Sunflower Oil, Drained",
+    "Caloric Value": 220,
+    "Carbohydrates": 0,
+    "Protein": 23.3,
+    "Fat": 14.1
+  },
+  {
+    "food": "Sardines, Flesh Only, Grilled",
+    "Caloric Value": 172,
+    "Carbohydrates": 0,
+    "Protein": 25.4,
+    "Fat": 7.8
+  },
+  {
+    "food": "Sardines, Flesh Only, Grilled, Weighed with Skin and Bones",
+    "Caloric Value": 108,
+    "Carbohydrates": 0,
+    "Protein": 16,
+    "Fat": 4.9
+  },
+  {
+    "food": "Sardines, Flesh Only, Raw",
+    "Caloric Value": 134,
+    "Carbohydrates": 0,
+    "Protein": 19.8,
+    "Fat": 6.1
+  },
+  {
+    "food": "Seakale, Stem Only, Boiled in Unsalted Water",
+    "Caloric Value": 8,
+    "Carbohydrates": 0.6,
+    "Protein": 1.4,
+    "Fat": 0
+  },
+  {
+    "food": "Seaweed, Irish Moss, Raw",
+    "Caloric Value": 8,
+    "Carbohydrates": 0,
+    "Protein": 1.5,
+    "Fat": 0.2
+  },
+  {
+    "food": "Seaweed, Kombu, Dried, Raw",
+    "Caloric Value": 43,
+    "Carbohydrates": 0,
+    "Protein": 7.1,
+    "Fat": 1.6
+  },
+  {
+    "food": "Seaweed, Nori, Dried, Raw",
+    "Caloric Value": 136,
+    "Carbohydrates": 0,
+    "Protein": 30.7,
+    "Fat": 1.5
+  },
+  {
+    "food": "Seaweed, Wakame, Dried, Raw",
+    "Caloric Value": 71,
+    "Carbohydrates": 0,
+    "Protein": 12.4,
+    "Fat": 2.4
+  },
+  {
+    "food": "Shandy, 50% Lager, Homemade",
+    "Caloric Value": 23,
+    "Carbohydrates": 2.9,
+    "Protein": 0.2,
+    "Fat": 0
+  },
+  {
+    "food": "Shandy, Bottled or Canned",
+    "Caloric Value": 24,
+    "Carbohydrates": 5,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Shark, Raw",
+    "Caloric Value": 102,
+    "Carbohydrates": 0,
+    "Protein": 23,
+    "Fat": 1.1
+  },
+  {
+    "food": "Sharon Fruit, Flesh Only",
+    "Caloric Value": 73,
+    "Carbohydrates": 18.6,
+    "Protein": 0.8,
+    "Fat": 0
+  },
+  {
+    "food": "Sherry, Medium",
+    "Caloric Value": 116,
+    "Carbohydrates": 5.9,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "Shish Kebab, Meat Only",
+    "Caloric Value": 206,
+    "Carbohydrates": 0,
+    "Protein": 29,
+    "Fat": 10
+  },
+  {
+    "food": "Shrimps, Boiled",
+    "Caloric Value": 117,
+    "Carbohydrates": 0,
+    "Protein": 23.8,
+    "Fat": 2.4
+  },
+  {
+    "food": "Shrimps, Boiled, Weighed with Shells",
+    "Caloric Value": 39,
+    "Carbohydrates": 0,
+    "Protein": 7.9,
+    "Fat": 0.8
+  },
+  {
+    "food": "Shrimps, Canned in Brine, Drained",
+    "Caloric Value": 94,
+    "Carbohydrates": 0,
+    "Protein": 20.8,
+    "Fat": 1.2
+  },
+  {
+    "food": "Shrimps, Dried",
+    "Caloric Value": 245,
+    "Carbohydrates": 0,
+    "Protein": 55.8,
+    "Fat": 2.4
+  },
+  {
+    "food": "Shrimps, Frozen",
+    "Caloric Value": 73,
+    "Carbohydrates": 0,
+    "Protein": 16.5,
+    "Fat": 0.8
+  },
+  {
+    "food": "Skate, Grilled",
+    "Caloric Value": 79,
+    "Carbohydrates": 0,
+    "Protein": 18.9,
+    "Fat": 0.5
+  },
+  {
+    "food": "Skate, Grilled, Weighed with Bones",
+    "Caloric Value": 59,
+    "Carbohydrates": 0,
+    "Protein": 14,
+    "Fat": 0.3
+  },
+  {
+    "food": "Skate, Raw",
+    "Caloric Value": 64,
+    "Carbohydrates": 0,
+    "Protein": 15.1,
+    "Fat": 0.4
+  },
+  {
+    "food": "Sole, Flesh Only, Grilled, Fillets Weighed with Skin",
+    "Caloric Value": 71,
+    "Carbohydrates": 0,
+    "Protein": 16.6,
+    "Fat": 0.5
+  },
+  {
+    "food": "Soy Sauce, Light and Dark Varieties",
+    "Caloric Value": 79,
+    "Carbohydrates": 17.9,
+    "Protein": 3,
+    "Fat": 0
+  },
+  {
+    "food": "Spirits, 40% Volume",
+    "Caloric Value": 222,
+    "Carbohydrates": 0,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Sprats, Fried",
+    "Caloric Value": 415,
+    "Carbohydrates": 0,
+    "Protein": 24.9,
+    "Fat": 35
+  },
+  {
+    "food": "Sprats, Fried, Weighed with Bones",
+    "Caloric Value": 249,
+    "Carbohydrates": 0,
+    "Protein": 14.9,
+    "Fat": 21
+  },
+  {
+    "food": "Sprats, Raw",
+    "Caloric Value": 172,
+    "Carbohydrates": 0,
+    "Protein": 18.3,
+    "Fat": 11
+  },
+  {
+    "food": "Spring Onions, Bulbs Only, Raw",
+    "Caloric Value": 35,
+    "Carbohydrates": 8.5,
+    "Protein": 0.9,
+    "Fat": 0
+  },
+  {
+    "food": "Stout, Guinness",
+    "Caloric Value": 37,
+    "Carbohydrates": 3.2,
+    "Protein": 0.4,
+    "Fat": 0
+  },
+  {
+    "food": "Suet, Shredded",
+    "Caloric Value": 826,
+    "Carbohydrates": 12.1,
+    "Protein": 0,
+    "Fat": 86.7
+  },
+  {
+    "food": "Sugar, Brown",
+    "Caloric Value": 380,
+    "Carbohydrates": 101.3,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "Sugar, Demerara",
+    "Caloric Value": 394,
+    "Carbohydrates": 104.5,
+    "Protein": 0.5,
+    "Fat": 0
+  },
+  {
+    "food": "Sugar, Icing",
+    "Caloric Value": 393,
+    "Carbohydrates": 104.9,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Sugar, White",
+    "Caloric Value": 394,
+    "Carbohydrates": 105,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Sweetbread, Lamb, Fried in Corn Oil",
+    "Caloric Value": 217,
+    "Carbohydrates": 0,
+    "Protein": 28.7,
+    "Fat": 11.4
+  },
+  {
+    "food": "Sweetbread, Lamb, Raw",
+    "Caloric Value": 131,
+    "Carbohydrates": 0,
+    "Protein": 15.3,
+    "Fat": 7.8
+  },
+  {
+    "food": "Sweets, Boiled",
+    "Caloric Value": 327,
+    "Carbohydrates": 87.1,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Sweets, Sherbert",
+    "Caloric Value": 355,
+    "Carbohydrates": 93.9,
+    "Protein": 0.6,
+    "Fat": 0
+  },
+  {
+    "food": "Swordfish, Flesh Only, Grilled",
+    "Caloric Value": 139,
+    "Carbohydrates": 0,
+    "Protein": 22.9,
+    "Fat": 5.2
+  },
+  {
+    "food": "Swordfish, Flesh Only, Grilled, Weighed with Bones and Skin",
+    "Caloric Value": 123,
+    "Carbohydrates": 0,
+    "Protein": 20.4,
+    "Fat": 4.6
+  },
+  {
+    "food": "Swordfish, Flesh Only, Raw",
+    "Caloric Value": 109,
+    "Carbohydrates": 0,
+    "Protein": 18,
+    "Fat": 4.1
+  },
+  {
+    "food": "Syrup, Corn, Dark",
+    "Caloric Value": 282,
+    "Carbohydrates": 76.6,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Syrup, Golden",
+    "Caloric Value": 298,
+    "Carbohydrates": 79,
+    "Protein": 0.3,
+    "Fat": 0
+  },
+  {
+    "food": "Tea, Chinese, Leaves, Infusion",
+    "Caloric Value": 1,
+    "Carbohydrates": 0.2,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "Tea, Herbal, Infusion",
+    "Caloric Value": 1,
+    "Carbohydrates": 0.2,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Tilapia, Raw",
+    "Caloric Value": 85,
+    "Carbohydrates": 0,
+    "Protein": 17.8,
+    "Fat": 1.5
+  },
+  {
+    "food": "Tongue, Lamb, Raw",
+    "Caloric Value": 193,
+    "Carbohydrates": 0,
+    "Protein": 15.3,
+    "Fat": 14.6
+  },
+  {
+    "food": "Tongue, Ox, Meat Only, Pickled, Raw",
+    "Caloric Value": 220,
+    "Carbohydrates": 0,
+    "Protein": 15.7,
+    "Fat": 17.5
+  },
+  {
+    "food": "Tongue, Ox, Meat Only, Pickled, Stewed",
+    "Caloric Value": 293,
+    "Carbohydrates": 0,
+    "Protein": 19.5,
+    "Fat": 23.9
+  },
+  {
+    "food": "Tongue, Ox, Meat Only, Stewed",
+    "Caloric Value": 242,
+    "Carbohydrates": 0,
+    "Protein": 19.4,
+    "Fat": 18.3
+  },
+  {
+    "food": "Tongue, Sheep, Meat Only, Stewed",
+    "Caloric Value": 289,
+    "Carbohydrates": 0,
+    "Protein": 18.2,
+    "Fat": 24
+  },
+  {
+    "food": "Tonic Water",
+    "Caloric Value": 22,
+    "Carbohydrates": 5.9,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "food": "Treacle, Black",
+    "Caloric Value": 257,
+    "Carbohydrates": 67.2,
+    "Protein": 1.2,
+    "Fat": 0
+  },
+  {
+    "food": "Tripe, Dressed, Raw",
+    "Caloric Value": 33,
+    "Carbohydrates": 0,
+    "Protein": 7.1,
+    "Fat": 0.5
+  },
+  {
+    "food": "Tripe, Dressed, Stewed in Milk",
+    "Caloric Value": 100,
+    "Carbohydrates": 0,
+    "Protein": 14.8,
+    "Fat": 4.5
+  },
+  {
+    "food": "Trout, Brown, Raw",
+    "Caloric Value": 112,
+    "Carbohydrates": 0,
+    "Protein": 19.4,
+    "Fat": 3.8
+  },
+  {
+    "food": "Trout, Brown, Steamed",
+    "Caloric Value": 135,
+    "Carbohydrates": 0,
+    "Protein": 23.5,
+    "Fat": 4.5
+  },
+  {
+    "food": "Trout, Brown, Steamed, Weighed with Bones",
+    "Caloric Value": 89,
+    "Carbohydrates": 0,
+    "Protein": 15.5,
+    "Fat": 3
+  },
+  {
+    "food": "Trout, Rainbow, Baked, Flesh Only, Fillets Weighed with Bones and Skin",
+    "Caloric Value": 131,
+    "Carbohydrates": 0,
+    "Protein": 20.7,
+    "Fat": 5.3
+  },
+  {
+    "food": "Trout, Rainbow, Flesh Only, Baked",
+    "Caloric Value": 150,
+    "Carbohydrates": 0,
+    "Protein": 23.8,
+    "Fat": 6.1
+  },
+  {
+    "food": "Trout, Rainbow, Flesh Only, Raw",
+    "Caloric Value": 127,
+    "Carbohydrates": 0,
+    "Protein": 19.9,
+    "Fat": 5.3
+  },
+  {
+    "food": "Tuna, Canned in Brine, Drained",
+    "Caloric Value": 109,
+    "Carbohydrates": 0,
+    "Protein": 24.9,
+    "Fat": 1
+  },
+  {
+    "food": "Tuna, Canned in Sunflower Oil, Drained",
+    "Caloric Value": 159,
+    "Carbohydrates": 0,
+    "Protein": 25.4,
+    "Fat": 6.4
+  },
+  {
+    "food": "Tuna, Flesh Only, Baked",
+    "Caloric Value": 136,
+    "Carbohydrates": 0,
+    "Protein": 32.3,
+    "Fat": 0.8
+  },
+  {
+    "food": "Tuna, Flesh Only, Raw",
+    "Caloric Value": 107,
+    "Carbohydrates": 0,
+    "Protein": 25.2,
+    "Fat": 0.7
+  },
+  {
+    "food": "Turbot, Flesh Only, Grilled",
+    "Caloric Value": 122,
+    "Carbohydrates": 0,
+    "Protein": 22.7,
+    "Fat": 3.5
+  },
+  {
+    "food": "Turbot, Flesh Only, Grilled, Weighed with Bones and Skin",
+    "Caloric Value": 76,
+    "Carbohydrates": 0,
+    "Protein": 14.1,
+    "Fat": 2.1
+  },
+  {
+    "food": "Turbot, Flesh Only, Raw",
+    "Caloric Value": 95,
+    "Carbohydrates": 0,
+    "Protein": 17.7,
+    "Fat": 2.7
+  },
+  {
+    "food": "Turkey, Breast, Fillet, Grilled, Meat Only",
+    "Caloric Value": 155,
+    "Carbohydrates": 0,
+    "Protein": 35,
+    "Fat": 1.7
+  },
+  {
+    "food": "Turkey, Dark Meat, Raw",
+    "Caloric Value": 104,
+    "Carbohydrates": 0,
+    "Protein": 20.4,
+    "Fat": 2.5
+  },
+  {
+    "food": "Turkey, Dark Meat, Roasted",
+    "Caloric Value": 177,
+    "Carbohydrates": 0,
+    "Protein": 29.4,
+    "Fat": 6.6
+  },
+  {
+    "food": "Turkey, Drumsticks, Roasted, Meat and Skin",
+    "Caloric Value": 186,
+    "Carbohydrates": 0,
+    "Protein": 27.4,
+    "Fat": 8.5
+  },
+  {
+    "food": "Turkey, Drumsticks, Roasted, Meat and Skin, Weighed with Bone",
+    "Caloric Value": 134,
+    "Carbohydrates": 0,
+    "Protein": 19.7,
+    "Fat": 6.1
+  },
+  {
+    "food": "Turkey, Drumsticks, Roasted, Meat Only",
+    "Caloric Value": 162,
+    "Carbohydrates": 0,
+    "Protein": 27.5,
+    "Fat": 5.8
+  },
+  {
+    "food": "Turkey, Light Meat, Raw",
+    "Caloric Value": 105,
+    "Carbohydrates": 0,
+    "Protein": 24.4,
+    "Fat": 0.8
+  },
+  {
+    "food": "Turkey, Light Meat, Roasted",
+    "Caloric Value": 153,
+    "Carbohydrates": 0,
+    "Protein": 33.7,
+    "Fat": 2
+  },
+  {
+    "food": "Turkey, Meat, Average, Raw",
+    "Caloric Value": 105,
+    "Carbohydrates": 0,
+    "Protein": 22.6,
+    "Fat": 1.6
+  },
+  {
+    "food": "Turkey, Meat, Average, Roasted",
+    "Caloric Value": 166,
+    "Carbohydrates": 0,
+    "Protein": 31.2,
+    "Fat": 4.6
+  },
+  {
+    "food": "Turkey, Mince, Stewed",
+    "Caloric Value": 176,
+    "Carbohydrates": 0,
+    "Protein": 28.6,
+    "Fat": 6.8
+  },
+  {
+    "food": "Turkey, Self-basting, Light Meat, Roasted",
+    "Caloric Value": 163,
+    "Carbohydrates": 0,
+    "Protein": 31.7,
+    "Fat": 4
+  },
+  {
+    "food": "Turkey, Skin, Dry, Roasted",
+    "Caloric Value": 481,
+    "Carbohydrates": 0,
+    "Protein": 29.9,
+    "Fat": 40.2
+  },
+  {
+    "food": "Turkey, Skin, Moist, Roasted",
+    "Caloric Value": 372,
+    "Carbohydrates": 0,
+    "Protein": 21.6,
+    "Fat": 31.7
+  },
+  {
+    "food": "Turkey, Skin, Raw",
+    "Caloric Value": 332,
+    "Carbohydrates": 0,
+    "Protein": 14,
+    "Fat": 30.7
+  },
+  {
+    "food": "Turkey, Strips, Stir-fried in Corn Oil",
+    "Caloric Value": 164,
+    "Carbohydrates": 0,
+    "Protein": 31,
+    "Fat": 4.5
+  },
+  {
+    "food": "Turkey, Thighs, Diced, Casseroled, Meat Only",
+    "Caloric Value": 181,
+    "Carbohydrates": 0,
+    "Protein": 28.3,
+    "Fat": 7.5
+  },
+  {
+    "food": "Turkey, Whole, Raw",
+    "Caloric Value": 133,
+    "Carbohydrates": 0,
+    "Protein": 21.6,
+    "Fat": 5.2
+  },
+  {
+    "food": "Turkey, Whole, Raw, Weighed with Bone",
+    "Caloric Value": 93,
+    "Carbohydrates": 0,
+    "Protein": 15.1,
+    "Fat": 3.6
+  },
+  {
+    "food": "Turkey, Whole, Roasted, Meat and Skin",
+    "Caloric Value": 190,
+    "Carbohydrates": 0,
+    "Protein": 30.9,
+    "Fat": 7.4
+  },
+  {
+    "food": "Turkey, Whole, Roasted, Meat and Skin, Weighed with Bone",
+    "Caloric Value": 124,
+    "Carbohydrates": 0,
+    "Protein": 20.1,
+    "Fat": 4.8
+  },
+  {
+    "food": "Turkish Delight, Without Nuts",
+    "Caloric Value": 295,
+    "Carbohydrates": 77.9,
+    "Protein": 0.6,
+    "Fat": 0
+  },
+  {
+    "food": "Turnip Tops, Boiled in Unsalted Water",
+    "Caloric Value": 13,
+    "Carbohydrates": 0.2,
+    "Protein": 2.7,
+    "Fat": 0
+  },
+  {
+    "food": "Veal, Escalope, Fried in Corn Oil",
+    "Caloric Value": 196,
+    "Carbohydrates": 0,
+    "Protein": 33.7,
+    "Fat": 6.8
+  },
+  {
+    "food": "Veal, Escalope, Raw",
+    "Caloric Value": 106,
+    "Carbohydrates": 0,
+    "Protein": 22.7,
+    "Fat": 1.7
+  },
+  {
+    "food": "Veal, Mince, Raw",
+    "Caloric Value": 144,
+    "Carbohydrates": 0,
+    "Protein": 20.3,
+    "Fat": 7
+  },
+  {
+    "food": "Veal, Mince, Stewed",
+    "Caloric Value": 205,
+    "Carbohydrates": 0,
+    "Protein": 26.3,
+    "Fat": 11.1
+  },
+  {
+    "food": "Venison, Meat Only, Raw",
+    "Caloric Value": 103,
+    "Carbohydrates": 0,
+    "Protein": 22.2,
+    "Fat": 1.6
+  },
+  {
+    "food": "Venison, Roast",
+    "Caloric Value": 165,
+    "Carbohydrates": 0,
+    "Protein": 35.6,
+    "Fat": 2.5
+  },
+  {
+    "food": "Vermouth, Dry",
+    "Caloric Value": 109,
+    "Carbohydrates": 3,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "Vinegar",
+    "Caloric Value": 22,
+    "Carbohydrates": 0.6,
+    "Protein": 0.4,
+    "Fat": 0
+  },
+  {
+    "food": "Watercress, Raw",
+    "Caloric Value": 10,
+    "Carbohydrates": 0,
+    "Protein": 1.9,
+    "Fat": 0.3
+  },
+  {
+    "food": "Whelks, Boiled",
+    "Caloric Value": 89,
+    "Carbohydrates": 0,
+    "Protein": 19.5,
+    "Fat": 1.2
+  },
+  {
+    "food": "Whelks, Boiled, Weighed with Shells",
+    "Caloric Value": 30,
+    "Carbohydrates": 0,
+    "Protein": 6.6,
+    "Fat": 0.4
+  },
+  {
+    "food": "White Fish, Dried, Salted",
+    "Caloric Value": 148,
+    "Carbohydrates": 0,
+    "Protein": 34.5,
+    "Fat": 1.1
+  },
+  {
+    "food": "Whitecurrants, Raw",
+    "Caloric Value": 26,
+    "Carbohydrates": 5.6,
+    "Protein": 1.3,
+    "Fat": 0
+  },
+  {
+    "food": "Whitecurrants, Stewed with Sugar",
+    "Caloric Value": 57,
+    "Carbohydrates": 14.2,
+    "Protein": 1,
+    "Fat": 0
+  },
+  {
+    "food": "Whitecurrants, Stewed Without Sugar",
+    "Caloric Value": 22,
+    "Carbohydrates": 4.8,
+    "Protein": 1.1,
+    "Fat": 0
+  },
+  {
+    "food": "Whiting, Flesh Only, Raw",
+    "Caloric Value": 81,
+    "Carbohydrates": 0,
+    "Protein": 18.7,
+    "Fat": 0.7
+  },
+  {
+    "food": "Whiting, Flesh Only, Steamed",
+    "Caloric Value": 92,
+    "Carbohydrates": 0,
+    "Protein": 20.9,
+    "Fat": 0.9
+  },
+  {
+    "food": "Whiting, Flesh Only, Steamed, Weighed with Bones and Skin",
+    "Caloric Value": 85,
+    "Carbohydrates": 0,
+    "Protein": 19.4,
+    "Fat": 0.8
+  },
+  {
+    "food": "Wine, Red",
+    "Caloric Value": 76,
+    "Carbohydrates": 0.2,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "Wine, Rose, Medium",
+    "Caloric Value": 79,
+    "Carbohydrates": 2.5,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "Wine, White, Dry",
+    "Caloric Value": 75,
+    "Carbohydrates": 0.6,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "Wine, White, Medium",
+    "Caloric Value": 75,
+    "Carbohydrates": 3,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "food": "Wine, White, Sparkling",
+    "Caloric Value": 84,
+    "Carbohydrates": 5.1,
+    "Protein": 0.3,
+    "Fat": 0
+  },
+  {
+    "food": "Wine, White, Sweet",
+    "Caloric Value": 94,
+    "Carbohydrates": 5.9,
+    "Protein": 0.2,
+    "Fat": 0
+  },
+  {
+    "food": "Winkles, Boiled",
+    "Caloric Value": 72,
+    "Carbohydrates": 0,
+    "Protein": 15.4,
+    "Fat": 1.2
+  },
+  {
+    "food": "Winkles, Boiled, Weighed with Shells",
+    "Caloric Value": 14,
+    "Carbohydrates": 0,
+    "Protein": 2.9,
+    "Fat": 0.2
   }
 ]
