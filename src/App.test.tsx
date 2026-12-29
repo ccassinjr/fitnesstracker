@@ -552,3 +552,100 @@ it("lets the Log tab reach the new day when open past midnight", () => {
   expectLogDay(new Date(2027, 0, 1));
   expect(isNextDayDisabled()).toBe(true);
 });
+
+const WEIGHT_PROBLEM = "Enter a weight greater than 0.";
+
+// Opens the Profile form with a complete profile and one past weight.
+function openProfileForm() {
+  saveDatabase({
+    ...initialDatabase,
+    physicalInfo: {
+      name: "Sam",
+      height: 175,
+      sex: "other",
+      birthdate: { day: 4, month: 7, year: 1990 },
+      fitness_level: { type: "FitnessCategory", category: "active" },
+      weight: [{ weightKg: 70, timestamp: 1760000000000 }],
+    },
+  });
+  render(<App />);
+  clickButton("Profile");
+  clickButton("Edit");
+}
+
+function weightBox() {
+  return screen.getByPlaceholderText<HTMLInputElement>("e.g. 77");
+}
+
+function typeWeight(value: string) {
+  fireEvent.change(weightBox(), { target: { value } });
+}
+
+function typeName(value: string) {
+  fireEvent.change(screen.getByPlaceholderText("Your name"), {
+    target: { value },
+  });
+}
+
+function savedWeights() {
+  return loadDatabase()?.physicalInfo.weight.map((entry) => entry.weightKg);
+}
+
+it("logs a typed weight when the profile is saved", () => {
+  openProfileForm();
+  typeName("Alex");
+  typeWeight("72.5");
+  clickButton("Save changes");
+
+  expect(loadDatabase()?.physicalInfo.name).toBe("Alex");
+  expect(savedWeights()).toEqual([70, 72.5]);
+});
+
+it("logs a typed weight on save when it is the only change", () => {
+  openProfileForm();
+  typeWeight("72.5");
+  clickButton("Save changes");
+
+  expect(savedWeights()).toEqual([70, 72.5]);
+});
+
+it("saves the profile without logging a weight when the box is empty", () => {
+  openProfileForm();
+  typeName("Alex");
+  clickButton("Save changes");
+
+  expect(loadDatabase()?.physicalInfo.name).toBe("Alex");
+  expect(savedWeights()).toEqual([70]);
+});
+
+it("logs a weight only once when it is logged before saving", () => {
+  openProfileForm();
+  typeWeight("72.5");
+  clickButton("Log weight");
+  typeName("Alex");
+  clickButton("Save changes");
+
+  expect(loadDatabase()?.physicalInfo.name).toBe("Alex");
+  expect(savedWeights()).toEqual([70, 72.5]);
+});
+
+it("keeps an invalid weight in the box and doesn't save the profile", () => {
+  openProfileForm();
+  typeName("Alex");
+  typeWeight("0");
+  clickButton("Save changes");
+
+  expect(screen.getByText(WEIGHT_PROBLEM)).toBeTruthy();
+  expect(weightBox().value).toBe("0");
+  expect(loadDatabase()?.physicalInfo.name).toBe("Sam");
+  expect(savedWeights()).toEqual([70]);
+});
+
+it("keeps an invalid weight in the box after leaving it", () => {
+  openProfileForm();
+  typeWeight("0");
+  fireEvent.blur(weightBox());
+
+  expect(screen.getByText(WEIGHT_PROBLEM)).toBeTruthy();
+  expect(weightBox().value).toBe("0");
+});

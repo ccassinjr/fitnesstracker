@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SessionEntry, StrengthSet, WorkoutSession } from "./types";
-import { findWorkoutProblem, isBlank } from "./validation";
+import { findWeightProblem, findWorkoutProblem, isBlank } from "./validation";
 
 describe("isBlank", () => {
   it("returns true for an empty string", () => {
@@ -13,6 +13,20 @@ describe("isBlank", () => {
 
   it("returns false for a real name", () => {
     expect(isBlank("Oats")).toBe(false);
+  });
+});
+
+describe("findWeightProblem", () => {
+  it("allows an empty box", () => {
+    expect(findWeightProblem(NaN)).toBeNull();
+  });
+
+  it("allows a weight above 0", () => {
+    expect(findWeightProblem(72.5)).toBeNull();
+  });
+
+  it.each([0, -5])("rejects a weight of %d", (weightKg) => {
+    expect(findWeightProblem(weightKg)).toBe("Enter a weight greater than 0.");
   });
 });
 

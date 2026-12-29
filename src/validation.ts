@@ -4,6 +4,12 @@ export function isBlank(text: string): boolean {
   return text.trim() === "";
 }
 
+// An empty box is NaN. That isn't a problem, there is just nothing to log.
+export function findWeightProblem(weightKg: number): string | null {
+  if (weightKg <= 0) return "Enter a weight greater than 0.";
+  return null;
+}
+
 // Returns the first problem as a message, or null if there is none.
 export function findWorkoutProblem(workout: WorkoutSession): string | null {
   if (workout.entries.length === 0) return "Add an exercise to finish.";

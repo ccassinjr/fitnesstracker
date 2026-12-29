@@ -18,7 +18,6 @@
 - Export and import data
 - Refresh data when a tab comes back into view
 - Number fields: negatives, NaN, decimals, "Hiit"
-- Unsaved weight on Profile is lost on save
 - Cancel should fully undo food and profile edits
 - Keyboard access, linked labels, bigger routine arrows
 - Profile capitals and unused code

@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type ReactElement } from "react";
 import type { PhysicalInfo, Database, SetDatabase } from "./types";
 import { showTimestamp } from "./utils";
+import { findWeightProblem } from "./validation";
 import "./styles/physical-info.css";
 
 export function PhysicalInfo({
@@ -33,6 +34,16 @@ export function PhysicalInfo({
     year: false,
     weight: false,
   });
+  const weightProblem = findWeightProblem(weight);
+
+  // Used by both "Log weight" and "Save changes".
+  function addTypedWeight(): PhysicalInfo["weight"] {
+    if (isNaN(weight)) return database.physicalInfo.weight;
+    return [
+      ...database.physicalInfo.weight,
+      { weightKg: weight, timestamp: Date.now() },
+    ];
+  }
   function handleOpenEdit() {
     setName(physicalInfo.name);
     setSex(physicalInfo.sex);
@@ -45,6 +56,10 @@ export function PhysicalInfo({
   }
   function handleSave(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (weightProblem !== null) {
+      setTouched((t) => ({ ...t, weight: true }));
+      return;
+    }
     setDatabase({
       ...database,
       physicalInfo: {
@@ -54,6 +69,7 @@ export function PhysicalInfo({
         height: height,
         birthdate: birthdate,
         fitness_level: fitnessLevel,
+        weight: addTypedWeight(),
       },
     });
     setWeight(NaN);
@@ -64,10 +80,7 @@ export function PhysicalInfo({
       ...database,
       physicalInfo: {
         ...database.physicalInfo,
-        weight: [
-          ...database.physicalInfo.weight,
-          { weightKg: weight, timestamp: Date.now() },
-        ],
+        weight: addTypedWeight(),
       },
     });
     setWeight(NaN);
@@ -99,7 +112,8 @@ export function PhysicalInfo({
       ? physicalInfo.birthdate.year !== 0
       : birthdate.year !== physicalInfo.birthdate.year) ||
     fitnessLevelChanged ||
-    weightLogged;
+    weightLogged ||
+    !isNaN(weight);
 
   const formValid =
     name.trim().length > 0 &&
@@ -341,23 +355,17 @@ export function PhysicalInfo({
               onKeyDown={(e) => {
                 if (e.key === "e" || e.key === "E") e.preventDefault();
               }}
-              onBlur={(e) => {
-                setTouched((t) => ({ ...t, weight: true }));
-                const v = e.target.valueAsNumber;
-                if (!isNaN(v) && v <= 0) setWeight(NaN);
-              }}
+              onBlur={() => setTouched((t) => ({ ...t, weight: true }))}
             />
-            {touched.weight && !isNaN(weight) && weight <= 0 && (
-              <p className="physical-info__error">
-                Enter a weight greater than 0.
-              </p>
+            {touched.weight && weightProblem !== null && (
+              <p className="physical-info__error">{weightProblem}</p>
             )}
           </div>
 
           <button
             className="physical-info__btn physical-info__btn--secondary"
             type="button"
-            disabled={isNaN(weight) || weight <= 0}
+            disabled={isNaN(weight) || weightProblem !== null}
             onClick={handleAddWeight}
           >
             Log weight
