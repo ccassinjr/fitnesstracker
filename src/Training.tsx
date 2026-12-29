@@ -26,15 +26,17 @@ export function Training({
         <ul className="tabs">
           {(["Exercises", "Routines", "Sessions"] as TrainingTab[]).map(
             (tab) => (
-              <li
-                key={tab}
-                className={cn({
-                  tabs__tab: true,
-                  "tabs__tab--active": activeTab === tab,
-                })}
-                onClick={() => setActiveTab(tab)}
-              >
-                {tab}
+              <li key={tab}>
+                <button
+                  className={cn({
+                    tabs__tab: true,
+                    "tabs__tab--active": activeTab === tab,
+                  })}
+                  type="button"
+                  onClick={() => setActiveTab(tab)}
+                >
+                  {tab}
+                </button>
               </li>
             ),
           )}

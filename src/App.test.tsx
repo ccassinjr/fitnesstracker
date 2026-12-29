@@ -50,7 +50,7 @@ it("keeps a half-logged workout after switching tabs and reopening", () => {
 
   // Log a weight, but no reps.
   clickButton("Training");
-  fireEvent.click(screen.getByText("Sessions"));
+  clickButton("Sessions");
   clickButton("Start workout");
   clickButton("Add to workout");
   clickButton("Add set");
@@ -110,7 +110,7 @@ function pastSessionHeading(session: WorkoutSession): string | null {
   saveDatabase({ ...initialDatabase, sessions: [session] });
   render(<App />);
   clickButton("Training");
-  fireEvent.click(screen.getByText("Sessions"));
+  clickButton("Sessions");
   return screen.getByRole("heading", { level: 3 }).textContent;
 }
 
@@ -160,7 +160,7 @@ it("saves each food's name and nutrition when a meal is logged", () => {
   const app = render(<App />);
 
   clickButton("Nutrition");
-  fireEvent.click(screen.getByText("Meals"));
+  clickButton("Meals");
   addFoodToMeal("Oats", "12.5", "weight");
   addFoodToMeal("Milk", "200", "volume");
   clickButton("Log meal");
@@ -191,7 +191,7 @@ it("saves each food's name and nutrition when a meal is logged", () => {
   saveDatabase({ ...saved!, foods: [{ ...oats, name: "Porridge" }] });
   render(<App />);
   clickButton("Nutrition");
-  fireEvent.click(screen.getByText("Meals"));
+  clickButton("Meals");
   expect(screen.getByText("Oats")).toBeTruthy();
   expect(screen.getByText("Milk")).toBeTruthy();
 });
@@ -225,7 +225,7 @@ it("counts grams and millilitres in the Log meal form, the same as Home", () => 
   render(<App />);
 
   clickButton("Nutrition");
-  fireEvent.click(screen.getByText("Meals"));
+  clickButton("Meals");
   addFoodToMeal("Oats", "200", "weight");
   addFoodToMeal("Milk", "200", "volume");
 
@@ -260,14 +260,14 @@ it("keeps today's calories after a food is edited or removed", () => {
 
   // Log 200 g.
   clickButton("Nutrition");
-  fireEvent.click(screen.getByText("Meals"));
+  clickButton("Meals");
   addFoodToMeal("Oats", "200", "weight");
   clickButton("Log meal");
   expectCaloriesToday("750");
 
   // Edit the food's calories.
   clickButton("Nutrition");
-  fireEvent.click(screen.getByText("Food items"));
+  clickButton("Food items");
   fireEvent.change(screen.getByPlaceholderText("Search food items..."), {
     target: { value: "Oats" },
   });
@@ -890,7 +890,7 @@ it("asks before removing a routine", () => {
   });
   render(<App />);
   clickButton("Training");
-  fireEvent.click(screen.getByText("Routines"));
+  clickButton("Routines");
   fireEvent.click(screen.getByText("Push Day"));
 
   const confirm = answerConfirm(false);
@@ -944,7 +944,7 @@ it("names the meal on its Remove button, and asks before removing it", () => {
   saveDatabase({ ...initialDatabase, meals: [breakfast, lunch] });
   render(<App />);
   clickButton("Nutrition");
-  fireEvent.click(screen.getByText("Meals"));
+  clickButton("Meals");
 
   const name = `Remove breakfast from ${showTimestamp(breakfast.time)}`;
   expect(screen.getByRole("button", { name }).textContent).toBe("Remove");

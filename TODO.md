@@ -31,7 +31,6 @@
 - Profile: block e and E in height, date of birth and daily calories
 - Use --tap-target on buttons across the app, starting with the remove buttons
 - Add a pressed style (:active) to buttons, so taps show on a phone
-- Make the sub-tabs real buttons, so they work with a keyboard and screen reader
 - Home: say "Weight not logged" on the empty weight card
 - Home: use showDay for the date, so the format is only in one place
 - Meal foods: keep the amount on one line next to a long food name
@@ -40,7 +39,8 @@
 - Say what each "Remove" button removes for screen readers, and name the routine arrows
 - Tell screen readers which sub-tab and bottom navigation tab is selected
 - Food items: disabled Previous and Next use opacity 0.35, not 0.4
-- Remove the unused .training__tab styles in training.css
+- Remove the unused .training\_\_tab styles in training.css
+- Text size: try 16px for main text on every screen (now about 14px)
 
 ## Later
 

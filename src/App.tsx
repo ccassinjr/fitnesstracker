@@ -111,23 +111,29 @@ function viewTab(
         <>
           <nav>
             <ul className="tabs">
-              <li
-                className={cn({
-                  tabs__tab: true,
-                  "tabs__tab--active": nutritionTab === "FoodItems",
-                })}
-                onClick={() => setNutritionTab("FoodItems")}
-              >
-                Food items
+              <li>
+                <button
+                  className={cn({
+                    tabs__tab: true,
+                    "tabs__tab--active": nutritionTab === "FoodItems",
+                  })}
+                  type="button"
+                  onClick={() => setNutritionTab("FoodItems")}
+                >
+                  Food items
+                </button>
               </li>
-              <li
-                className={cn({
-                  tabs__tab: true,
-                  "tabs__tab--active": nutritionTab === "Meals",
-                })}
-                onClick={() => setNutritionTab("Meals")}
-              >
-                Meals
+              <li>
+                <button
+                  className={cn({
+                    tabs__tab: true,
+                    "tabs__tab--active": nutritionTab === "Meals",
+                  })}
+                  type="button"
+                  onClick={() => setNutritionTab("Meals")}
+                >
+                  Meals
+                </button>
               </li>
             </ul>
           </nav>
