@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { beforeEach, expect, it } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { App } from "./App";
 import { initialDatabase, loadDatabase, saveDatabase } from "./storage";
 import type {
@@ -9,7 +9,7 @@ import type {
   MealFoodEntry,
   WorkoutSession,
 } from "./types";
-import { showDay, showTime, showTimestamp } from "./utils";
+import { addDays, showDay, showTime, showTimestamp } from "./utils";
 
 function clickButton(name: string) {
   fireEvent.click(screen.getByRole("button", { name }));
@@ -27,6 +27,10 @@ function expectHalfLoggedSet() {
 beforeEach(() => {
   cleanup();
   window.localStorage.clear();
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 it("keeps a half-logged workout after switching tabs and reopening", () => {
@@ -399,4 +403,103 @@ it("doesn't show an unfinished workout in the Log tab", () => {
 
   expect(screen.getByText("No workouts logged.")).toBeTruthy();
   expect(screen.queryByText("Bench Press")).toBeNull();
+});
+
+function expectLogDay(day: Date) {
+  expect(screen.getByRole("heading", { level: 2 }).textContent).toBe(
+    showDay(day),
+  );
+}
+
+function isNextDayDisabled(): boolean {
+  return screen.getByRole<HTMLButtonElement>("button", { name: "Next day" })
+    .disabled;
+}
+
+it("opens the Log tab on today, and again after leaving it", () => {
+  openLog([]);
+  expectLogDay(new Date());
+  expect(isNextDayDisabled()).toBe(true);
+
+  clickButton("Previous day");
+  expectLogDay(addDays(new Date(), -1));
+
+  clickButton("Home");
+  clickButton("Log");
+  expectLogDay(new Date());
+  expect(isNextDayDisabled()).toBe(true);
+});
+
+it("shows the chosen day's meals, workouts and totals in the Log tab", () => {
+  const yesterday = addDays(new Date(), -1).setHours(12);
+  saveDatabase({
+    ...initialDatabase,
+    foods: [],
+    meals: [
+      { type: "dinner", foods: [loggedOats, loggedMilk], time: yesterday },
+      { type: "lunch", foods: [loggedRice], time: todayAt(12) },
+    ],
+    sessions: [
+      workoutAt(yesterday, "Squat"),
+      workoutAt(todayAt(12), "Bench Press"),
+    ],
+  });
+  render(<App />);
+  clickButton("Log");
+
+  function expectToday() {
+    expectLogDay(new Date());
+    expect(logTotal("kcal")).toBe("130");
+    expect(screen.getByText("Lunch")).toBeTruthy();
+    expect(screen.getByText("Bench Press")).toBeTruthy();
+    expect(screen.queryByText("Dinner")).toBeNull();
+    expect(screen.queryByText("Squat")).toBeNull();
+    expect(screen.queryByText(MILLILITRE_NOTE)).toBeNull();
+    expect(isNextDayDisabled()).toBe(true);
+  }
+  expectToday();
+
+  // Yesterday.
+  clickButton("Previous day");
+  expectLogDay(addDays(new Date(), -1));
+  expect(logTotal("kcal")).toBe("47");
+  expect(logTotal("Carbohydrates")).toBe("7.6 g");
+  expect(logTotal("Protein")).toBe("1.6 g");
+  expect(logTotal("Fat")).toBe("0.9 g");
+  expect(screen.getByText("Dinner")).toBeTruthy();
+  expect(screen.getByText("Squat")).toBeTruthy();
+  expect(screen.queryByText("Lunch")).toBeNull();
+  expect(screen.queryByText("Bench Press")).toBeNull();
+  expect(screen.getByText(MILLILITRE_NOTE)).toBeTruthy();
+  expect(isNextDayDisabled()).toBe(false);
+
+  // The day before has nothing.
+  clickButton("Previous day");
+  expect(logTotal("kcal")).toBe("0");
+  expect(screen.getByText("No meals logged.")).toBeTruthy();
+  expect(screen.getByText("No workouts logged.")).toBeTruthy();
+
+  // Forward to today, and no further.
+  clickButton("Next day");
+  clickButton("Next day");
+  expectToday();
+  clickButton("Next day");
+  expectToday();
+});
+
+it("lets the Log tab reach the new day when open past midnight", () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date(2026, 11, 31, 23, 50));
+  openLog([]);
+  expect(isNextDayDisabled()).toBe(true);
+
+  vi.setSystemTime(new Date(2027, 0, 1, 0, 10));
+  clickButton("Previous day");
+  clickButton("Next day");
+  expectLogDay(new Date(2026, 11, 31));
+  expect(isNextDayDisabled()).toBe(false);
+
+  clickButton("Next day");
+  expectLogDay(new Date(2027, 0, 1));
+  expect(isNextDayDisabled()).toBe(true);
 });

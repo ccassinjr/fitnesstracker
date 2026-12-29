@@ -55,5 +55,5 @@ Mobile-first web app. British English throughout.
 
 ## Status
 - Done: Home, Profile, Food items, Meals, Exercises, Routines,
-  Sessions (strength only, with duration).
-- Next: build the daily log (Log tab).
+  Sessions (strength only, with duration), Daily log.
+- Next: polish.

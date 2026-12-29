@@ -1,4 +1,4 @@
-import { describe, expect, it, test } from "vitest";
+import { afterEach, describe, expect, it, test, vi } from "vitest";
 import type {
   FoodItem,
   MealEntry,
@@ -7,6 +7,7 @@ import type {
   WorkoutSession,
 } from "./types";
 import {
+  addDays,
   findRoutinesUsing,
   nutritionFor,
   onDay,
@@ -166,6 +167,43 @@ describe("onDay", () => {
 
     expect(onDay([late, early], monday)).toEqual([late]);
     expect(onDay([late, early], tuesday)).toEqual([early]);
+  });
+});
+
+describe("addDays", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  // Months count from 0, so 0 is January.
+  it("moves over a month end", () => {
+    expect(addDays(new Date(2026, 0, 31), 1)).toEqual(new Date(2026, 1, 1));
+    expect(addDays(new Date(2026, 2, 1), -1)).toEqual(new Date(2026, 1, 28));
+    expect(addDays(new Date(2028, 2, 1), -1)).toEqual(new Date(2028, 1, 29));
+  });
+
+  it("moves over a year end", () => {
+    expect(addDays(new Date(2026, 11, 31), 1)).toEqual(new Date(2027, 0, 1));
+    expect(addDays(new Date(2027, 0, 1), -1)).toEqual(new Date(2026, 11, 31));
+  });
+
+  it("moves one date at a time when the clocks change", () => {
+    vi.stubEnv("TZ", "Europe/London");
+    const hour = 60 * 60 * 1000;
+
+    // The clocks go forward on 29 March 2026, so it lasts 23 hours.
+    // Taking 24 hours from 00:30 on 30 March skips to 28 March.
+    const march30 = new Date(2026, 2, 30, 0, 30);
+    expect(new Date(march30.getTime() - 24 * hour).getDate()).toBe(28);
+    expect(addDays(march30, -1)).toEqual(new Date(2026, 2, 29));
+    expect(addDays(new Date(2026, 2, 29), 1)).toEqual(new Date(2026, 2, 30));
+
+    // They go back on 25 October 2026, so it lasts 25 hours. Adding 24
+    // hours to 00:30 gives the same date again.
+    const october25 = new Date(2026, 9, 25, 0, 30);
+    expect(new Date(october25.getTime() + 24 * hour).getDate()).toBe(25);
+    expect(addDays(october25, 1)).toEqual(new Date(2026, 9, 26));
+    expect(addDays(new Date(2026, 9, 26), -1)).toEqual(new Date(2026, 9, 25));
   });
 });
 

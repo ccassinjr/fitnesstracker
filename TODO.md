@@ -2,12 +2,8 @@
 
 ## Now
 
-- Build the daily log (Log tab)
-
 ## After that
 
-- Save calories and macros with each meal, so past totals don't change when a food is edited or removed
-- Move the daily calorie sum into a pure function with tests, and add daily macro totals
 - Add a daily calorie goal that the user types in
 - Home: show calories eaten against the goal, with macro totals
 - Home: show a note when foods logged in millilitres aren't counted

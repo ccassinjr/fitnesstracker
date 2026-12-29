@@ -4,9 +4,53 @@
   gap: var(--space-xl);
 }
 
-.daily-log__date {
-  padding: var(--space-xl) 0 var(--space-lg);
+.daily-log__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg) 0 var(--space-md);
   border-bottom: 1px solid var(--border);
+}
+
+/* Sized so "Wednesday 30 September" fits on one line at 320px. */
+.daily-log__date {
+  font-size: var(--text-lg);
+  white-space: nowrap;
+}
+
+/* The negative margin leaves more room for the date. */
+.daily-log__day-btn {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  min-height: var(--tap-target);
+  margin: 0 calc(-1 * var(--space-sm));
+  background: none;
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.daily-log__day-btn:not(:disabled):active {
+  background-color: var(--surface-2);
+  color: var(--accent);
+}
+
+.daily-log__day-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .daily-log__day-btn:not(:disabled):hover {
+    color: var(--accent);
+  }
 }
 
 .daily-log__summary {

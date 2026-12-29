@@ -1,6 +1,8 @@
-import type { ReactElement } from "react";
+import { useState, type ReactElement } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Database, WorkoutSession } from "./types";
 import {
+  addDays,
   capitalise,
   formatTotal,
   onDay,
@@ -20,7 +22,10 @@ function showTimeAndDuration(workout: WorkoutSession): string {
 }
 
 export function DailyLog({ database }: { database: Database }): ReactElement {
-  const day = new Date();
+  const [day, setDay] = useState(() => new Date());
+  // Checked on every render, in case the app is open past midnight.
+  const isToday = addDays(day, 1) > new Date();
+
   const meals = onDay(database.meals, day);
   const totals = totalNutrition(meals);
   const hasUncountedFood = meals.some((meal) =>
@@ -40,7 +45,26 @@ export function DailyLog({ database }: { database: Database }): ReactElement {
 
   return (
     <div className="daily-log">
-      <h2 className="daily-log__date">{showDay(day)}</h2>
+      <div className="daily-log__header">
+        <button
+          className="daily-log__day-btn"
+          type="button"
+          aria-label="Previous day"
+          onClick={() => setDay(addDays(day, -1))}
+        >
+          <ChevronLeft size={20} strokeWidth={1.5} />
+        </button>
+        <h2 className="daily-log__date">{showDay(day)}</h2>
+        <button
+          className="daily-log__day-btn"
+          type="button"
+          aria-label="Next day"
+          disabled={isToday}
+          onClick={() => setDay(addDays(day, 1))}
+        >
+          <ChevronRight size={20} strokeWidth={1.5} />
+        </button>
+      </div>
       <div className="daily-log__summary">
         <div className="daily-log__totals">
           <div className="daily-log__total">

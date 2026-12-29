@@ -104,6 +104,12 @@ export function onDay<T extends { time: Timestamp }>(
   );
 }
 
+// Moves by calendar date, not by 24 hours, because days are 23 or 25
+// hours long when the clocks change. Returns the start of the day.
+export function addDays(day: Date, count: number): Date {
+  return new Date(day.getFullYear(), day.getMonth(), day.getDate() + count);
+}
+
 export function formatTotal(n: number): string {
   return (Math.round(n * 10) / 10).toString();
 }
