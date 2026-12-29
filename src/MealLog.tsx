@@ -1,8 +1,13 @@
 import type { ReactElement } from "react";
-import type { Database, SetDatabase } from "./types";
+import type { Database, MealEntry, SetDatabase } from "./types";
 import { showTimestamp, capitalise } from "./utils";
 import { MealFoods } from "./MealFoods";
 import "./styles/meals.css";
+
+// Such as "Remove breakfast from Thu 9 Oct, 09:53".
+function removeLabel(meal: MealEntry): string {
+  return `Remove ${meal.type} from ${showTimestamp(meal.time)}`;
+}
 
 export function MealLog({
   database,
@@ -11,7 +16,8 @@ export function MealLog({
   database: Database;
   setDatabase: SetDatabase;
 }): ReactElement {
-  function deleteMeal(reversedIdx: number) {
+  function deleteMeal(meal: MealEntry, reversedIdx: number) {
+    if (!window.confirm(`${removeLabel(meal)}? You can't undo this.`)) return;
     const originalIdx = database.meals.length - 1 - reversedIdx;
     setDatabase({
       ...database,
@@ -43,9 +49,10 @@ export function MealLog({
                   <button
                     className="meal-log__delete"
                     type="button"
-                    onClick={() => deleteMeal(i)}
+                    aria-label={removeLabel(meal)}
+                    onClick={() => deleteMeal(meal, i)}
                   >
-                    Remove meal
+                    Remove
                   </button>
                 </div>
                 <MealFoods foods={meal.foods} />

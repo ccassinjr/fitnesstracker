@@ -66,6 +66,11 @@ function FoodListItem({
     setPortionsChanged(false);
   }
 
+  function handleRemove() {
+    if (!window.confirm(`Remove ${food.name}? You can't undo this.`)) return;
+    onDelete();
+  }
+
   const canAddPortion =
     !isBlank(portionName) && !isNaN(portionAmount) && portionAmount > 0;
 
@@ -293,7 +298,7 @@ function FoodListItem({
           <button
             className="food-list__item-btn food-list__item-btn--remove"
             type="button"
-            onClick={() => onDelete()}
+            onClick={handleRemove}
           >
             Remove
           </button>

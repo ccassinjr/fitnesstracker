@@ -59,6 +59,7 @@ function RoutineItem({
   }
 
   function handleRemove() {
+    if (!window.confirm(`Remove ${routine.name}? You can't undo this.`)) return;
     setDb({
       ...db,
       routines: db.routines.filter((r) => r.id !== routine.id),

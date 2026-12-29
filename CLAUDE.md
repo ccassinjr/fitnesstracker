@@ -49,9 +49,11 @@ Mobile-first web app. British English throughout.
 ## Copy
 - Sentence case for labels, headings and buttons.
 - "Remove", never "Delete".
-- Confirm with "You can't undo this." before removing a past session,
-  discarding a workout, or removing an exercise that has sets from a
-  workout. Removing a single set doesn't ask.
+- Confirm with "You can't undo this." before removing a saved food,
+  logged meal, exercise, routine or past session, discarding a workout,
+  or removing an exercise that has sets from a workout.
+- Don't ask when removing a single set, or a food, portion or exercise
+  inside a form. If a removal is blocked, show why and don't ask.
 
 ## Status
 - Done: Home, Profile, Food items, Meals, Exercises, Routines,

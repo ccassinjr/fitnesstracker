@@ -87,6 +87,8 @@ function ExerciseItem({
       setRemoveError(inUseMessage(usedIn.map((routine) => routine.name)));
       return;
     }
+    if (!window.confirm(`Remove ${exercise.name}? You can't undo this.`))
+      return;
     setDb({
       ...db,
       exercises: db.exercises.filter((ex) => ex.id !== exercise.id),
@@ -187,9 +189,7 @@ function ExerciseItem({
     <li className="exercise-item" onClick={() => setIsEditing(true)}>
       <div className="exercise-item__header">
         <span className="exercise-item__name">{exercise.name}</span>
-        <span
-          className={`exercise-item__badge exercise-item__badge--${exercise.category}`}
-        >
+        <span className="exercise-item__badge">
           {exercise.category === "strength" ? "Strength" : "Cardio"}
         </span>
       </div>

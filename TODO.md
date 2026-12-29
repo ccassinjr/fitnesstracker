@@ -30,15 +30,17 @@
 - Profile: switching activity level type doesn't count as a change until the field below is edited
 - Profile: block e and E in height, date of birth and daily calories
 - Use --tap-target on buttons across the app, starting with the remove buttons
-- Ask to confirm before removing an exercise.
 - Add a pressed style (:active) to buttons, so taps show on a phone
 - Make the sub-tabs real buttons, so they work with a keyboard and screen reader
-- Make the exercise category badge neutral, so it doesn't look like a button
 - Home: say "Weight not logged" on the empty weight card
 - Home: use showDay for the date, so the format is only in one place
 - Meal foods: keep the amount on one line next to a long food name
-- Meal history: shorten "Remove meal" to "Remove", so the date and button fit on one line
 - Log meal form: write "Carbohydrates" in full and add a space before "g", to match the Log tab
+- Exercise and routine cards open on tap, but aren't real buttons
+- Say what each "Remove" button removes for screen readers, and name the routine arrows
+- Tell screen readers which sub-tab and bottom navigation tab is selected
+- Food items: disabled Previous and Next use opacity 0.35, not 0.4
+- Remove the unused .training__tab styles in training.css
 
 ## Later
 

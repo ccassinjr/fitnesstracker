@@ -16,6 +16,11 @@ function clickButton(name: string) {
   fireEvent.click(screen.getByRole("button", { name }));
 }
 
+// Answers the browser's confirm box, and returns it to check the message.
+function answerConfirm(answer: boolean) {
+  return vi.spyOn(window, "confirm").mockReturnValue(answer);
+}
+
 function expectHalfLoggedSet() {
   const weight = screen.getByLabelText<HTMLInputElement>(
     "Weight in kg for set 1",
@@ -32,6 +37,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.restoreAllMocks();
 });
 
 it("keeps a half-logged workout after switching tabs and reopening", () => {
@@ -274,6 +280,7 @@ it("keeps today's calories after a food is edited or removed", () => {
   expectCaloriesToday("750");
 
   // Remove the food.
+  answerConfirm(true);
   clickButton("Nutrition");
   fireEvent.change(screen.getByPlaceholderText("Search food items..."), {
     target: { value: "Oats" },
@@ -828,4 +835,126 @@ it.each([
     ...physicalInfo,
     name: "Alex",
   });
+});
+
+it("asks before removing an exercise", () => {
+  saveDatabase({
+    ...initialDatabase,
+    exercises: [{ id: "bench", name: "Bench Press", category: "strength" }],
+  });
+  render(<App />);
+  clickButton("Training");
+  fireEvent.click(screen.getByText("Bench Press"));
+
+  const confirm = answerConfirm(false);
+  clickButton("Remove exercise");
+  expect(confirm).toHaveBeenCalledWith(
+    "Remove Bench Press? You can't undo this.",
+  );
+  expect(loadDatabase()?.exercises).toHaveLength(1);
+
+  answerConfirm(true);
+  clickButton("Remove exercise");
+  expect(loadDatabase()?.exercises).toEqual([]);
+});
+
+it("doesn't ask when a routine still uses the exercise", () => {
+  saveDatabase({
+    ...initialDatabase,
+    exercises: [{ id: "bench", name: "Bench Press", category: "strength" }],
+    routines: [
+      {
+        id: "push",
+        name: "Push Day",
+        exercises: [{ exerciseId: "bench", order: 1 }],
+      },
+    ],
+  });
+  render(<App />);
+  clickButton("Training");
+  fireEvent.click(screen.getByText("Bench Press"));
+
+  const confirm = answerConfirm(true);
+  clickButton("Remove exercise");
+  expect(confirm).not.toHaveBeenCalled();
+  expect(screen.getByRole("alert").textContent).toBe(
+    "Used in Push Day. Remove it from that routine first.",
+  );
+  expect(loadDatabase()?.exercises).toHaveLength(1);
+});
+
+it("asks before removing a routine", () => {
+  saveDatabase({
+    ...initialDatabase,
+    routines: [{ id: "push", name: "Push Day", exercises: [] }],
+  });
+  render(<App />);
+  clickButton("Training");
+  fireEvent.click(screen.getByText("Routines"));
+  fireEvent.click(screen.getByText("Push Day"));
+
+  const confirm = answerConfirm(false);
+  clickButton("Remove routine");
+  expect(confirm).toHaveBeenCalledWith("Remove Push Day? You can't undo this.");
+  expect(loadDatabase()?.routines).toHaveLength(1);
+
+  answerConfirm(true);
+  clickButton("Remove routine");
+  expect(loadDatabase()?.routines).toEqual([]);
+});
+
+it("asks before removing a saved food", () => {
+  const oats: FoodItem = {
+    id: 1,
+    name: "Oats",
+    calories_per_100g: 375,
+    carbs: 60.5,
+    protein: 13,
+    fat: 7,
+    common_portions: [],
+  };
+  saveDatabase({ ...initialDatabase, foods: [oats] });
+  render(<App />);
+  clickButton("Nutrition");
+  fireEvent.change(screen.getByPlaceholderText("Search food items..."), {
+    target: { value: "Oats" },
+  });
+
+  const confirm = answerConfirm(false);
+  clickButton("Remove");
+  expect(confirm).toHaveBeenCalledWith("Remove Oats? You can't undo this.");
+  expect(loadDatabase()?.foods).toEqual([oats]);
+
+  answerConfirm(true);
+  clickButton("Remove");
+  expect(loadDatabase()?.foods).toEqual([]);
+});
+
+it("names the meal on its Remove button, and asks before removing it", () => {
+  const breakfast: MealEntry = {
+    type: "breakfast",
+    foods: [loggedOats],
+    time: 1760000000000,
+  };
+  const lunch: MealEntry = {
+    type: "lunch",
+    foods: [loggedRice],
+    time: 1760015000000,
+  };
+  saveDatabase({ ...initialDatabase, meals: [breakfast, lunch] });
+  render(<App />);
+  clickButton("Nutrition");
+  fireEvent.click(screen.getByText("Meals"));
+
+  const name = `Remove breakfast from ${showTimestamp(breakfast.time)}`;
+  expect(screen.getByRole("button", { name }).textContent).toBe("Remove");
+
+  const confirm = answerConfirm(false);
+  clickButton(name);
+  expect(confirm).toHaveBeenCalledWith(`${name}? You can't undo this.`);
+  expect(loadDatabase()?.meals).toEqual([breakfast, lunch]);
+
+  answerConfirm(true);
+  clickButton(name);
+  expect(loadDatabase()?.meals).toEqual([lunch]);
 });

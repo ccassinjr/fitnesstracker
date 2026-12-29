@@ -236,14 +236,6 @@
   padding: 2px var(--space-sm);
   border-radius: var(--radius-sm);
   white-space: nowrap;
-}
-
-.exercise-item__badge--strength {
-  background: var(--accent-dim);
-  color: var(--accent);
-}
-
-.exercise-item__badge--cardio {
   background: var(--surface-2);
   color: var(--muted);
 }
