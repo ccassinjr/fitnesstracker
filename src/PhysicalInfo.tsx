@@ -1,8 +1,33 @@
 import { useState, type FormEvent, type ReactElement } from "react";
 import type { PhysicalInfo, Database, SetDatabase } from "./types";
-import { capitalise, showTimestamp } from "./utils";
+import { capitalise, cn, showTimestamp } from "./utils";
 import { findWeightProblem } from "./validation";
 import "./styles/physical-info.css";
+
+function StatValue({
+  value,
+  emptyText = "Not set",
+}: {
+  value: string | null;
+  emptyText?: string;
+}): ReactElement {
+  return (
+    <dd
+      className={cn({
+        "physical-info__stat-value": true,
+        "physical-info__stat-value--empty": value === null,
+      })}
+    >
+      {value ?? emptyText}
+    </dd>
+  );
+}
+
+function showFitnessLevel(level: PhysicalInfo["fitness_level"]): string | null {
+  if (level === null) return null;
+  if (level.type === "FitnessCategory") return capitalise(level.category);
+  return `${level.daily_expenditure_calories} kcal/day`;
+}
 
 export function PhysicalInfo({
   physicalInfo,
@@ -23,7 +48,7 @@ export function PhysicalInfo({
   const [birthdate, setBirthdate] = useState(physicalInfo.birthdate);
   const [fitnessLevel, setFitnessLevel] = useState(physicalInfo.fitness_level);
   const [fitnessType, setFitnessType] = useState(
-    physicalInfo.fitness_level.type,
+    physicalInfo.fitness_level?.type ?? "FitnessCategory",
   );
   const [weight, setWeight] = useState(NaN);
   const [weightLogged, setWeightLogged] = useState(false);
@@ -50,7 +75,7 @@ export function PhysicalInfo({
     setHeight(physicalInfo.height === 0 ? NaN : physicalInfo.height);
     setBirthdate(physicalInfo.birthdate);
     setFitnessLevel(physicalInfo.fitness_level);
-    setFitnessType(physicalInfo.fitness_level.type);
+    setFitnessType(physicalInfo.fitness_level?.type ?? "FitnessCategory");
     setWeight(NaN);
     setIsEditing(true);
   }
@@ -87,12 +112,12 @@ export function PhysicalInfo({
     setWeightLogged(true);
   }
   const fitnessLevelChanged =
-    fitnessLevel.type !== physicalInfo.fitness_level.type ||
-    (fitnessLevel.type === "FitnessCategory" &&
-      physicalInfo.fitness_level.type === "FitnessCategory" &&
+    fitnessLevel?.type !== physicalInfo.fitness_level?.type ||
+    (fitnessLevel?.type === "FitnessCategory" &&
+      physicalInfo.fitness_level?.type === "FitnessCategory" &&
       fitnessLevel.category !== physicalInfo.fitness_level.category) ||
-    (fitnessLevel.type === "EnergyExpenditure" &&
-      physicalInfo.fitness_level.type === "EnergyExpenditure" &&
+    (fitnessLevel?.type === "EnergyExpenditure" &&
+      physicalInfo.fitness_level?.type === "EnergyExpenditure" &&
       fitnessLevel.daily_expenditure_calories !==
         physicalInfo.fitness_level.daily_expenditure_calories);
 
@@ -157,12 +182,20 @@ export function PhysicalInfo({
           <div className="physical-info__field">
             <label className="physical-info__label">Sex</label>
             <select
-              className="physical-info__select"
-              value={sex}
+              className={cn({
+                "physical-info__select": true,
+                "physical-info__select--empty": sex === null,
+              })}
+              value={sex ?? ""}
               onChange={(e) =>
                 setSex(e.target.value as "male" | "female" | "other")
               }
             >
+              {sex === null && (
+                <option value="" disabled hidden>
+                  Choose an option
+                </option>
+              )}
               <option value="male">Male</option>
               <option value="female">Female</option>
               <option value="other">Other</option>
@@ -293,11 +326,16 @@ export function PhysicalInfo({
                   Activity category
                 </label>
                 <select
-                  className="physical-info__select"
+                  className={cn({
+                    "physical-info__select": true,
+                    "physical-info__select--empty": fitnessLevel === null,
+                  })}
                   value={
-                    fitnessLevel.type === "FitnessCategory"
-                      ? fitnessLevel.category
-                      : "sedentary"
+                    fitnessLevel === null
+                      ? ""
+                      : fitnessLevel.type === "FitnessCategory"
+                        ? fitnessLevel.category
+                        : "sedentary"
                   }
                   onChange={(e) =>
                     setFitnessLevel({
@@ -310,6 +348,11 @@ export function PhysicalInfo({
                     })
                   }
                 >
+                  {fitnessLevel === null && (
+                    <option value="" disabled hidden>
+                      Choose an option
+                    </option>
+                  )}
                   <option value="sedentary">Sedentary</option>
                   <option value="moderately active">Moderately active</option>
                   <option value="active">Active</option>
@@ -325,7 +368,7 @@ export function PhysicalInfo({
                   className="physical-info__input"
                   type="number"
                   value={
-                    fitnessLevel.type === "EnergyExpenditure"
+                    fitnessLevel?.type === "EnergyExpenditure"
                       ? fitnessLevel.daily_expenditure_calories
                       : 0
                   }
@@ -397,48 +440,47 @@ export function PhysicalInfo({
           <dl className="physical-info__stats">
             <div className="physical-info__stat">
               <dt className="physical-info__stat-label">Name</dt>
-              <dd className="physical-info__stat-value">
-                {physicalInfo.name || "Not set"}
-              </dd>
+              <StatValue value={physicalInfo.name || null} />
             </div>
             <div className="physical-info__stat">
               <dt className="physical-info__stat-label">Sex</dt>
-              <dd className="physical-info__stat-value">
-                {capitalise(physicalInfo.sex)}
-              </dd>
+              <StatValue
+                value={physicalInfo.sex && capitalise(physicalInfo.sex)}
+              />
             </div>
             <div className="physical-info__stat">
               <dt className="physical-info__stat-label">Height</dt>
-              <dd className="physical-info__stat-value">
-                {physicalInfo.height === 0 || isNaN(physicalInfo.height)
-                  ? "Not set"
-                  : `${physicalInfo.height} cm`}
-              </dd>
+              <StatValue
+                value={
+                  physicalInfo.height === 0 || isNaN(physicalInfo.height)
+                    ? null
+                    : `${physicalInfo.height} cm`
+                }
+              />
             </div>
             <div className="physical-info__stat">
               <dt className="physical-info__stat-label">Date of birth</dt>
-              <dd className="physical-info__stat-value">
-                {physicalInfo.birthdate.day === 0
-                  ? "Not set"
-                  : `${physicalInfo.birthdate.day}/${physicalInfo.birthdate.month}/${physicalInfo.birthdate.year}`}
-              </dd>
+              <StatValue
+                value={
+                  physicalInfo.birthdate.day === 0
+                    ? null
+                    : `${physicalInfo.birthdate.day}/${physicalInfo.birthdate.month}/${physicalInfo.birthdate.year}`
+                }
+              />
             </div>
             <div className="physical-info__stat">
               <dt className="physical-info__stat-label">Activity level</dt>
-              <dd className="physical-info__stat-value">
-                {physicalInfo.fitness_level.type === "FitnessCategory"
-                  ? capitalise(physicalInfo.fitness_level.category)
-                  : `${physicalInfo.fitness_level.daily_expenditure_calories} kcal/day`}
-              </dd>
+              <StatValue value={showFitnessLevel(physicalInfo.fitness_level)} />
             </div>
 
             <div className="physical-info__stat">
               <dt className="physical-info__stat-label">Latest weight</dt>
-              <dd className="physical-info__stat-value">
-                {lastWeight !== undefined
-                  ? `${lastWeight.weightKg} kg`
-                  : "Not logged"}
-              </dd>
+              <StatValue
+                value={
+                  lastWeight !== undefined ? `${lastWeight.weightKg} kg` : null
+                }
+                emptyText="Not logged"
+              />
             </div>
           </dl>
         </div>

@@ -7,6 +7,7 @@ import type {
   FoodItem,
   MealEntry,
   MealFoodEntry,
+  PhysicalInfo,
   WorkoutSession,
 } from "./types";
 import { addDays, showDay, showTime, showTimestamp } from "./utils";
@@ -556,7 +557,7 @@ it("lets the Log tab reach the new day when open past midnight", () => {
 const WEIGHT_PROBLEM = "Enter a weight greater than 0.";
 
 // Opens the Profile form with a complete profile and one past weight.
-function openProfileForm() {
+function openProfileForm(changes: Partial<PhysicalInfo> = {}) {
   saveDatabase({
     ...initialDatabase,
     physicalInfo: {
@@ -566,6 +567,7 @@ function openProfileForm() {
       birthdate: { day: 4, month: 7, year: 1990 },
       fitness_level: { type: "FitnessCategory", category: "active" },
       weight: [{ weightKg: 70, timestamp: 1760000000000 }],
+      ...changes,
     },
   });
   render(<App />);
@@ -683,4 +685,147 @@ it("says so on Profile until a weight is logged", () => {
   clickButton("Log weight");
   expect(screen.queryByText("No weight logged.")).toBeNull();
   expect(screen.getByText("72.5 kg")).toBeTruthy();
+});
+
+const EMPTY_VALUE_CLASS = "physical-info__stat-value--empty";
+const EMPTY_SELECT_CLASS = "physical-info__select--empty";
+const PLACEHOLDER = "Choose an option";
+
+// The value next to a label on Profile, when not editing.
+function profileValue(label: string): Element {
+  return screen.getByText(label).nextElementSibling!;
+}
+
+function choose(current: string, value: string) {
+  fireEvent.change(screen.getByDisplayValue(current), { target: { value } });
+}
+
+it("shows muted text for everything not set on a new profile", () => {
+  render(<App />);
+  clickButton("Profile");
+
+  for (const label of [
+    "Name",
+    "Sex",
+    "Height",
+    "Date of birth",
+    "Activity level",
+  ]) {
+    expect(profileValue(label).textContent).toBe("Not set");
+    expect(profileValue(label).classList).toContain(EMPTY_VALUE_CLASS);
+  }
+  expect(profileValue("Latest weight").textContent).toBe("Not logged");
+  expect(profileValue("Latest weight").classList).toContain(EMPTY_VALUE_CLASS);
+});
+
+it("saves a new profile with sex and activity level not set", () => {
+  render(<App />);
+  clickButton("Profile");
+  clickButton("Edit");
+  expect(screen.getAllByDisplayValue(PLACEHOLDER)).toHaveLength(2);
+
+  typeName("Alex");
+  fireEvent.change(screen.getByPlaceholderText("e.g. 181"), {
+    target: { value: "175" },
+  });
+  const [day, month] = screen.getAllByPlaceholderText("1");
+  fireEvent.change(day!, { target: { value: "4" } });
+  fireEvent.change(month!, { target: { value: "7" } });
+  fireEvent.change(screen.getByPlaceholderText("1990"), {
+    target: { value: "1990" },
+  });
+  clickButton("Save changes");
+
+  const saved = loadDatabase()?.physicalInfo;
+  expect(saved?.name).toBe("Alex");
+  expect(saved?.sex).toBeNull();
+  expect(saved?.fitness_level).toBeNull();
+  expect(profileValue("Sex").textContent).toBe("Not set");
+  expect(profileValue("Activity level").textContent).toBe("Not set");
+  expect(profileValue("Name").classList).not.toContain(EMPTY_VALUE_CLASS);
+});
+
+it("shows a placeholder that can't be selected until a value is chosen", () => {
+  openProfileForm({ sex: null, fitness_level: null });
+  const selects = screen.getAllByDisplayValue<HTMLSelectElement>(PLACEHOLDER);
+  expect(selects).toHaveLength(2);
+  for (const select of selects) {
+    expect(select.selectedOptions[0]?.disabled).toBe(true);
+    expect(select.classList).toContain(EMPTY_SELECT_CLASS);
+  }
+  expect(screen.queryByRole("option", { name: "Not set" })).toBeNull();
+
+  const [sex, activity] = selects;
+  fireEvent.change(sex!, { target: { value: "female" } });
+  fireEvent.change(activity!, { target: { value: "sedentary" } });
+  expect(screen.queryByText(PLACEHOLDER)).toBeNull();
+  for (const select of selects) {
+    expect(select.classList).not.toContain(EMPTY_SELECT_CLASS);
+  }
+
+  clickButton("Save changes");
+  expect(profileValue("Sex").textContent).toBe("Female");
+  expect(profileValue("Activity level").textContent).toBe("Sedentary");
+  expect(profileValue("Sex").classList).not.toContain(EMPTY_VALUE_CLASS);
+});
+
+it("lets a chosen sex and activity level be changed but not cleared", () => {
+  openProfileForm();
+  expect(screen.queryByText(PLACEHOLDER)).toBeNull();
+
+  choose("Other", "female");
+  choose("Active", "very active");
+  clickButton("Save changes");
+  expect(profileValue("Sex").textContent).toBe("Female");
+  expect(profileValue("Activity level").textContent).toBe("Very active");
+});
+
+it("saves daily energy expenditure on a profile with no activity level", () => {
+  openProfileForm({ fitness_level: null });
+  fireEvent.click(screen.getByLabelText("Daily energy expenditure"));
+  choose("0", "2500");
+  clickButton("Save changes");
+
+  expect(loadDatabase()?.physicalInfo.fitness_level).toEqual({
+    type: "EnergyExpenditure",
+    daily_expenditure_calories: 2500,
+  });
+  expect(profileValue("Activity level").textContent).toBe("2500 kcal/day");
+});
+
+// Written by hand, like data saved before "Not set" was added.
+it.each([
+  [{ type: "FitnessCategory", category: "sedentary" }, "Sedentary"],
+  [
+    { type: "EnergyExpenditure", daily_expenditure_calories: 2500 },
+    "2500 kcal/day",
+  ],
+])("keeps an already saved profile unchanged: %j", (fitness_level, shown) => {
+  const physicalInfo = {
+    name: "Sam",
+    height: 175,
+    sex: "male",
+    birthdate: { day: 4, month: 7, year: 1990 },
+    fitness_level,
+    weight: [{ weightKg: 72.5, timestamp: 1760000000000 }],
+  };
+  window.localStorage.setItem(
+    "database",
+    JSON.stringify({ physicalInfo, foods: [], meals: [] }),
+  );
+  render(<App />);
+  clickButton("Profile");
+
+  expect(loadDatabase()?.physicalInfo).toEqual(physicalInfo);
+  expect(profileValue("Sex").textContent).toBe("Male");
+  expect(profileValue("Activity level").textContent).toBe(shown);
+
+  // Saving another change keeps them too.
+  clickButton("Edit");
+  typeName("Alex");
+  clickButton("Save changes");
+  expect(loadDatabase()?.physicalInfo).toEqual({
+    ...physicalInfo,
+    name: "Alex",
+  });
 });

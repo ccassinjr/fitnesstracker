@@ -48,6 +48,10 @@
   margin: 0;
 }
 
+.physical-info__stat-value--empty {
+  color: var(--muted);
+}
+
 .physical-info__form {
   display: flex;
   flex-direction: column;
@@ -93,6 +97,15 @@
   border-radius: var(--radius-sm);
   width: 100%;
   transition: var(--transition);
+}
+
+.physical-info__select--empty {
+  color: var(--muted);
+}
+
+/* Keep the real options in the normal colour when the list is open. */
+.physical-info__select--empty option {
+  color: var(--text);
 }
 
 .physical-info__input:focus,

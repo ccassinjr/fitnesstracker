@@ -5,9 +5,9 @@ export const initialDatabase: Database = {
   physicalInfo: {
     name: "",
     height: 0,
-    sex: "male",
+    sex: null,
     birthdate: { day: 0, month: 0, year: 0 },
-    fitness_level: { type: "FitnessCategory", category: "sedentary" },
+    fitness_level: null,
     weight: [],
   },
   foods: foodDatabase,
