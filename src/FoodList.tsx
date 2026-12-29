@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type ReactElement } from "react";
 import type { FoodItem } from "./types";
 import { showPortion } from "./utils";
-import { fuzzyMatch, fuzzyScore, highlightMatch } from "./fuzzy";
+import { highlightMatch, searchFoods } from "./fuzzy";
 import "./styles/food.css";
 import { isBlank } from "./validation";
 
@@ -335,19 +335,7 @@ export function FoodList({
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
 
-  const filteredFoods =
-    query.trim() === ""
-      ? []
-      : foods
-          .map((food, originalIndex) => {
-            const matchIndices = fuzzyMatch(query, food.name);
-            if (matchIndices === null) return null;
-            const score = fuzzyScore(matchIndices, food.name);
-            return score < 18
-              ? null
-              : { food, originalIndex, matchIndices, score };
-          })
-          .filter((entry) => entry !== null);
+  const filteredFoods = searchFoods(query, foods);
 
   const totalPages = Math.max(
     1,

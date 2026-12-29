@@ -15,7 +15,7 @@ import {
   nutritionFor,
   totalNutrition,
 } from "./utils";
-import { fuzzyMatch, fuzzyScore, highlightMatch } from "./fuzzy";
+import { highlightMatch, searchFoods } from "./fuzzy";
 import "./styles/meals.css";
 
 const MEAL_TYPES: Array<MealType> = ["breakfast", "lunch", "dinner", "snack"];
@@ -34,23 +34,10 @@ export function LogMeal({
   const [pendingUnit, setPendingUnit] = useState<"weight" | "volume">("weight");
   const [pendingAmount, setPendingAmount] = useState<number>(NaN);
 
-  const topResults = useMemo(() => {
-    if (query.trim() === "") return [];
-    const matches: Array<{
-      food: FoodItem;
-      indices: Array<number>;
-      score: number;
-    }> = [];
-    for (const food of database.foods) {
-      const indices = fuzzyMatch(query, food.name);
-      if (indices === null) continue;
-      const score = fuzzyScore(indices, food.name);
-      if (score < 18) continue;
-      matches.push({ food, indices, score });
-    }
-    matches.sort((a, b) => b.score - a.score);
-    return matches.slice(0, 5);
-  }, [query, database.foods]);
+  const topResults = useMemo(
+    () => searchFoods(query, database.foods).slice(0, 10),
+    [query, database.foods],
+  );
 
   const totals = totalNutrition([
     { type: mealType, foods: selectedFoods, time: 0 },
@@ -266,14 +253,14 @@ export function LogMeal({
                       No matches found
                     </li>
                   ) : (
-                    topResults.map(({ food, indices }) => (
+                    topResults.map(({ food, matchIndices }) => (
                       <li key={food.id} className="meal-form__result-item">
                         <button
                           className="meal-form__result-btn"
                           type="button"
                           onClick={() => startAddingFood(food)}
                         >
-                          {highlightMatch(food.name, indices)}
+                          {highlightMatch(food.name, matchIndices)}
                         </button>
                       </li>
                     ))
