@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactElement } from "react";
 import type { PhysicalInfo, Database, SetDatabase } from "./types";
-import { showTimestamp } from "./utils";
+import { capitalise, showTimestamp } from "./utils";
 import { findWeightProblem } from "./validation";
 import "./styles/physical-info.css";
 
@@ -403,7 +403,9 @@ export function PhysicalInfo({
             </div>
             <div className="physical-info__stat">
               <dt className="physical-info__stat-label">Sex</dt>
-              <dd className="physical-info__stat-value">{physicalInfo.sex}</dd>
+              <dd className="physical-info__stat-value">
+                {capitalise(physicalInfo.sex)}
+              </dd>
             </div>
             <div className="physical-info__stat">
               <dt className="physical-info__stat-label">Height</dt>
@@ -425,7 +427,7 @@ export function PhysicalInfo({
               <dt className="physical-info__stat-label">Activity level</dt>
               <dd className="physical-info__stat-value">
                 {physicalInfo.fitness_level.type === "FitnessCategory"
-                  ? physicalInfo.fitness_level.category
+                  ? capitalise(physicalInfo.fitness_level.category)
                   : `${physicalInfo.fitness_level.daily_expenditure_calories} kcal/day`}
               </dd>
             </div>
@@ -444,18 +446,22 @@ export function PhysicalInfo({
 
       <div className="physical-info__weight-history">
         <h3 className="physical-info__weight-history-title">Weight history</h3>
-        <ul className="physical-info__weight-list">
-          {physicalInfo.weight.map((entry, i) => (
-            <li key={i} className="physical-info__weight-item">
-              <span className="physical-info__weight-value">
-                {`${entry.weightKg} kg`}
-              </span>
-              <span className="physical-info__weight-date">
-                {showTimestamp(entry.timestamp)}
-              </span>
-            </li>
-          ))}
-        </ul>
+        {physicalInfo.weight.length === 0 ? (
+          <p className="physical-info__weight-empty">No weight logged.</p>
+        ) : (
+          <ul className="physical-info__weight-list">
+            {physicalInfo.weight.map((entry, i) => (
+              <li key={i} className="physical-info__weight-item">
+                <span className="physical-info__weight-value">
+                  {`${entry.weightKg} kg`}
+                </span>
+                <span className="physical-info__weight-date">
+                  {showTimestamp(entry.timestamp)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );

@@ -20,7 +20,7 @@
 - Number fields: negatives, NaN, decimals, "Hiit"
 - Cancel should fully undo food and profile edits
 - Keyboard access, linked labels, bigger routine arrows
-- Profile capitals and unused code
+- Profile unused code
 - Replace or remove xlsx (only used by scripts/build-food-data.mjs)
 - Remove Reset button before release
 - Remove foods by id instead of position, to match the new key.
@@ -35,7 +35,6 @@
 - Make the sub-tabs real buttons, so they work with a keyboard and screen reader
 - Make the exercise category badge neutral, so it doesn't look like a button
 - Home: say "Weight not logged" on the empty weight card
-- Profile: show a message when weight history is empty
 - Profile: show "Not set" for sex and activity level until chosen
 - Home: use showDay for the date, so the format is only in one place
 - Meal foods: keep the amount on one line next to a long food name

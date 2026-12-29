@@ -649,3 +649,38 @@ it("keeps an invalid weight in the box after leaving it", () => {
   expect(screen.getByText(WEIGHT_PROBLEM)).toBeTruthy();
   expect(weightBox().value).toBe("0");
 });
+
+it("shows profile details in sentence case, and the name as typed", () => {
+  saveDatabase({
+    ...initialDatabase,
+    physicalInfo: {
+      name: "sam de Souza",
+      height: 175,
+      sex: "male",
+      birthdate: { day: 4, month: 7, year: 1990 },
+      fitness_level: {
+        type: "FitnessCategory",
+        category: "moderately active",
+      },
+      weight: [],
+    },
+  });
+  render(<App />);
+  clickButton("Profile");
+
+  expect(screen.getByText("sam de Souza")).toBeTruthy();
+  expect(screen.getByText("Male")).toBeTruthy();
+  expect(screen.getByText("Moderately active")).toBeTruthy();
+});
+
+it("says so on Profile until a weight is logged", () => {
+  render(<App />);
+  clickButton("Profile");
+  expect(screen.getByText("No weight logged.")).toBeTruthy();
+
+  clickButton("Edit");
+  typeWeight("72.5");
+  clickButton("Log weight");
+  expect(screen.queryByText("No weight logged.")).toBeNull();
+  expect(screen.getByText("72.5 kg")).toBeTruthy();
+});

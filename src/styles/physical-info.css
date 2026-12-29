@@ -46,7 +46,6 @@
   font-weight: 500;
   color: var(--text);
   margin: 0;
-  text-transform: capitalize;
 }
 
 .physical-info__form {
@@ -231,6 +230,11 @@
 .physical-info__weight-history-title {
   letter-spacing: -0.01em;
   margin: 0 0 var(--space-md);
+}
+
+.physical-info__weight-empty {
+  text-align: center;
+  padding: var(--space-lg) 0;
 }
 
 .physical-info__weight-list {
