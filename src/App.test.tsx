@@ -219,6 +219,56 @@ it("shows the latest weight on Home", () => {
   expect(screen.queryByText("No weight")).toBeNull();
 });
 
+// Opens Home with one meal today.
+function openHomeWithGoal(calories: number, calorieGoal: number | null) {
+  saveDatabase({
+    ...initialDatabase,
+    physicalInfo: { ...initialDatabase.physicalInfo, calorieGoal },
+    meals: [
+      {
+        type: "lunch",
+        time: Date.now(),
+        foods: [
+          {
+            food: 1,
+            name: "Oats",
+            quantity: { type: "weight", grams: 100 },
+            nutrition: { calories, carbs: 0, protein: 0, fat: 0 },
+          },
+        ],
+      },
+    ],
+  });
+  render(<App />);
+}
+
+it("works out the calories left on Home from the rounded total", () => {
+  // 1,449.5 is shown as 1,450. Without rounding, 750.5 would be left.
+  openHomeWithGoal(1449.5, 2200);
+
+  expect(screen.getByText("1,450 of 2,200 kcal")).toBeTruthy();
+  expect(screen.getByText("750 kcal left")).toBeTruthy();
+  expect(screen.queryByText("kcal today")).toBeNull();
+  expect(screen.getByText("meal logged")).toBeTruthy();
+  expect(screen.getByText("No weight")).toBeTruthy();
+});
+
+it("shows calories over the goal on Home", () => {
+  openHomeWithGoal(2350, 2200);
+
+  expect(screen.getByText("2,350 of 2,200 kcal")).toBeTruthy();
+  expect(screen.getByText("150 kcal over")).toBeTruthy();
+});
+
+it("keeps the three tiles on Home when there is no goal", () => {
+  openHomeWithGoal(1450, null);
+
+  const calories = screen.getByText("kcal today");
+  expect(calories.previousElementSibling?.textContent).toBe("1450");
+  expect(calories.closest(".home__stats")?.className).toBe("home__stats");
+  expect(screen.queryByText(/kcal (left|over)/)).toBeNull();
+});
+
 function expectPer100gLabels() {
   for (const name of ["Calories", "Carbohydrates", "Protein", "Fat"]) {
     expect(screen.getByText(`${name} per 100 g`)).toBeTruthy();

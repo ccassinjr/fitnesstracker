@@ -2,9 +2,11 @@ import type { ReactElement } from "react";
 import type { Database, WorkoutSession } from "./types";
 import {
   capitalise,
+  cn,
   onDay,
   showDay,
   showDuration,
+  showGoalProgress,
   totalNutrition,
 } from "./utils";
 import "./styles/home.css";
@@ -26,6 +28,10 @@ export function Home({ database }: { database: Database }): ReactElement {
   const todayMeals = onDay(database.meals, new Date());
   const todayCalories = Math.round(totalNutrition(todayMeals).calories);
 
+  const { calorieGoal } = database.physicalInfo;
+  const goalProgress =
+    calorieGoal === null ? null : showGoalProgress(todayCalories, calorieGoal);
+
   // Earliest first, the same order as the Log tab.
   const todayWorkouts = onDay(database.sessions, new Date()).sort(
     (a, b) => a.time - b.time,
@@ -41,13 +47,29 @@ export function Home({ database }: { database: Database }): ReactElement {
         <p className="home__name">{firstName}</p>
         <p className="home__date">{showDay(new Date())}</p>
       </div>
-      <div className="home__stats">
-        <div className="home__stat">
-          <span className="home__stat-value home__stat-value--accent">
-            {todayCalories}
-          </span>
-          <span className="home__stat-label">kcal today</span>
-        </div>
+      <div
+        className={cn({
+          home__stats: true,
+          "home__stats--goal": goalProgress !== null,
+        })}
+      >
+        {goalProgress === null ? (
+          <div className="home__stat">
+            <span className="home__stat-value home__stat-value--accent">
+              {todayCalories}
+            </span>
+            <span className="home__stat-label">kcal today</span>
+          </div>
+        ) : (
+          <div className="home__stat home__stat--wide">
+            <span className="home__stat-value home__stat-value--accent">
+              {goalProgress.eaten}
+            </span>
+            <span className="home__stat-difference">
+              {goalProgress.difference}
+            </span>
+          </div>
+        )}
         <div className="home__stat">
           <span className="home__stat-value">{todayMeals.length}</span>
           <span className="home__stat-label">

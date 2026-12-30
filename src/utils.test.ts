@@ -12,6 +12,7 @@ import {
   nutritionFor,
   onDay,
   showDuration,
+  showGoalProgress,
   showSet,
   sortNewestFirst,
   titleCase,
@@ -302,6 +303,17 @@ describe("showDuration", () => {
   it("shows exactly 4 hours, but nothing longer", () => {
     expect(showDuration(sessionLasting(4 * hour))).toBe("4 h");
     expect(showDuration(sessionLasting(4 * hour + 1))).toBeNull();
+  });
+});
+
+describe("showGoalProgress", () => {
+  it.each([
+    ["under", 1450, "1,450 of 2,200 kcal", "750 kcal left"],
+    ["exactly on", 2200, "2,200 of 2,200 kcal", "0 kcal left"],
+    ["over", 2350, "2,350 of 2,200 kcal", "150 kcal over"],
+    ["far under", 0, "0 of 2,200 kcal", "2,200 kcal left"],
+  ])("shows calories %s the goal", (_name, calories, eaten, difference) => {
+    expect(showGoalProgress(calories, 2200)).toEqual({ eaten, difference });
   });
 });
 

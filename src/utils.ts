@@ -118,6 +118,22 @@ export function formatTotal(n: number): string {
   return (Math.round(n * 10) / 10).toString();
 }
 
+// The two lines shown on Home when there is a calorie goal. Pass the
+// rounded calories, so both lines match the number on screen.
+export function showGoalProgress(
+  calories: number,
+  goal: number,
+): { eaten: string; difference: string } {
+  const format = (n: number) => n.toLocaleString("en-GB");
+  return {
+    eaten: `${format(calories)} of ${format(goal)} kcal`,
+    difference:
+      calories > goal
+        ? `${format(calories - goal)} kcal over`
+        : `${format(goal - calories)} kcal left`,
+  };
+}
+
 export function capitalise(str: string): string {
   return str.charAt(0).toUpperCase() + str.slice(1);
 }

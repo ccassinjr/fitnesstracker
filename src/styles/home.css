@@ -34,6 +34,11 @@
   gap: var(--space-sm);
 }
 
+/* With a calorie goal, calories fill the first row. */
+.home__stats--goal {
+  grid-template-columns: repeat(2, 1fr);
+}
+
 .home__stat {
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -43,6 +48,10 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-xs);
+}
+
+.home__stat--wide {
+  grid-column: 1 / -1;
 }
 
 .home__stat-value {
@@ -61,6 +70,11 @@
   font-size: var(--text-xs);
   color: var(--muted);
   text-align: center;
+}
+
+.home__stat-difference {
+  font-size: var(--text-sm);
+  color: var(--text);
 }
 
 .home__today {
