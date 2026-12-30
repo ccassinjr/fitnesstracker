@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import { initialDatabase, loadDatabase, saveDatabase } from "./storage";
 import type {
@@ -768,6 +768,9 @@ function openProfileForm(changes: Partial<PhysicalInfo> = {}) {
       birthdate: { day: 4, month: 7, year: 1990 },
       fitness_level: { type: "FitnessCategory", category: "active" },
       calorieGoal: null,
+      carbsGoal: null,
+      proteinGoal: null,
+      fatGoal: null,
       weight: [{ weightKg: 70, timestamp: 1760000000000 }],
       ...changes,
     },
@@ -867,6 +870,9 @@ it("shows profile details in sentence case, and the name as typed", () => {
         category: "moderately active",
       },
       calorieGoal: null,
+      carbsGoal: null,
+      proteinGoal: null,
+      fatGoal: null,
       weight: [],
     },
   });
@@ -997,12 +1003,17 @@ it("saves daily energy expenditure on a profile with no activity level", () => {
   expect(profileValue("Activity level").textContent).toBe("2,500 kcal/day");
 });
 
-function goalBox() {
-  return screen.getByPlaceholderText<HTMLInputElement>("Optional");
+// All the goal boxes have the same placeholder, so find them by name.
+function goalBox(name = "calorieGoal") {
+  const box = screen
+    .getAllByPlaceholderText<HTMLInputElement>("Optional")
+    .find((input) => input.name === name);
+  if (!box) throw new Error(`No box called ${name}`);
+  return box;
 }
 
-function typeGoal(value: string) {
-  fireEvent.change(goalBox(), { target: { value } });
+function typeGoal(value: string, name = "calorieGoal") {
+  fireEvent.change(goalBox(name), { target: { value } });
 }
 
 const GOAL_PROBLEM = "Enter a whole number from 1,200 to 6,000";
@@ -1054,6 +1065,95 @@ it("keeps the calorie goal when a weight is logged", () => {
   expect(loadDatabase()?.physicalInfo.calorieGoal).toBe(2200);
 });
 
+it("shows the macro goals below the calorie goal, in the Log order", () => {
+  openProfileForm();
+  const boxes = screen.getAllByPlaceholderText<HTMLInputElement>("Optional");
+  expect(boxes.map((box) => box.previousElementSibling?.textContent)).toEqual([
+    "Daily calorie goal (kcal)",
+    "Daily carbohydrates goal (g)",
+    "Daily protein goal (g)",
+    "Daily fat goal (g)",
+  ]);
+
+  clickButton("Cancel");
+  const labels = screen
+    .getAllByText(/^Daily .* goal$/)
+    .map((label) => label.textContent);
+  expect(labels).toEqual([
+    "Daily calorie goal",
+    "Daily carbohydrates goal",
+    "Daily protein goal",
+    "Daily fat goal",
+  ]);
+});
+
+describe.each([
+  ["carbsGoal", "Daily carbohydrates goal", 1000, "1,000"],
+  ["proteinGoal", "Daily protein goal", 400, "400"],
+  ["fatGoal", "Daily fat goal", 300, "300"],
+] as const)("%s on Profile", (name, label, max, shownMax) => {
+  const problem = `Enter a whole number from 20 to ${shownMax}`;
+
+  it("is saved, changed and cleared, leaving the other goals alone", () => {
+    const goals = {
+      calorieGoal: 2200,
+      carbsGoal: 250,
+      proteinGoal: 160,
+      fatGoal: 70,
+    };
+    openProfileForm({ ...goals, [name]: null });
+    typeGoal(String(max), name);
+    clickButton("Save changes");
+    expect(loadDatabase()?.physicalInfo).toMatchObject({
+      ...goals,
+      [name]: max,
+    });
+    expect(profileValue(label).textContent).toBe(`${shownMax} g`);
+
+    clickButton("Edit");
+    expect(goalBox(name).value).toBe(String(max));
+    typeGoal("90", name);
+    clickButton("Save changes");
+    expect(loadDatabase()?.physicalInfo[name]).toBe(90);
+
+    clickButton("Edit");
+    typeGoal("", name);
+    clickButton("Save changes");
+    expect(loadDatabase()?.physicalInfo).toMatchObject({
+      ...goals,
+      [name]: null,
+    });
+    expect(profileValue(label).textContent).toBe("Not set");
+  });
+
+  it("stays in the box and isn't saved when invalid", () => {
+    openProfileForm({ [name]: 100 });
+    typeGoal("19", name);
+    expect(screen.queryByText(problem)).toBeNull();
+    clickButton("Save changes");
+
+    expect(screen.getByText(problem)).toBeTruthy();
+    expect(goalBox(name).value).toBe("19");
+    expect(loadDatabase()?.physicalInfo[name]).toBe(100);
+  });
+
+  it("shows its error after leaving the box", () => {
+    openProfileForm();
+    typeGoal("100.5", name);
+    fireEvent.blur(goalBox(name));
+
+    expect(screen.getByText(problem)).toBeTruthy();
+  });
+
+  it("is kept when a weight is logged", () => {
+    openProfileForm({ [name]: 100 });
+    typeWeight("72.5");
+    clickButton("Log weight");
+
+    expect(loadDatabase()?.physicalInfo[name]).toBe(100);
+  });
+});
+
 // Written by hand, like data saved before "Not set" was added.
 it.each([
   [{ type: "FitnessCategory", category: "sedentary" }, "Sedentary"],
@@ -1080,6 +1180,9 @@ it.each([
   expect(loadDatabase()?.physicalInfo).toEqual({
     ...physicalInfo,
     calorieGoal: null,
+    carbsGoal: null,
+    proteinGoal: null,
+    fatGoal: null,
   });
   expect(profileValue("Sex").textContent).toBe("Male");
   expect(profileValue("Activity level").textContent).toBe(shown);
@@ -1091,6 +1194,9 @@ it.each([
   expect(loadDatabase()?.physicalInfo).toEqual({
     ...physicalInfo,
     calorieGoal: null,
+    carbsGoal: null,
+    proteinGoal: null,
+    fatGoal: null,
     name: "Alex",
   });
 });

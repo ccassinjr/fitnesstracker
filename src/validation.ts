@@ -11,16 +11,33 @@ export function findWeightProblem(weightKg: number): string | null {
 }
 
 // An empty box is NaN, which means no goal.
-export function findCalorieGoalProblem(calorieGoal: number): string | null {
-  if (isNaN(calorieGoal)) return null;
-  if (
-    !Number.isInteger(calorieGoal) ||
-    calorieGoal < 1200 ||
-    calorieGoal > 6000
-  ) {
-    return "Enter a whole number from 1,200 to 6,000";
+export function findGoalProblem(
+  goal: number,
+  min: number,
+  max: number,
+): string | null {
+  if (isNaN(goal)) return null;
+  if (!Number.isInteger(goal) || goal < min || goal > max) {
+    const format = (n: number) => n.toLocaleString("en-GB");
+    return `Enter a whole number from ${format(min)} to ${format(max)}`;
   }
   return null;
+}
+
+export function findCalorieGoalProblem(calorieGoal: number): string | null {
+  return findGoalProblem(calorieGoal, 1200, 6000);
+}
+
+export function findCarbsGoalProblem(carbsGoal: number): string | null {
+  return findGoalProblem(carbsGoal, 20, 1000);
+}
+
+export function findProteinGoalProblem(proteinGoal: number): string | null {
+  return findGoalProblem(proteinGoal, 20, 400);
+}
+
+export function findFatGoalProblem(fatGoal: number): string | null {
+  return findGoalProblem(fatGoal, 20, 300);
 }
 
 // Returns the first problem as a message, or null if there is none.

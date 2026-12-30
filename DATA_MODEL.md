@@ -7,6 +7,9 @@
   - Activity level: category OR daily energy expenditure (kcal)
   - Daily calorie goal (kcal): whole number from 1,200 to 6,000, or
     null if not set
+  - Daily carbohydrates, protein and fat goals (g): whole numbers, or
+    null if not set. Carbohydrates 20 to 1,000, protein 20 to 400,
+    fat 20 to 300
   - Weight entries: weight (kg), time
 - Food item: name, then calories, carbohydrates, protein and fat per 100g
   - Common portions: name, weight or volume

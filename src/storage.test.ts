@@ -100,6 +100,9 @@ describe("loadDatabase", () => {
     expect(loaded?.physicalInfo).toEqual({
       ...savedBeforeSessions.physicalInfo,
       calorieGoal: null,
+      carbsGoal: null,
+      proteinGoal: null,
+      fatGoal: null,
     });
     expect(loaded?.foods).toEqual(savedBeforeSessions.foods);
     expect(loaded?.meals).toEqual(savedBeforeSessions.meals);
@@ -117,6 +120,9 @@ describe("loadDatabase", () => {
     expect(loaded?.physicalInfo).toEqual({
       ...savedBeforeTraining.physicalInfo,
       calorieGoal: null,
+      carbsGoal: null,
+      proteinGoal: null,
+      fatGoal: null,
     });
     expect(loaded?.foods).toEqual(savedBeforeTraining.foods);
     expect(loaded?.meals).toEqual(savedBeforeTraining.meals);
@@ -126,8 +132,14 @@ describe("loadDatabase", () => {
     expect(loaded?.draftSession).toBeNull();
   });
 
-  it("keeps a saved calorie goal", () => {
-    const physicalInfo = { ...initialDatabase.physicalInfo, calorieGoal: 2200 };
+  it("keeps saved daily goals", () => {
+    const physicalInfo = {
+      ...initialDatabase.physicalInfo,
+      calorieGoal: 2200,
+      carbsGoal: 250,
+      proteinGoal: 160,
+      fatGoal: 70,
+    };
     saveDatabase({ ...initialDatabase, foods: [], physicalInfo });
 
     expect(loadDatabase()?.physicalInfo).toEqual(physicalInfo);

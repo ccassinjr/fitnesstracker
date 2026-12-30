@@ -1,7 +1,13 @@
 import { useState, type FormEvent, type ReactElement } from "react";
 import type { PhysicalInfo, Database, SetDatabase } from "./types";
 import { capitalise, cn, showTimestamp } from "./utils";
-import { findCalorieGoalProblem, findWeightProblem } from "./validation";
+import {
+  findCalorieGoalProblem,
+  findCarbsGoalProblem,
+  findFatGoalProblem,
+  findProteinGoalProblem,
+  findWeightProblem,
+} from "./validation";
 import "./styles/physical-info.css";
 
 function StatValue({
@@ -57,6 +63,11 @@ export function PhysicalInfo({
   const [calorieGoal, setCalorieGoal] = useState(
     physicalInfo.calorieGoal ?? NaN,
   );
+  const [carbsGoal, setCarbsGoal] = useState(physicalInfo.carbsGoal ?? NaN);
+  const [proteinGoal, setProteinGoal] = useState(
+    physicalInfo.proteinGoal ?? NaN,
+  );
+  const [fatGoal, setFatGoal] = useState(physicalInfo.fatGoal ?? NaN);
   const [weight, setWeight] = useState(NaN);
   const [weightLogged, setWeightLogged] = useState(false);
   const [touched, setTouched] = useState({
@@ -65,11 +76,48 @@ export function PhysicalInfo({
     month: false,
     year: false,
     calorieGoal: false,
+    carbsGoal: false,
+    proteinGoal: false,
+    fatGoal: false,
     weight: false,
   });
   const weightProblem = findWeightProblem(weight);
   const calorieGoalProblem = findCalorieGoalProblem(calorieGoal);
   const calorieGoalToSave = isNaN(calorieGoal) ? null : calorieGoal;
+  const carbsGoalToSave = isNaN(carbsGoal) ? null : carbsGoal;
+  const proteinGoalToSave = isNaN(proteinGoal) ? null : proteinGoal;
+  const fatGoalToSave = isNaN(fatGoal) ? null : fatGoal;
+
+  // The same order as the Log tab.
+  const macroGoals = [
+    {
+      name: "carbsGoal",
+      label: "Daily carbohydrates goal",
+      max: 1000,
+      saved: physicalInfo.carbsGoal,
+      value: carbsGoal,
+      setValue: setCarbsGoal,
+      problem: findCarbsGoalProblem(carbsGoal),
+    },
+    {
+      name: "proteinGoal",
+      label: "Daily protein goal",
+      max: 400,
+      saved: physicalInfo.proteinGoal,
+      value: proteinGoal,
+      setValue: setProteinGoal,
+      problem: findProteinGoalProblem(proteinGoal),
+    },
+    {
+      name: "fatGoal",
+      label: "Daily fat goal",
+      max: 300,
+      saved: physicalInfo.fatGoal,
+      value: fatGoal,
+      setValue: setFatGoal,
+      problem: findFatGoalProblem(fatGoal),
+    },
+  ] as const;
 
   // Used by both "Log weight" and "Save changes".
   function addTypedWeight(): PhysicalInfo["weight"] {
@@ -87,13 +135,27 @@ export function PhysicalInfo({
     setFitnessLevel(physicalInfo.fitness_level);
     setFitnessType(physicalInfo.fitness_level?.type ?? "FitnessCategory");
     setCalorieGoal(physicalInfo.calorieGoal ?? NaN);
+    setCarbsGoal(physicalInfo.carbsGoal ?? NaN);
+    setProteinGoal(physicalInfo.proteinGoal ?? NaN);
+    setFatGoal(physicalInfo.fatGoal ?? NaN);
     setWeight(NaN);
     setIsEditing(true);
   }
   function handleSave(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (weightProblem !== null || calorieGoalProblem !== null) {
-      setTouched((t) => ({ ...t, weight: true, calorieGoal: true }));
+    if (
+      weightProblem !== null ||
+      calorieGoalProblem !== null ||
+      macroGoals.some((goal) => goal.problem !== null)
+    ) {
+      setTouched((t) => ({
+        ...t,
+        weight: true,
+        calorieGoal: true,
+        carbsGoal: true,
+        proteinGoal: true,
+        fatGoal: true,
+      }));
       return;
     }
     setDatabase({
@@ -106,6 +168,9 @@ export function PhysicalInfo({
         birthdate: birthdate,
         fitness_level: fitnessLevel,
         calorieGoal: calorieGoalToSave,
+        carbsGoal: carbsGoalToSave,
+        proteinGoal: proteinGoalToSave,
+        fatGoal: fatGoalToSave,
         weight: addTypedWeight(),
       },
     });
@@ -150,6 +215,9 @@ export function PhysicalInfo({
       : birthdate.year !== physicalInfo.birthdate.year) ||
     fitnessLevelChanged ||
     calorieGoalToSave !== physicalInfo.calorieGoal ||
+    carbsGoalToSave !== physicalInfo.carbsGoal ||
+    proteinGoalToSave !== physicalInfo.proteinGoal ||
+    fatGoalToSave !== physicalInfo.fatGoal ||
     weightLogged ||
     !isNaN(weight);
 
@@ -420,6 +488,30 @@ export function PhysicalInfo({
             )}
           </div>
 
+          {macroGoals.map(({ name, label, max, value, setValue, problem }) => (
+            <div key={name} className="physical-info__field">
+              <label className="physical-info__label">{label} (g)</label>
+              <input
+                className="physical-info__input physical-info__input--no-spinner"
+                name={name}
+                type="number"
+                inputMode="numeric"
+                min="20"
+                max={max}
+                placeholder="Optional"
+                value={isNaN(value) ? "" : value}
+                onChange={(e) => setValue(e.target.valueAsNumber)}
+                onKeyDown={(e) => {
+                  if (e.key === "e" || e.key === "E") e.preventDefault();
+                }}
+                onBlur={() => setTouched((t) => ({ ...t, [name]: true }))}
+              />
+              {touched[name] && problem !== null && (
+                <p className="physical-info__error">{problem}</p>
+              )}
+            </div>
+          ))}
+
           <div className="physical-info__divider" />
           <div className="physical-info__field">
             <label className="physical-info__label">Weight (kg)</label>
@@ -519,6 +611,16 @@ export function PhysicalInfo({
                 }
               />
             </div>
+            {macroGoals.map(({ name, label, saved }) => (
+              <div key={name} className="physical-info__stat">
+                <dt className="physical-info__stat-label">{label}</dt>
+                <StatValue
+                  value={
+                    saved === null ? null : `${saved.toLocaleString("en-GB")} g`
+                  }
+                />
+              </div>
+            ))}
 
             <div className="physical-info__stat">
               <dt className="physical-info__stat-label">Latest weight</dt>

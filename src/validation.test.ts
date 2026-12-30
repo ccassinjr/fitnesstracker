@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import type { SessionEntry, StrengthSet, WorkoutSession } from "./types";
 import {
   findCalorieGoalProblem,
+  findCarbsGoalProblem,
+  findFatGoalProblem,
+  findProteinGoalProblem,
   findWeightProblem,
   findWorkoutProblem,
   isBlank,
@@ -47,6 +50,26 @@ describe("findCalorieGoalProblem", () => {
   it.each([1199, 6001, 2000.5, 0, -2000])("rejects a goal of %s", (goal) => {
     expect(findCalorieGoalProblem(goal)).toBe(
       "Enter a whole number from 1,200 to 6,000",
+    );
+  });
+});
+
+describe.each([
+  ["findCarbsGoalProblem", findCarbsGoalProblem, 1000, "1,000"],
+  ["findProteinGoalProblem", findProteinGoalProblem, 400, "400"],
+  ["findFatGoalProblem", findFatGoalProblem, 300, "300"],
+])("%s", (_name, findProblem, max, shownMax) => {
+  it("allows an empty box", () => {
+    expect(findProblem(NaN)).toBeNull();
+  });
+
+  it.each([20, 160, max])("allows a goal of %d", (goal) => {
+    expect(findProblem(goal)).toBeNull();
+  });
+
+  it.each([19, max + 1, 100.5, 0, -100])("rejects a goal of %s", (goal) => {
+    expect(findProblem(goal)).toBe(
+      `Enter a whole number from 20 to ${shownMax}`,
     );
   });
 });
