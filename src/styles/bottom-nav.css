@@ -3,9 +3,12 @@
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 100%;
+  width: calc(
+    100% - env(safe-area-inset-left) - env(safe-area-inset-right)
+  );
   max-width: var(--max-width);
-  height: var(--bottom-nav-height);
+  height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
   background: var(--surface);
   border-top: 1px solid var(--border);
   display: flex;
