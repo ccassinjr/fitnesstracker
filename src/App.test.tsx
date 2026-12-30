@@ -1001,6 +1001,124 @@ it("asks before removing a saved food", () => {
   expect(loadDatabase()?.foods).toEqual([]);
 });
 
+const oatsWithBowl: FoodItem = {
+  id: 1,
+  name: "Oats",
+  calories_per_100g: 375,
+  carbs: 60.5,
+  protein: 13,
+  fat: 7,
+  common_portions: [{ name: "1 bowl", amount: { type: "weight", grams: 50 } }],
+};
+
+// Opens the edit form for a food with one portion and one logged meal.
+// Returns the saved data, to compare with later.
+function openFoodWithPortion() {
+  saveDatabase({
+    ...initialDatabase,
+    foods: [oatsWithBowl],
+    meals: [{ type: "breakfast", foods: [loggedOats], time: 1760000000000 }],
+  });
+  render(<App />);
+  clickButton("Nutrition");
+  fireEvent.change(screen.getByPlaceholderText("Search food items..."), {
+    target: { value: "Oats" },
+  });
+  clickButton("Edit");
+  expect(isSaveDisabled()).toBe(true);
+  return loadDatabase()!;
+}
+
+function isSaveDisabled(): boolean {
+  return screen.getByRole<HTMLButtonElement>("button", { name: "Save changes" })
+    .disabled;
+}
+
+function addCupPortion() {
+  fireEvent.change(screen.getByPlaceholderText("e.g. 1 cup"), {
+    target: { value: "1 cup" },
+  });
+  fireEvent.click(screen.getByLabelText("Volume (ml)"));
+  fireEvent.change(screen.getByPlaceholderText("e.g. 250"), {
+    target: { value: "240" },
+  });
+  clickButton("Add portion");
+}
+
+it("keeps a removed portion when the food edit is cancelled", () => {
+  const before = openFoodWithPortion();
+  const confirm = answerConfirm(true);
+
+  clickButton("Remove");
+  expect(confirm).not.toHaveBeenCalled();
+  expect(screen.getByText("No portions added yet.")).toBeTruthy();
+  expect(loadDatabase()).toEqual(before);
+
+  clickButton("Cancel");
+  expect(loadDatabase()).toEqual(before);
+  clickButton("Edit");
+  expect(screen.getByText("1 bowl — 50 g")).toBeTruthy();
+  expect(isSaveDisabled()).toBe(true);
+});
+
+it("drops an added portion when the food edit is cancelled", () => {
+  const before = openFoodWithPortion();
+
+  addCupPortion();
+  expect(screen.getByText("1 cup — 240 ml")).toBeTruthy();
+  expect(loadDatabase()).toEqual(before);
+
+  clickButton("Cancel");
+  expect(loadDatabase()).toEqual(before);
+  clickButton("Edit");
+  expect(screen.queryByText("1 cup — 240 ml")).toBeNull();
+  expect(isSaveDisabled()).toBe(true);
+});
+
+it("removes a portion when the food is saved, and leaves meals alone", () => {
+  const before = openFoodWithPortion();
+
+  clickButton("Remove");
+  clickButton("Save changes");
+  expect(loadDatabase()).toEqual({
+    ...before,
+    foods: [{ ...oatsWithBowl, common_portions: [] }],
+  });
+});
+
+it("adds a portion when the food is saved, and leaves meals alone", () => {
+  const before = openFoodWithPortion();
+
+  addCupPortion();
+  clickButton("Save changes");
+  expect(loadDatabase()).toEqual({
+    ...before,
+    foods: [
+      {
+        ...oatsWithBowl,
+        common_portions: [
+          ...oatsWithBowl.common_portions,
+          { name: "1 cup", amount: { type: "volume", milliliters: 240 } },
+        ],
+      },
+    ],
+  });
+});
+
+it("turns on Save changes when only the portions change", () => {
+  openFoodWithPortion();
+
+  addCupPortion();
+  expect(isSaveDisabled()).toBe(false);
+
+  // Removing the new portion again leaves nothing to save.
+  fireEvent.click(screen.getAllByRole("button", { name: "Remove" })[1]!);
+  expect(isSaveDisabled()).toBe(true);
+
+  clickButton("Remove");
+  expect(isSaveDisabled()).toBe(false);
+});
+
 it("names the meal on its Remove button, and asks before removing it", () => {
   const breakfast: MealEntry = {
     type: "breakfast",

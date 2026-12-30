@@ -29,7 +29,12 @@ function FoodListItem({
   const [portionName, setPortionName] = useState("");
   const [portionType, setPortionType] = useState<"weight" | "volume">("weight");
   const [portionAmount, setPortionAmount] = useState(NaN);
-  const [portionsChanged, setPortionsChanged] = useState(false);
+  // Saved with the rest of the form, so Cancel can undo changes.
+  const [portions, setPortions] = useState(food.common_portions);
+
+  const portionsChanged =
+    portions.length !== food.common_portions.length ||
+    portions.some((portion, i) => portion !== food.common_portions[i]);
 
   const hasChanges =
     name !== food.name ||
@@ -45,6 +50,7 @@ function FoodListItem({
     setCarbs(food.carbs);
     setProtein(food.protein);
     setFat(food.fat);
+    setPortions(food.common_portions);
     setPortionName("");
     setPortionType("weight");
     setPortionAmount(NaN);
@@ -60,10 +66,9 @@ function FoodListItem({
       carbs,
       protein,
       fat,
-      common_portions: food.common_portions,
+      common_portions: portions,
     });
     setIsEditing(false);
-    setPortionsChanged(false);
   }
 
   function handleRemove() {
@@ -76,22 +81,18 @@ function FoodListItem({
 
   function handleAddPortion() {
     if (!canAddPortion) return;
-    onEdit({
-      ...food,
-      common_portions: [
-        ...food.common_portions,
-        {
-          name: portionName.trim(),
-          amount:
-            portionType === "weight"
-              ? { type: "weight", grams: portionAmount }
-              : { type: "volume", milliliters: portionAmount },
-        },
-      ],
-    });
+    setPortions([
+      ...portions,
+      {
+        name: portionName.trim(),
+        amount:
+          portionType === "weight"
+            ? { type: "weight", grams: portionAmount }
+            : { type: "volume", milliliters: portionAmount },
+      },
+    ]);
     setPortionName("");
     setPortionAmount(NaN);
-    setPortionsChanged(true);
   }
 
   return isEditing ? (
@@ -164,11 +165,11 @@ function FoodListItem({
         </div>
         <div className="food-item__portions">
           <h4 className="food-item__portions-title">Common portions</h4>
-          {food.common_portions.length === 0 ? (
+          {portions.length === 0 ? (
             <p>No portions added yet.</p>
           ) : (
             <ul className="food-item__portions-list">
-              {food.common_portions.map((portion, i) => (
+              {portions.map((portion, i) => (
                 <li key={i} className="food-item__portion">
                   <span className="food-item__portion-text">
                     {portion.name} — {showPortion(portion.amount)}
@@ -176,15 +177,9 @@ function FoodListItem({
                   <button
                     className="food-item__portion-remove"
                     type="button"
-                    onClick={() => {
-                      onEdit({
-                        ...food,
-                        common_portions: food.common_portions.filter(
-                          (_, index) => index !== i,
-                        ),
-                      });
-                      setPortionsChanged(true);
-                    }}
+                    onClick={() =>
+                      setPortions(portions.filter((_, index) => index !== i))
+                    }
                   >
                     Remove
                   </button>
@@ -275,10 +270,7 @@ function FoodListItem({
           <button
             className="food-item__action-btn food-item__action-btn--ghost"
             type="button"
-            onClick={() => {
-              setIsEditing(false);
-              setPortionsChanged(false);
-            }}
+            onClick={() => setIsEditing(false)}
           >
             Cancel
           </button>

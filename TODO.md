@@ -2,6 +2,8 @@
 
 ## Now
 
+- Check the MacBook for unpushed work, then merge training-tab into main
+
 ## After that
 
 - Add a daily calorie goal that the user types in
@@ -17,7 +19,6 @@
 - Export and import data
 - Refresh data when a tab comes back into view
 - Number fields: negatives, NaN, decimals, "Hiit"
-- Cancel should fully undo food and profile edits
 - Keyboard access, linked labels
 - Profile unused code
 - Replace or remove xlsx (only used by scripts/build-food-data.mjs)
@@ -38,6 +39,9 @@
 - Edit food: disabled Add portion and Save changes still react to a mouse hover
 - Remove the unused .training\_\_tab styles in training.css
 - Text size: try 16px for main text on every screen (now about 14px)
+- Food items: go back to the top of the list after tapping Next or Previous
+- Weight history: let me remove a single weight
+- Profile: show why Save changes is disabled when required fields are empty
 
 ## Later
 
