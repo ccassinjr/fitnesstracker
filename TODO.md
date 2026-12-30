@@ -8,6 +8,11 @@
 
 - Export and import data
 - Remove the Reset button once the live app is set up
+- Log meal: focus the amount box when a food is selected
+- Home: add an "Add meal" button
+- Suggest meals logged often, to add in one tap
+- Sessions: fill in last time's weights and reps, to accept or edit
+- Sessions: suggest the next weight or reps, based on last time. Carlos writes the logic himself
 - Goal calculator: work out calorie and macro goals from the profile. Carlos writes the logic himself, starting with carbohydrates. Add an exception to CLAUDE.md first
 
 ## Polish
@@ -47,3 +52,6 @@
 - Cardio sessions
 - Boxing rounds in sessions
 - Water intake
+- Scan barcodes (needs a reliable product database)
+- Estimate calories from a photo and weight (needs an AI service and a server)
+- Apple Health data (needs a native iPhone app)
