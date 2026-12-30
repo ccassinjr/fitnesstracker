@@ -19,7 +19,7 @@
 - Refresh data when a tab comes back into view
 - Number fields: negatives, NaN, decimals, "Hiit"
 - Cancel should fully undo food and profile edits
-- Keyboard access, linked labels, bigger routine arrows
+- Keyboard access, linked labels
 - Profile unused code
 - Replace or remove xlsx (only used by scripts/build-food-data.mjs)
 - Remove Reset button before release
@@ -29,8 +29,6 @@
 - Profile: after logging a weight and saving, Save changes is enabled on reopening with no changes
 - Profile: switching activity level type doesn't count as a change until the field below is edited
 - Profile: block e and E in height, date of birth and daily calories
-- Use --tap-target on buttons across the app, starting with the remove buttons
-- Add a pressed style (:active) to buttons, so taps show on a phone
 - Home: say "Weight not logged" on the empty weight card
 - Home: use showDay for the date, so the format is only in one place
 - Meal foods: keep the amount on one line next to a long food name
@@ -39,6 +37,8 @@
 - Say what each "Remove" button removes for screen readers, and name the routine arrows
 - Tell screen readers which sub-tab and bottom navigation tab is selected
 - Food items: disabled Previous and Next use opacity 0.35, not 0.4
+- Edit food: a long portion name can touch its Remove button
+- Edit food: disabled Add portion and Save changes still react to a mouse hover
 - Remove the unused .training\_\_tab styles in training.css
 - Text size: try 16px for main text on every screen (now about 14px)
 

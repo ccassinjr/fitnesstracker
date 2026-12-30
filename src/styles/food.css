@@ -1,5 +1,5 @@
 .food-list__filter {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--text);
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -10,6 +10,7 @@
   transition: var(--transition);
   -webkit-appearance: none;
   appearance: none;
+  min-height: var(--tap-target);
 }
 
 .food-list__filter:focus {
@@ -215,7 +216,7 @@
 }
 
 .food-item__edit-input {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -225,6 +226,7 @@
   transition: var(--transition);
   -webkit-appearance: none;
   appearance: none;
+  min-height: var(--tap-target);
 }
 
 .food-item__edit-input:focus {
@@ -244,8 +246,8 @@
 }
 
 .food-item__edit-input--amount {
-  flex: 0 0 80px;
-  width: 80px;
+  flex: 0 0 5.5rem;
+  width: 5.5rem;
 }
 
 .food-item__portions {
@@ -466,6 +468,7 @@
   transition: var(--transition);
   -webkit-appearance: none;
   appearance: none;
+  min-height: var(--tap-target);
 }
 
 .food-form__input:focus {

@@ -24,13 +24,19 @@
   border: none;
   color: var(--muted);
   cursor: pointer;
-  transition: color var(--transition);
+  transition:
+    background-color var(--transition),
+    color var(--transition);
   -webkit-user-select: none;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   padding: 0;
   outline: none;
   touch-action: manipulation;
+}
+
+.bottom-nav__item:active {
+  background-color: var(--surface-2);
 }
 
 .bottom-nav__item:focus {

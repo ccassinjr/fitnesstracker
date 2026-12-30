@@ -22,7 +22,7 @@
 }
 
 .exercise-list__search {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--text);
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -33,6 +33,7 @@
   transition: var(--transition);
   -webkit-appearance: none;
   appearance: none;
+  min-height: var(--tap-target);
 }
 
 .exercise-list__search::placeholder {
@@ -99,6 +100,7 @@
   transition: var(--transition);
   -webkit-appearance: none;
   appearance: none;
+  min-height: var(--tap-target);
 }
 
 .exercise-form__input::placeholder,
@@ -127,6 +129,7 @@
   color: var(--text);
   font-size: var(--text-base);
   transition: var(--transition);
+  min-height: var(--tap-target);
 }
 
 .exercise-form__select:focus {
@@ -292,7 +295,7 @@
 
 .exercise-item__input,
 .exercise-item__textarea {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--text);
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -302,6 +305,7 @@
   transition: var(--transition);
   -webkit-appearance: none;
   appearance: none;
+  min-height: var(--tap-target);
 }
 
 .exercise-item__input:focus,
@@ -323,7 +327,8 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   color: var(--text);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
+  min-height: var(--tap-target);
   transition: var(--transition);
 }
 

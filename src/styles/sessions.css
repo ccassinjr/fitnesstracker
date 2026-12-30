@@ -17,6 +17,10 @@
   }
 }
 
+.session-form__start:active {
+  background: var(--accent-muted);
+}
+
 .session-form {
   display: flex;
   flex-direction: column;
@@ -137,6 +141,7 @@
   color: var(--text);
   font-size: var(--text-base);
   transition: var(--transition);
+  min-height: var(--tap-target);
 }
 
 .session-form__select:focus {
@@ -258,6 +263,23 @@
 .session-form__set-input::-webkit-outer-spin-button {
   -webkit-appearance: none;
   appearance: none;
+}
+
+/* On very narrow phones, tighter spacing makes room for the numbers. */
+@media (max-width: 23rem) {
+  .session-form {
+    margin: 0 calc(-1 * var(--space-sm));
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  .session-form__entry {
+    padding: var(--space-sm) var(--space-xs);
+  }
+
+  .session-form__set,
+  .session-form__set-headings {
+    gap: var(--space-xs);
+  }
 }
 
 .session-form__set-remove {

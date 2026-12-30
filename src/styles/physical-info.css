@@ -8,12 +8,18 @@
   padding: var(--space-xs) var(--space-sm);
   cursor: pointer;
   transition: var(--transition);
+  min-width: var(--tap-target);
+  min-height: var(--tap-target);
 }
 
 @media (hover: hover) {
   .physical-info__edit-btn:hover {
     background: var(--accent-muted);
   }
+}
+
+.physical-info__edit-btn:active {
+  background: var(--accent-muted);
 }
 
 .physical-info__stats {
@@ -86,6 +92,7 @@
   padding: var(--space-sm) var(--space-md);
   width: 100%;
   transition: var(--transition);
+  min-height: var(--tap-target);
 }
 
 .physical-info__select {
@@ -97,6 +104,7 @@
   border-radius: var(--radius-sm);
   width: 100%;
   transition: var(--transition);
+  min-height: var(--tap-target);
 }
 
 .physical-info__select--empty {
@@ -180,6 +188,7 @@
   cursor: pointer;
   transition: var(--transition);
   border: 1px solid transparent;
+  min-height: var(--tap-target);
 }
 
 .physical-info__btn--primary {
@@ -192,6 +201,10 @@
   .physical-info__btn--primary:hover {
     filter: brightness(1.1);
   }
+}
+
+.physical-info__btn--primary:not(:disabled):active {
+  filter: brightness(0.85);
 }
 
 .physical-info__btn--primary:disabled {
@@ -212,6 +225,10 @@
   }
 }
 
+.physical-info__btn--secondary:not(:disabled):active {
+  background: var(--accent-muted);
+}
+
 .physical-info__btn--secondary:disabled {
   opacity: 0.4;
   cursor: not-allowed;
@@ -229,6 +246,11 @@
     color: var(--text);
     border-color: var(--muted);
   }
+}
+
+.physical-info__btn--ghost:active {
+  color: var(--text);
+  border-color: var(--muted);
 }
 
 .physical-info__actions {
