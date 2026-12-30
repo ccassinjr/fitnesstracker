@@ -1,15 +1,14 @@
 /**
- * Builds food-data.json from:
- *  1. McCance & Widdowson's (Excel, sheet "1.3 Proximates")
- *  2. Open Food Facts API — UK (≤10,000), Portugal (≤2,000), Switzerland (≤1,000)
+ * Builds food-data.json from McCance & Widdowson's (Excel, sheet
+ * "1.3 Proximates"). Download it from GOV.UK (search for "CoFID") and put
+ * it in the main project folder.
  *
- * Output format per item: { food, "Caloric Value", Carbohydrates, Protein, Fat }
- * All values per 100 g. Missing values and 0 kcal are dropped (API: any 0).
- * Deduplication by food name (case-insensitive); McCance entries take priority.
+ * Output format per item: { id, food, "Caloric Value", Carbohydrates, Protein, Fat }
+ * All values per 100 g. Missing values and 0 kcal are dropped.
  */
 
 import XLSX from 'xlsx';
-import { writeFileSync } from 'fs';
+import { readdirSync, writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -56,10 +55,13 @@ function makeEntry(name, kcal, carbs, protein, fat) {
   return r;
 }
 
-// ── 1. McCance & Widdowson ─────────────────────────────────────────────────
+// ── McCance & Widdowson ────────────────────────────────────────────────────
 
 function parseMcCance() {
-  const path = join(ROOT, 'McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx');
+  const file = readdirSync(ROOT).find(
+    name => name.startsWith('McCance') && name.endsWith('.xlsx'));
+  if (!file) throw new Error('McCance Excel file not found in the main project folder.');
+  const path = join(ROOT, file);
   const wb = XLSX.readFile(path);
   const ws = wb.Sheets['1.3 Proximates'];
   // header row 0, abbrevs row 1, full names row 2 → data from row 3
@@ -68,7 +70,9 @@ function parseMcCance() {
   const results = [];
   for (let i = 3; i < rows.length; i++) {
     const row = rows[i];
-    const name = typeof row[1] === 'string' ? row[1].trim() : null;
+    if (typeof row[1] !== 'string') continue;
+    // Spelling mistake in the Excel file
+    const name = row[1].trim().replace(/(c)ommerical/i, '$1ommercial');
     if (!name) continue;
 
     const kcal    = parseMcCanceVal(row[12]); // Energy (kcal)
@@ -89,144 +93,58 @@ function parseMcCance() {
   return results;
 }
 
-// ── 2. Open Food Facts ─────────────────────────────────────────────────────
+// ── Ids ────────────────────────────────────────────────────────────────────
 
-const OFF_BASE = 'https://world.openfoodfacts.org/cgi/search.pl';
-const PAGE_SIZE = 100; // API maximum
-const UA = 'FitnessTrackerApp/1.0 (https://github.com/ccassinjr/fitnesstracker)';
+// Ids must stay the same, because saved meals refer to them. Foods with a 0
+// for carbohydrates, protein or fat were added later, after foods from another
+// source that have since been removed. That's why their ids start at 10115.
+const FIRST_ID_WITH_ZERO = 10115;
 
-function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+// Left out because its calories are wrong: 187 kcal, but its carbohydrates,
+// protein and fat add up to about 254.
+const LEFT_OUT = 'Lemon Sole, Goujons, Baked';
 
-async function fetchPage(countryTag, page) {
-  const url = new URL(OFF_BASE);
-  url.searchParams.set('action', 'process');
-  url.searchParams.set('tagtype_0', 'countries');
-  url.searchParams.set('tag_contains_0', 'contains');
-  url.searchParams.set('tag_0', countryTag);
-  url.searchParams.set('fields', 'product_name,nutriments');
-  url.searchParams.set('json', '1');
-  url.searchParams.set('page_size', String(PAGE_SIZE));
-  url.searchParams.set('page', String(page));
-  url.searchParams.set('sort_by', 'unique_scans_n'); // popular/quality-checked first
+// These were missing from the list at first, so they have fixed ids after
+// all the others.
+const ADDED_LATER = new Map([
+  ['Baking Powder', 10948],
+  ['Cola', 10949],
+  ['Fruit Pastilles', 10950],
+  ['Honey', 10951],
+  ['Marmalade', 10952],
+  ['Marshmallows', 10953],
+  ['Sauerkraut', 10954],
+  ['Tomato Juice', 10955],
+]);
 
-  for (let attempt = 1; attempt <= 5; attempt++) {
-    try {
-      const resp = await fetch(url.toString(), {
-        headers: { 'User-Agent': UA },
-        signal: AbortSignal.timeout(30_000),
-      });
-      if (resp.ok) return await resp.json();
-      // 503 → back off and retry
-      const wait = 3000 * attempt;
-      process.stdout.write(` [${resp.status}, retry ${attempt} in ${wait/1000}s]`);
-      await sleep(wait);
-    } catch (err) {
-      const wait = 2000 * attempt;
-      process.stdout.write(` [${err.message}, retry ${attempt} in ${wait/1000}s]`);
-      await sleep(wait);
-    }
-  }
-  return null;
-}
-
-async function fetchCountry(countryTag, targetCount) {
-  const results = [];
-  // API max is page_count=100 regardless of total; cap pages to what we need
-  const maxPages = Math.min(100, Math.ceil(targetCount / PAGE_SIZE));
-
-  for (let page = 1; page <= maxPages; page++) {
-    if (results.length >= targetCount) break;
-
-    process.stdout.write(`  ${countryTag} page ${page}/${maxPages}…`);
-    const data = await fetchPage(countryTag, page);
-
-    if (!data) { console.log(' skipped'); continue; }
-
-    const products = data.products ?? [];
-    if (products.length === 0) { console.log(' no more products'); break; }
-
-    let added = 0;
-    for (const p of products) {
-      if (results.length >= targetCount) break;
-
-      const name = p.product_name?.trim();
-      if (!name) continue;
-
-      const n = p.nutriments ?? {};
-      const kcal    = n['energy-kcal_100g'];
-      const carbs   = n['carbohydrates_100g'];
-      const protein = n['proteins_100g'];
-      const fat     = n['fat_100g'];
-
-      if (typeof kcal    !== 'number' || kcal    <= 0) continue;
-      if (typeof carbs   !== 'number' || carbs   <= 0) continue;
-      if (typeof protein !== 'number' || protein <= 0) continue;
-      if (typeof fat     !== 'number' || fat     <= 0) continue;
-
-      const entry = makeEntry(name, kcal, carbs, protein, fat);
-      if (!entry) continue;
-      // Small values can round to 0. Drop those here too.
-      if (entry.Carbohydrates <= 0 || entry.Protein <= 0 || entry.Fat <= 0) continue;
-      results.push(entry);
-      added++;
-    }
-
-    console.log(` ${products.length} products → kept ${added} (total: ${results.length})`);
-
-    if (page < maxPages && results.length < targetCount) await sleep(1200);
-  }
-
-  console.log(`  → ${countryTag} final: ${results.length} valid entries\n`);
-  return results;
-}
-
-// ── 3. Combine & deduplicate ───────────────────────────────────────────────
-
-function combineAndDedupe(datasets) {
+// Keeps the first food with each name.
+function skipRepeats(entries) {
   const seen = new Set();
-  const output = [];
-  for (const entries of datasets) {
-    for (const item of entries) {
-      const key = item.food.toLowerCase();
-      if (!seen.has(key)) {
-        seen.add(key);
-        output.push(item);
-      }
-    }
-  }
-  return output;
+  return entries.filter(e => {
+    const key = e.food.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function addIds(entries) {
+  const hasZero = e => e.Carbohydrates === 0 || e.Protein === 0 || e.Fat === 0;
+  const foods = skipRepeats([
+    ...entries.filter(e => !hasZero(e)),
+    ...entries.filter(hasZero),
+  ]);
+  const addedLater = foods.filter(e => ADDED_LATER.has(e.food));
+  const others = foods.filter(e => !ADDED_LATER.has(e.food));
+  return [
+    ...others.filter(e => !hasZero(e)).map((e, i) => ({ id: i, ...e })),
+    ...others.filter(hasZero).map((e, i) => ({ id: FIRST_ID_WITH_ZERO + i, ...e })),
+    ...addedLater.map(e => ({ id: ADDED_LATER.get(e.food), ...e })),
+  ].filter(e => e.food !== LEFT_OUT); // after the ids, so the others don't move
 }
 
 // ── Main ───────────────────────────────────────────────────────────────────
 
-async function main() {
-  console.log('=== Building food-data.json ===\n');
-
-  console.log('1. Parsing McCance & Widdowson Excel…');
-  const mcCance = parseMcCance();
-
-  console.log('\n2. Fetching Open Food Facts — United Kingdom (target 10,000)…');
-  const uk = await fetchCountry('en:united-kingdom', 10_000);
-
-  console.log('\n3. Fetching Open Food Facts — Portugal (target 2,000)…');
-  const pt = await fetchCountry('en:portugal', 2_000);
-
-  console.log('\n4. Fetching Open Food Facts — Switzerland (target 1,000)…');
-  const ch = await fetchCountry('en:switzerland', 1_000);
-
-  console.log('\n5. Combining and deduplicating…');
-  // McCance first → its entries win on name collision
-  const combined = combineAndDedupe([mcCance, uk, pt, ch]);
-
-  console.log(`   McCance:     ${mcCance.length}`);
-  console.log(`   UK:          ${uk.length}`);
-  console.log(`   Portugal:    ${pt.length}`);
-  console.log(`   Switzerland: ${ch.length}`);
-  console.log(`   Raw total:   ${mcCance.length + uk.length + pt.length + ch.length}`);
-  console.log(`   After dedup: ${combined.length}`);
-
-  writeFileSync(join(ROOT, 'food-data.json'), JSON.stringify(combined, null, 2), 'utf8');
-  console.log('\nDone — food-data.json written.');
-}
-
-main().catch(err => { console.error(err); process.exit(1); });
+const foods = addIds(parseMcCance());
+writeFileSync(join(ROOT, 'food-data.json'), JSON.stringify(foods, null, 2) + '\n', 'utf8');
+console.log(`Done — ${foods.length} foods written to food-data.json.`);

@@ -22670,5 +22670,69 @@
     "Carbohydrates": 0,
     "Protein": 2.9,
     "Fat": 0.2
+  },
+  {
+    "id": 10948,
+    "food": "Baking Powder",
+    "Caloric Value": 163,
+    "Carbohydrates": 37.8,
+    "Protein": 5.2,
+    "Fat": 0
+  },
+  {
+    "id": 10949,
+    "food": "Cola",
+    "Caloric Value": 41,
+    "Carbohydrates": 10.9,
+    "Protein": 0,
+    "Fat": 0
+  },
+  {
+    "id": 10950,
+    "food": "Fruit Pastilles",
+    "Caloric Value": 327,
+    "Carbohydrates": 84.2,
+    "Protein": 2.8,
+    "Fat": 0
+  },
+  {
+    "id": 10951,
+    "food": "Honey",
+    "Caloric Value": 288,
+    "Carbohydrates": 76.4,
+    "Protein": 0.4,
+    "Fat": 0
+  },
+  {
+    "id": 10952,
+    "food": "Marmalade",
+    "Caloric Value": 261,
+    "Carbohydrates": 69.5,
+    "Protein": 0.1,
+    "Fat": 0
+  },
+  {
+    "id": 10953,
+    "food": "Marshmallows",
+    "Caloric Value": 327,
+    "Carbohydrates": 83.1,
+    "Protein": 3.9,
+    "Fat": 0
+  },
+  {
+    "id": 10954,
+    "food": "Sauerkraut",
+    "Caloric Value": 9,
+    "Carbohydrates": 1.1,
+    "Protein": 1.1,
+    "Fat": 0
+  },
+  {
+    "id": 10955,
+    "food": "Tomato Juice",
+    "Caloric Value": 14,
+    "Carbohydrates": 3,
+    "Protein": 0.8,
+    "Fat": 0
   }
 ]

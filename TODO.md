@@ -23,7 +23,6 @@
 - Keyboard access, linked labels
 - Profile unused code
 - Replace or remove xlsx (only used by scripts/build-food-data.mjs)
-- Remove the Open Food Facts steps from build-food-data.mjs (needs the McCance Excel file, "CoFID" on GOV.UK)
 - Update the saved food list without needing Reset
 - Remove Reset button before release
 - Remove foods by id instead of position, to match the new key.
