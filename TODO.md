@@ -6,8 +6,9 @@
 
 ## After that
 
-- Food data: some values are wrong, such as Organic Extra Virgin Olive Oil at 163 kcal
-- Goal calculator: work out calorie and macro goals from the profile. Carlos writes the logic himself, starting with carbohydrates
+- Export and import data
+- Remove the Reset button once the live app is set up
+- Goal calculator: work out calorie and macro goals from the profile. Carlos writes the logic himself, starting with carbohydrates. Add an exception to CLAUDE.md first
 
 ## Polish
 
@@ -16,14 +17,12 @@
 - Only show ml for foods with a known density
 - Allow leading zeros in date of birth
 - Move repeated input and button styles into shared classes
-- Export and import data
 - Refresh data when a tab comes back into view
 - Number fields: negatives, NaN, decimals, "Hiit"
 - Keyboard access, linked labels
 - Profile unused code
 - Replace or remove xlsx (only used by scripts/build-food-data.mjs)
 - Update the saved food list without needing Reset
-- Remove Reset button before release
 - Remove foods by id instead of position, to match the new key.
 - Edit routine: after a save, the reopened form shows the name as typed, not as saved, and the picker keeps its last choice
 - Edit exercise: after changing strength to cardio, the form remembers the old muscle group
