@@ -26,11 +26,20 @@ export function Home({ database }: { database: Database }): ReactElement {
   const timeOfDay = hour < 12 ? "morning" : hour < 17 ? "afternoon" : "evening";
 
   const todayMeals = onDay(database.meals, new Date());
-  const todayCalories = Math.round(totalNutrition(todayMeals).calories);
+  const totals = totalNutrition(todayMeals);
+  const todayCalories = Math.round(totals.calories);
 
-  const { calorieGoal } = database.physicalInfo;
+  const { calorieGoal, carbsGoal, proteinGoal, fatGoal } =
+    database.physicalInfo;
   const goalProgress =
     calorieGoal === null ? null : showGoalProgress(todayCalories, calorieGoal);
+
+  // The same order as the Log tab. Only macros with a goal are shown.
+  const macros = [
+    { name: "Carbohydrates", grams: totals.carbs, goal: carbsGoal },
+    { name: "Protein", grams: totals.protein, goal: proteinGoal },
+    { name: "Fat", grams: totals.fat, goal: fatGoal },
+  ].filter((macro) => macro.goal !== null);
 
   // Earliest first, the same order as the Log tab.
   const todayWorkouts = onDay(database.sessions, new Date()).sort(
@@ -87,6 +96,21 @@ export function Home({ database }: { database: Database }): ReactElement {
             {latestWeight !== undefined ? "kg" : "No weight"}
           </span>
         </div>
+        {macros.length > 0 && (
+          <ul className="home__stat home__stat--wide home__macros">
+            {macros.map(({ name, grams, goal }) => (
+              <li key={name} className="home__macro">
+                <span>{name}</span>
+                <span>
+                  {Math.round(grams).toLocaleString("en-GB")}{" "}
+                  <span className="home__macro-goal">
+                    of {goal?.toLocaleString("en-GB")} g
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
       <div className="home__today">
         <h3 className="home__today-title">Today's meals</h3>

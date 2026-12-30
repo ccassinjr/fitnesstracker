@@ -250,6 +250,76 @@ function expectGoalLine(eaten: string, goal: string) {
   expect(calories.parentElement?.textContent).toBe(`${eaten} ${goal}`);
 }
 
+// Opens Home with two meals today, adding up to 95.7 g of carbohydrates,
+// 175.2 g of protein and 1,040.4 g of fat.
+function openHomeWithMacroGoals(goals: Partial<PhysicalInfo>) {
+  const meals = [
+    { calories: 500, carbs: 47.3, protein: 100, fat: 1000 },
+    { calories: 500, carbs: 48.4, protein: 75.2, fat: 40.4 },
+  ];
+  saveDatabase({
+    ...initialDatabase,
+    physicalInfo: { ...initialDatabase.physicalInfo, ...goals },
+    meals: meals.map((nutrition) => ({
+      type: "lunch",
+      time: Date.now(),
+      foods: [
+        {
+          food: 1,
+          name: "Oats",
+          quantity: { type: "weight", grams: 100 },
+          nutrition,
+        },
+      ],
+    })),
+  });
+  render(<App />);
+}
+
+function macroRows() {
+  return [...document.querySelectorAll(".home__macro")].map((row) =>
+    [...row.children].map((part) => part.textContent),
+  );
+}
+
+it("shows macros against their goals on Home, in the Log order", () => {
+  // Rounding each meal first would give 95 g of carbohydrates.
+  openHomeWithMacroGoals({ carbsGoal: 250, proteinGoal: 160, fatGoal: 300 });
+
+  expect(macroRows()).toEqual([
+    ["Carbohydrates", "96 of 250 g"],
+    ["Protein", "175 of 160 g"],
+    ["Fat", "1,040 of 300 g"],
+  ]);
+});
+
+it("only shows macros that have a goal, below the calorie goal", () => {
+  openHomeWithMacroGoals({ calorieGoal: 2200, proteinGoal: 180 });
+
+  expect(macroRows()).toEqual([["Protein", "175 of 180 g"]]);
+  expectGoalLine("1,000", "of 2,200 kcal");
+  expect(document.querySelector(".home__stats")?.lastElementChild).toBe(
+    document.querySelector(".home__macros"),
+  );
+});
+
+it("shows 0 g on Home when there is a macro goal but no meals", () => {
+  saveDatabase({
+    ...initialDatabase,
+    physicalInfo: { ...initialDatabase.physicalInfo, carbsGoal: 1000 },
+  });
+  render(<App />);
+
+  expect(macroRows()).toEqual([["Carbohydrates", "0 of 1,000 g"]]);
+});
+
+it("doesn't show the macro tile on Home without macro goals", () => {
+  openHomeWithMacroGoals({ calorieGoal: 2200 });
+
+  expect(document.querySelector(".home__macros")).toBeNull();
+  expect(screen.queryByText("Carbohydrates")).toBeNull();
+});
+
 it("works out the calories left on Home from the rounded total", () => {
   // 1,449.5 is shown as 1,450. Without rounding, 750.5 would be left.
   openHomeWithGoal(1449.5, 2200);

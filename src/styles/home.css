@@ -90,6 +90,25 @@
   color: var(--text);
 }
 
+.home__macros {
+  align-items: stretch;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+}
+
+.home__macro {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.home__macro-goal {
+  color: var(--muted);
+}
+
 .home__today {
   display: flex;
   flex-direction: column;

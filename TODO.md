@@ -7,8 +7,7 @@
 ## After that
 
 - Food data: some values are wrong, such as Organic Extra Virgin Olive Oil at 163 kcal
-- Home: show calories eaten against the goal, with macro totals
-- Daily goals for protein, carbohydrates and fat, starting with protein
+- Goal calculator: work out calorie and macro goals from the profile. Carlos writes the logic himself, starting with carbohydrates
 
 ## Polish
 
