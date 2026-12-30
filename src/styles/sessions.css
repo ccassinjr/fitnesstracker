@@ -54,9 +54,10 @@
 }
 
 .session-form__problem {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--text);
   text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .session-form__finish {
@@ -115,7 +116,7 @@
 }
 
 .session-form__empty {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--muted);
 }
 
@@ -126,7 +127,7 @@
 }
 
 .session-form__label {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--muted);
 }
@@ -198,8 +199,9 @@
 }
 
 .session-form__entry-name {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .session-form__sets {
@@ -220,7 +222,7 @@
 }
 
 .session-form__set-headings {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--muted);
   text-align: center;
@@ -391,9 +393,10 @@
 }
 
 .session-log__exercise {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-weight: 500;
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 /* Sets sit side by side and wrap when the row is full. */
@@ -404,7 +407,7 @@
 }
 
 .session-log__set {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--text);
   white-space: nowrap;
 }

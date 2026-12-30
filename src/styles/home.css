@@ -21,6 +21,7 @@
   color: var(--accent);
   line-height: 1.15;
   margin-bottom: var(--space-xs);
+  overflow-wrap: anywhere;
 }
 
 .home__date {
@@ -97,13 +98,13 @@
 
 .home__meal-type,
 .home__workout-title {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-weight: 500;
   color: var(--text);
 }
 
 .home__meal-count,
 .home__workout-details {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   color: var(--muted);
 }

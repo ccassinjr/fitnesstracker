@@ -35,6 +35,7 @@
   align-items: baseline;
   padding: var(--space-sm) 0;
   border-bottom: 1px solid var(--border);
+  gap: var(--space-xs);
 }
 
 .physical-info__stat:last-child {
@@ -42,16 +43,17 @@
 }
 
 .physical-info__stat-label {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-weight: 400;
   color: var(--muted);
 }
 
 .physical-info__stat-value {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-weight: 500;
   color: var(--text);
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .physical-info__stat-value--empty {
@@ -77,7 +79,7 @@
 }
 
 .physical-info__label {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--muted);
 }
@@ -140,7 +142,7 @@
 }
 
 .physical-info__dob-label {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--muted);
 }
@@ -289,18 +291,18 @@
 }
 
 .physical-info__weight-value {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-weight: 500;
   color: var(--text);
 }
 
 .physical-info__weight-date {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
 .physical-info__error {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   color: var(--danger);
   margin-top: calc(var(--space-xs) * -1);
 }

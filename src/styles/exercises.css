@@ -58,6 +58,7 @@
 .exercise-list__empty {
   text-align: center;
   padding: var(--space-xl) 0;
+  overflow-wrap: anywhere;
 }
 
 .exercise-form {
@@ -83,7 +84,7 @@
 }
 
 .exercise-form__label {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--muted);
 }
@@ -246,10 +247,11 @@
   font-size: var(--text-base);
   font-weight: 600;
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .exercise-item__badge {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 500;
   padding: 2px var(--space-sm);
   border-radius: var(--radius-sm);
@@ -266,7 +268,7 @@
 
 .exercise-item__muscle,
 .exercise-item__tag {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -288,7 +290,7 @@
 }
 
 .exercise-item__label {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--muted);
 }
@@ -436,6 +438,7 @@
 }
 
 .exercise-item__error {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--danger);
+  overflow-wrap: anywhere;
 }

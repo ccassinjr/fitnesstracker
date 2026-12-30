@@ -11,7 +11,7 @@
 }
 
 .meal-form__label {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--muted);
 }
@@ -58,14 +58,15 @@
 }
 
 .meal-form__food-item-name {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-weight: 500;
   color: var(--text);
   flex: 1;
+  overflow-wrap: anywhere;
 }
 
 .meal-form__food-item-quantity {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -88,7 +89,7 @@
 
 .meal-form__food-item-macro-value {
   font-family: var(--font-display);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-weight: 700;
   color: var(--text);
   line-height: 1;
@@ -120,13 +121,13 @@
 }
 
 .meal-form__totals-label {
-  font-size: var(--text-xs);
+  font-size: var(--text-base);
   font-weight: 500;
   color: var(--muted);
 }
 
 .meal-form__totals-quantity {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -207,7 +208,7 @@
 }
 
 .meal-form__result-item--empty {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--muted);
   padding: var(--space-sm) var(--space-md);
 }
@@ -215,7 +216,7 @@
 .meal-form__result-btn {
   width: 100%;
   text-align: left;
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--text);
   background: transparent;
   border: none;
@@ -223,6 +224,7 @@
   cursor: pointer;
   transition: background var(--transition);
   min-height: var(--tap-target);
+  overflow-wrap: anywhere;
 }
 
 @media (hover: hover) {
@@ -249,6 +251,7 @@
   font-size: var(--text-base);
   font-weight: 500;
   color: var(--accent);
+  overflow-wrap: anywhere;
 }
 
 .meal-form__portions {
@@ -490,12 +493,13 @@
 }
 
 .meal-log__food-name {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .meal-log__food-quantity {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   white-space: nowrap;
   color: var(--muted);
 }
