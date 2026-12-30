@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { SessionEntry, StrengthSet, WorkoutSession } from "./types";
-import { findWeightProblem, findWorkoutProblem, isBlank } from "./validation";
+import {
+  findCalorieGoalProblem,
+  findWeightProblem,
+  findWorkoutProblem,
+  isBlank,
+} from "./validation";
 
 describe("isBlank", () => {
   it("returns true for an empty string", () => {
@@ -27,6 +32,22 @@ describe("findWeightProblem", () => {
 
   it.each([0, -5])("rejects a weight of %d", (weightKg) => {
     expect(findWeightProblem(weightKg)).toBe("Enter a weight greater than 0.");
+  });
+});
+
+describe("findCalorieGoalProblem", () => {
+  it("allows an empty box", () => {
+    expect(findCalorieGoalProblem(NaN)).toBeNull();
+  });
+
+  it.each([1200, 2200, 6000])("allows a goal of %d", (goal) => {
+    expect(findCalorieGoalProblem(goal)).toBeNull();
+  });
+
+  it.each([1199, 6001, 2000.5, 0, -2000])("rejects a goal of %s", (goal) => {
+    expect(findCalorieGoalProblem(goal)).toBe(
+      "Enter a whole number from 1,200 to 6,000",
+    );
   });
 });
 

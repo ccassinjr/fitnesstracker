@@ -9,6 +9,7 @@
 - Food data: some values are wrong, such as Organic Extra Virgin Olive Oil at 163 kcal
 - Add a daily calorie goal that the user types in
 - Home: show calories eaten against the goal, with macro totals
+- Daily goals for protein, carbohydrates and fat, starting with protein
 
 ## Polish
 
@@ -41,6 +42,7 @@
 - Food items: go back to the top of the list after tapping Next or Previous
 - Weight history: let me remove a single weight
 - Profile: show why Save changes is disabled when required fields are empty
+- Activity level: remove the calorie amounts, now there is a daily calorie goal
 
 ## Later
 

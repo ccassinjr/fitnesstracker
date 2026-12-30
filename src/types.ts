@@ -25,13 +25,14 @@ export type DateT = { day: number; month: number; year: number };
 export type Centimeters = number;
 export type FoodId = number;
 
-// Sex and fitness level are null until chosen.
+// Sex, fitness level and calorie goal are null until set.
 export type PhysicalInfo = {
   name: string;
   height: Centimeters;
   sex: "male" | "female" | "other" | null;
   birthdate: DateT;
   fitness_level: FitnessLevel | null;
+  calorieGoal: number | null;
   weight: Array<WeightEntry>;
 };
 

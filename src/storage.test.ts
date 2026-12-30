@@ -97,7 +97,10 @@ describe("loadDatabase", () => {
 
     const loaded = loadDatabase();
 
-    expect(loaded?.physicalInfo).toEqual(savedBeforeSessions.physicalInfo);
+    expect(loaded?.physicalInfo).toEqual({
+      ...savedBeforeSessions.physicalInfo,
+      calorieGoal: null,
+    });
     expect(loaded?.foods).toEqual(savedBeforeSessions.foods);
     expect(loaded?.meals).toEqual(savedBeforeSessions.meals);
     expect(loaded?.exercises).toEqual(savedBeforeSessions.exercises);
@@ -111,13 +114,23 @@ describe("loadDatabase", () => {
 
     const loaded = loadDatabase();
 
-    expect(loaded?.physicalInfo).toEqual(savedBeforeTraining.physicalInfo);
+    expect(loaded?.physicalInfo).toEqual({
+      ...savedBeforeTraining.physicalInfo,
+      calorieGoal: null,
+    });
     expect(loaded?.foods).toEqual(savedBeforeTraining.foods);
     expect(loaded?.meals).toEqual(savedBeforeTraining.meals);
     expect(loaded?.exercises).toEqual([]);
     expect(loaded?.routines).toEqual([]);
     expect(loaded?.sessions).toEqual([]);
     expect(loaded?.draftSession).toBeNull();
+  });
+
+  it("keeps a saved calorie goal", () => {
+    const physicalInfo = { ...initialDatabase.physicalInfo, calorieGoal: 2200 };
+    saveDatabase({ ...initialDatabase, foods: [], physicalInfo });
+
+    expect(loadDatabase()?.physicalInfo).toEqual(physicalInfo);
   });
 
   it("keeps sessions saved without an end time", () => {

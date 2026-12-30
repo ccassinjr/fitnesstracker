@@ -129,6 +129,17 @@
   color: var(--muted);
 }
 
+.physical-info__input--no-spinner {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.physical-info__input--no-spinner::-webkit-inner-spin-button,
+.physical-info__input--no-spinner::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .physical-info__dob-group {
   display: flex;
   gap: var(--space-sm);

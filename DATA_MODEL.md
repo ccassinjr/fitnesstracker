@@ -5,6 +5,8 @@
 ## Built
 - Physical information: name, sex, height (cm), date of birth
   - Activity level: category OR daily energy expenditure (kcal)
+  - Daily calorie goal (kcal): whole number from 1,200 to 6,000, or
+    null if not set
   - Weight entries: weight (kg), time
 - Food item: name, then calories, carbohydrates, protein and fat per 100g
   - Common portions: name, weight or volume

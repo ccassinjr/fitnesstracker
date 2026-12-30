@@ -709,6 +709,7 @@ function openProfileForm(changes: Partial<PhysicalInfo> = {}) {
       sex: "other",
       birthdate: { day: 4, month: 7, year: 1990 },
       fitness_level: { type: "FitnessCategory", category: "active" },
+      calorieGoal: null,
       weight: [{ weightKg: 70, timestamp: 1760000000000 }],
       ...changes,
     },
@@ -807,6 +808,7 @@ it("shows profile details in sentence case, and the name as typed", () => {
         type: "FitnessCategory",
         category: "moderately active",
       },
+      calorieGoal: null,
       weight: [],
     },
   });
@@ -853,6 +855,7 @@ it("shows muted text for everything not set on a new profile", () => {
     "Height",
     "Date of birth",
     "Activity level",
+    "Daily calorie goal",
   ]) {
     expect(profileValue(label).textContent).toBe("Not set");
     expect(profileValue(label).classList).toContain(EMPTY_VALUE_CLASS);
@@ -933,7 +936,64 @@ it("saves daily energy expenditure on a profile with no activity level", () => {
     type: "EnergyExpenditure",
     daily_expenditure_calories: 2500,
   });
-  expect(profileValue("Activity level").textContent).toBe("2500 kcal/day");
+  expect(profileValue("Activity level").textContent).toBe("2,500 kcal/day");
+});
+
+function goalBox() {
+  return screen.getByPlaceholderText<HTMLInputElement>("Optional");
+}
+
+function typeGoal(value: string) {
+  fireEvent.change(goalBox(), { target: { value } });
+}
+
+const GOAL_PROBLEM = "Enter a whole number from 1,200 to 6,000";
+
+it("saves, changes and clears a daily calorie goal", () => {
+  openProfileForm();
+  typeGoal("2200");
+  clickButton("Save changes");
+  expect(loadDatabase()?.physicalInfo.calorieGoal).toBe(2200);
+  expect(profileValue("Daily calorie goal").textContent).toBe("2,200 kcal");
+
+  clickButton("Edit");
+  expect(goalBox().value).toBe("2200");
+  typeGoal("1800");
+  clickButton("Save changes");
+  expect(loadDatabase()?.physicalInfo.calorieGoal).toBe(1800);
+
+  clickButton("Edit");
+  typeGoal("");
+  clickButton("Save changes");
+  expect(loadDatabase()?.physicalInfo.calorieGoal).toBeNull();
+  expect(profileValue("Daily calorie goal").textContent).toBe("Not set");
+});
+
+it("keeps an invalid calorie goal in the box and doesn't save it", () => {
+  openProfileForm({ calorieGoal: 2200 });
+  typeGoal("1199");
+  expect(screen.queryByText(GOAL_PROBLEM)).toBeNull();
+  clickButton("Save changes");
+
+  expect(screen.getByText(GOAL_PROBLEM)).toBeTruthy();
+  expect(goalBox().value).toBe("1199");
+  expect(loadDatabase()?.physicalInfo.calorieGoal).toBe(2200);
+});
+
+it("shows the calorie goal error after leaving the box", () => {
+  openProfileForm();
+  typeGoal("2000.5");
+  fireEvent.blur(goalBox());
+
+  expect(screen.getByText(GOAL_PROBLEM)).toBeTruthy();
+});
+
+it("keeps the calorie goal when a weight is logged", () => {
+  openProfileForm({ calorieGoal: 2200 });
+  typeWeight("72.5");
+  clickButton("Log weight");
+
+  expect(loadDatabase()?.physicalInfo.calorieGoal).toBe(2200);
 });
 
 // Written by hand, like data saved before "Not set" was added.
@@ -941,7 +1001,7 @@ it.each([
   [{ type: "FitnessCategory", category: "sedentary" }, "Sedentary"],
   [
     { type: "EnergyExpenditure", daily_expenditure_calories: 2500 },
-    "2500 kcal/day",
+    "2,500 kcal/day",
   ],
 ])("keeps an already saved profile unchanged: %j", (fitness_level, shown) => {
   const physicalInfo = {
@@ -959,7 +1019,10 @@ it.each([
   render(<App />);
   clickButton("Profile");
 
-  expect(loadDatabase()?.physicalInfo).toEqual(physicalInfo);
+  expect(loadDatabase()?.physicalInfo).toEqual({
+    ...physicalInfo,
+    calorieGoal: null,
+  });
   expect(profileValue("Sex").textContent).toBe("Male");
   expect(profileValue("Activity level").textContent).toBe(shown);
 
@@ -969,6 +1032,7 @@ it.each([
   clickButton("Save changes");
   expect(loadDatabase()?.physicalInfo).toEqual({
     ...physicalInfo,
+    calorieGoal: null,
     name: "Alex",
   });
 });

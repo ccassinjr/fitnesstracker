@@ -8,6 +8,7 @@ export const initialDatabase: Database = {
     sex: null,
     birthdate: { day: 0, month: 0, year: 0 },
     fitness_level: null,
+    calorieGoal: null,
     weight: [],
   },
   foods: foodDatabase,
@@ -47,9 +48,14 @@ export function loadDatabase(): Database | null {
 
   // Migrate: backfill training arrays missing from databases
   // stored before training was added, and the draft missing from
-  // databases stored before sessions were added.
+  // databases stored before sessions were added. Profiles stored
+  // before the calorie goal was added have no goal.
   return {
     ...database,
+    physicalInfo: {
+      ...database.physicalInfo,
+      calorieGoal: database.physicalInfo.calorieGoal ?? null,
+    },
     exercises: database.exercises ?? [],
     routines: database.routines ?? [],
     sessions: database.sessions ?? [],

@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type ReactElement } from "react";
 import type { PhysicalInfo, Database, SetDatabase } from "./types";
 import { capitalise, cn, showTimestamp } from "./utils";
-import { findWeightProblem } from "./validation";
+import { findCalorieGoalProblem, findWeightProblem } from "./validation";
 import "./styles/physical-info.css";
 
 function StatValue({
@@ -26,7 +26,11 @@ function StatValue({
 function showFitnessLevel(level: PhysicalInfo["fitness_level"]): string | null {
   if (level === null) return null;
   if (level.type === "FitnessCategory") return capitalise(level.category);
-  return `${level.daily_expenditure_calories} kcal/day`;
+  // An emptied box is saved as null. Intl can format that without crashing.
+  const calories = new Intl.NumberFormat("en-GB").format(
+    level.daily_expenditure_calories,
+  );
+  return `${calories} kcal/day`;
 }
 
 export function PhysicalInfo({
@@ -50,6 +54,9 @@ export function PhysicalInfo({
   const [fitnessType, setFitnessType] = useState(
     physicalInfo.fitness_level?.type ?? "FitnessCategory",
   );
+  const [calorieGoal, setCalorieGoal] = useState(
+    physicalInfo.calorieGoal ?? NaN,
+  );
   const [weight, setWeight] = useState(NaN);
   const [weightLogged, setWeightLogged] = useState(false);
   const [touched, setTouched] = useState({
@@ -57,9 +64,12 @@ export function PhysicalInfo({
     day: false,
     month: false,
     year: false,
+    calorieGoal: false,
     weight: false,
   });
   const weightProblem = findWeightProblem(weight);
+  const calorieGoalProblem = findCalorieGoalProblem(calorieGoal);
+  const calorieGoalToSave = isNaN(calorieGoal) ? null : calorieGoal;
 
   // Used by both "Log weight" and "Save changes".
   function addTypedWeight(): PhysicalInfo["weight"] {
@@ -76,13 +86,14 @@ export function PhysicalInfo({
     setBirthdate(physicalInfo.birthdate);
     setFitnessLevel(physicalInfo.fitness_level);
     setFitnessType(physicalInfo.fitness_level?.type ?? "FitnessCategory");
+    setCalorieGoal(physicalInfo.calorieGoal ?? NaN);
     setWeight(NaN);
     setIsEditing(true);
   }
   function handleSave(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (weightProblem !== null) {
-      setTouched((t) => ({ ...t, weight: true }));
+    if (weightProblem !== null || calorieGoalProblem !== null) {
+      setTouched((t) => ({ ...t, weight: true, calorieGoal: true }));
       return;
     }
     setDatabase({
@@ -94,6 +105,7 @@ export function PhysicalInfo({
         height: height,
         birthdate: birthdate,
         fitness_level: fitnessLevel,
+        calorieGoal: calorieGoalToSave,
         weight: addTypedWeight(),
       },
     });
@@ -137,6 +149,7 @@ export function PhysicalInfo({
       ? physicalInfo.birthdate.year !== 0
       : birthdate.year !== physicalInfo.birthdate.year) ||
     fitnessLevelChanged ||
+    calorieGoalToSave !== physicalInfo.calorieGoal ||
     weightLogged ||
     !isNaN(weight);
 
@@ -383,6 +396,30 @@ export function PhysicalInfo({
             )}
           </div>
 
+          <div className="physical-info__field">
+            <label className="physical-info__label">
+              Daily calorie goal (kcal)
+            </label>
+            <input
+              className="physical-info__input physical-info__input--no-spinner"
+              name="calorieGoal"
+              type="number"
+              inputMode="numeric"
+              min="1200"
+              max="6000"
+              placeholder="Optional"
+              value={isNaN(calorieGoal) ? "" : calorieGoal}
+              onChange={(e) => setCalorieGoal(e.target.valueAsNumber)}
+              onKeyDown={(e) => {
+                if (e.key === "e" || e.key === "E") e.preventDefault();
+              }}
+              onBlur={() => setTouched((t) => ({ ...t, calorieGoal: true }))}
+            />
+            {touched.calorieGoal && calorieGoalProblem !== null && (
+              <p className="physical-info__error">{calorieGoalProblem}</p>
+            )}
+          </div>
+
           <div className="physical-info__divider" />
           <div className="physical-info__field">
             <label className="physical-info__label">Weight (kg)</label>
@@ -471,6 +508,16 @@ export function PhysicalInfo({
             <div className="physical-info__stat">
               <dt className="physical-info__stat-label">Activity level</dt>
               <StatValue value={showFitnessLevel(physicalInfo.fitness_level)} />
+            </div>
+            <div className="physical-info__stat">
+              <dt className="physical-info__stat-label">Daily calorie goal</dt>
+              <StatValue
+                value={
+                  physicalInfo.calorieGoal === null
+                    ? null
+                    : `${physicalInfo.calorieGoal.toLocaleString("en-GB")} kcal`
+                }
+              />
             </div>
 
             <div className="physical-info__stat">

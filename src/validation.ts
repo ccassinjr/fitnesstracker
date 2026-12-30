@@ -10,6 +10,19 @@ export function findWeightProblem(weightKg: number): string | null {
   return null;
 }
 
+// An empty box is NaN, which means no goal.
+export function findCalorieGoalProblem(calorieGoal: number): string | null {
+  if (isNaN(calorieGoal)) return null;
+  if (
+    !Number.isInteger(calorieGoal) ||
+    calorieGoal < 1200 ||
+    calorieGoal > 6000
+  ) {
+    return "Enter a whole number from 1,200 to 6,000";
+  }
+  return null;
+}
+
 // Returns the first problem as a message, or null if there is none.
 export function findWorkoutProblem(workout: WorkoutSession): string | null {
   if (workout.entries.length === 0) return "Add an exercise to finish.";
