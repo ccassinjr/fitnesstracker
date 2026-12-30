@@ -137,6 +137,7 @@
   padding: 2px var(--space-xs);
   cursor: pointer;
   transition: var(--transition);
+  min-height: var(--tap-target);
 }
 
 .meal-form__remove:active {
@@ -217,12 +218,17 @@
   padding: var(--space-sm) var(--space-md);
   cursor: pointer;
   transition: background var(--transition);
+  min-height: var(--tap-target);
 }
 
 @media (hover: hover) {
   .meal-form__result-btn:hover {
     background: var(--accent-dim);
   }
+}
+
+.meal-form__result-btn:active {
+  background: var(--accent-dim);
 }
 
 .meal-form__pending {
@@ -257,12 +263,18 @@
   padding: var(--space-xs) var(--space-sm);
   cursor: pointer;
   transition: var(--transition);
+  min-width: var(--tap-target);
+  min-height: var(--tap-target);
 }
 
 @media (hover: hover) {
   .meal-form__portion-btn:hover {
     background: var(--accent-muted);
   }
+}
+
+.meal-form__portion-btn:active {
+  background: var(--accent-muted);
 }
 
 .meal-form__pending-amount {
@@ -324,6 +336,7 @@
   cursor: pointer;
   transition: var(--transition);
   border: 1px solid transparent;
+  min-height: var(--tap-target);
 }
 
 .meal-form__btn--primary {
@@ -336,6 +349,10 @@
   .meal-form__btn--primary:hover:not(:disabled) {
     filter: brightness(1.1);
   }
+}
+
+.meal-form__btn--primary:not(:disabled):active {
+  filter: brightness(0.85);
 }
 
 .meal-form__btn--primary:disabled {
@@ -357,6 +374,11 @@
   }
 }
 
+.meal-form__btn--ghost:active {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
 .meal-form__btn--submit {
   background: var(--accent);
   color: var(--bg);
@@ -367,6 +389,10 @@
   .meal-form__btn--submit:hover:not(:disabled) {
     filter: brightness(1.1);
   }
+}
+
+.meal-form__btn--submit:not(:disabled):active {
+  filter: brightness(0.85);
 }
 
 .meal-form__btn--submit:disabled {
@@ -453,6 +479,7 @@
   padding: 2px var(--space-sm);
   cursor: pointer;
   transition: var(--transition);
+  min-height: var(--tap-target);
 }
 
 .meal-log__delete:active {

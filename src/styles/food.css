@@ -75,6 +75,8 @@
   padding: var(--space-xs) var(--space-sm);
   cursor: pointer;
   transition: var(--transition);
+  min-width: var(--tap-target);
+  min-height: var(--tap-target);
 }
 
 .food-list__item-btn--edit {
@@ -87,6 +89,10 @@
   .food-list__item-btn--edit:hover {
     background: var(--accent-muted);
   }
+}
+
+.food-list__item-btn--edit:active {
+  background: var(--accent-muted);
 }
 
 .food-list__item-btn--remove {
@@ -155,12 +161,17 @@
   padding: var(--space-xs) var(--space-md);
   cursor: pointer;
   transition: var(--transition);
+  min-height: var(--tap-target);
 }
 
 @media (hover: hover) {
   .food-list__pagination-btn:hover:not(:disabled) {
     background: var(--accent-muted);
   }
+}
+
+.food-list__pagination-btn:not(:disabled):active {
+  background: var(--accent-muted);
 }
 
 .food-list__pagination-btn:disabled {
@@ -287,12 +298,18 @@
   padding: 2px var(--space-xs);
   cursor: pointer;
   transition: var(--transition);
+  min-height: var(--tap-target);
+}
+
+.food-item__portion-remove:active {
+  color: var(--danger);
+  border-color: var(--danger);
 }
 
 @media (hover: hover) {
   .food-item__portion-remove:hover {
-    color: var(--text);
-    border-color: var(--muted);
+    color: var(--danger);
+    border-color: var(--danger);
   }
 }
 
@@ -342,12 +359,17 @@
   cursor: pointer;
   white-space: nowrap;
   transition: var(--transition);
+  min-height: var(--tap-target);
 }
 
 @media (hover: hover) {
   .food-item__portion-btn:hover {
     background: var(--accent-muted);
   }
+}
+
+.food-item__portion-btn:not(:disabled):active {
+  background: var(--accent-muted);
 }
 
 .food-item__portion-btn:disabled {
@@ -369,6 +391,7 @@
   transition: var(--transition);
   border: 1px solid transparent;
   flex: 1;
+  min-height: var(--tap-target);
 }
 
 .food-item__action-btn--primary {
@@ -380,6 +403,10 @@
   .food-item__action-btn--primary:hover {
     filter: brightness(1.1);
   }
+}
+
+.food-item__action-btn--primary:not(:disabled):active {
+  filter: brightness(0.85);
 }
 
 .food-item__action-btn--primary:disabled {
@@ -398,6 +425,11 @@
     color: var(--text);
     border-color: var(--muted);
   }
+}
+
+.food-item__action-btn--ghost:active {
+  color: var(--text);
+  border-color: var(--muted);
 }
 
 .food-item__action-btn--ghost:focus-visible {
@@ -461,6 +493,7 @@
   transition: var(--transition);
   border: 1px solid transparent;
   width: 100%;
+  min-height: var(--tap-target);
 }
 
 .food-form__btn--primary {
@@ -473,6 +506,10 @@
   .food-form__btn--primary:hover {
     filter: brightness(1.1);
   }
+}
+
+.food-form__btn--primary:not(:disabled):active {
+  filter: brightness(0.85);
 }
 
 .food-form__btn--primary:disabled {
@@ -490,12 +527,17 @@
   padding: var(--space-xs) var(--space-sm);
   cursor: pointer;
   transition: var(--transition);
+  min-height: var(--tap-target);
 }
 
 @media (hover: hover) {
   .food-form__toggle:hover {
     background: var(--accent-muted);
   }
+}
+
+.food-form__toggle:active {
+  background: var(--accent-muted);
 }
 
 .food-form__actions {
@@ -515,4 +557,9 @@
     color: var(--text);
     border-color: var(--muted);
   }
+}
+
+.food-form__btn--ghost:active {
+  color: var(--text);
+  border-color: var(--muted);
 }
