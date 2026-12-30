@@ -242,11 +242,19 @@ function openHomeWithGoal(calories: number, calorieGoal: number | null) {
   render(<App />);
 }
 
+// The whole line is read together, but only the calories are green.
+function expectGoalLine(eaten: string, goal: string) {
+  const calories = screen.getByText(eaten);
+  expect(calories.classList).toContain("home__stat-value--accent");
+  expect(screen.getByText(goal).className).toBe("home__stat-goal");
+  expect(calories.parentElement?.textContent).toBe(`${eaten} ${goal}`);
+}
+
 it("works out the calories left on Home from the rounded total", () => {
   // 1,449.5 is shown as 1,450. Without rounding, 750.5 would be left.
   openHomeWithGoal(1449.5, 2200);
 
-  expect(screen.getByText("1,450 of 2,200 kcal")).toBeTruthy();
+  expectGoalLine("1,450", "of 2,200 kcal");
   expect(screen.getByText("750 kcal left")).toBeTruthy();
   expect(screen.queryByText("kcal today")).toBeNull();
   expect(screen.getByText("meal logged")).toBeTruthy();
@@ -256,15 +264,15 @@ it("works out the calories left on Home from the rounded total", () => {
 it("shows calories over the goal on Home", () => {
   openHomeWithGoal(2350, 2200);
 
-  expect(screen.getByText("2,350 of 2,200 kcal")).toBeTruthy();
+  expectGoalLine("2,350", "of 2,200 kcal");
   expect(screen.getByText("150 kcal over")).toBeTruthy();
 });
 
 it("keeps the three tiles on Home when there is no goal", () => {
-  openHomeWithGoal(1450, null);
+  openHomeWithGoal(103258, null);
 
   const calories = screen.getByText("kcal today");
-  expect(calories.previousElementSibling?.textContent).toBe("1450");
+  expect(calories.previousElementSibling?.textContent).toBe("103,258");
   expect(calories.closest(".home__stats")?.className).toBe("home__stats");
   expect(screen.queryByText(/kcal (left|over)/)).toBeNull();
 });

@@ -7,7 +7,6 @@
 ## After that
 
 - Food data: some values are wrong, such as Organic Extra Virgin Olive Oil at 163 kcal
-- Add a daily calorie goal that the user types in
 - Home: show calories eaten against the goal, with macro totals
 - Daily goals for protein, carbohydrates and fat, starting with protein
 

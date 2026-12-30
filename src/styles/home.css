@@ -72,6 +72,19 @@
   text-align: center;
 }
 
+/* Inline text, so both parts share a baseline and read as one line. */
+.home__stat-progress {
+  line-height: 1;
+  text-align: center;
+}
+
+.home__stat-goal {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--muted);
+}
+
 .home__stat-difference {
   font-size: var(--text-sm);
   color: var(--text);

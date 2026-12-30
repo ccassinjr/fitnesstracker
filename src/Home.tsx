@@ -56,14 +56,17 @@ export function Home({ database }: { database: Database }): ReactElement {
         {goalProgress === null ? (
           <div className="home__stat">
             <span className="home__stat-value home__stat-value--accent">
-              {todayCalories}
+              {todayCalories.toLocaleString("en-GB")}
             </span>
             <span className="home__stat-label">kcal today</span>
           </div>
         ) : (
           <div className="home__stat home__stat--wide">
-            <span className="home__stat-value home__stat-value--accent">
-              {goalProgress.eaten}
+            <span className="home__stat-progress">
+              <span className="home__stat-value home__stat-value--accent">
+                {goalProgress.eaten}
+              </span>{" "}
+              <span className="home__stat-goal">{goalProgress.goal}</span>
             </span>
             <span className="home__stat-difference">
               {goalProgress.difference}
