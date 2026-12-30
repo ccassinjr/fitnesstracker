@@ -533,6 +533,71 @@ it("doesn't show an unfinished workout in the Log tab", () => {
   expect(screen.queryByText("Bench Press")).toBeNull();
 });
 
+// Opens Home with these workouts saved.
+function openHomeWithWorkouts(
+  sessions: Array<WorkoutSession>,
+  draftSession: WorkoutSession | null = null,
+) {
+  saveDatabase({ ...initialDatabase, sessions, draftSession });
+  render(<App />);
+  expect(screen.getByText("Today's workouts")).toBeTruthy();
+}
+
+// The text next to each "Workout" on Home, from top to bottom.
+function homeWorkoutDetails() {
+  return screen
+    .getAllByText("Workout")
+    .map((title) => title.nextElementSibling?.textContent);
+}
+
+it("shows a workout's number of exercises and duration on Home", () => {
+  const time = todayAt(18);
+  const endTime = time + 52 * 60 * 1000;
+  const entries = ["Bench Press", "Squat", "Deadlift"].flatMap(
+    (name) => workoutAt(time, name).entries,
+  );
+  openHomeWithWorkouts([{ id: "workout", time, endTime, entries }]);
+
+  expect(homeWorkoutDetails()).toEqual(["3 exercises · 52 min"]);
+  expect(screen.queryByText("No workouts logged today.")).toBeNull();
+});
+
+it("shows only the number of exercises on Home without an end time", () => {
+  openHomeWithWorkouts([workoutAt(todayAt(18), "Bench Press")]);
+
+  expect(homeWorkoutDetails()).toEqual(["1 exercise"]);
+});
+
+it("shows the earliest workout first on Home", () => {
+  const morning = todayAt(7);
+  const evening = todayAt(18);
+  // Saved in the wrong order, so Home has to sort them.
+  openHomeWithWorkouts([
+    { ...workoutAt(evening, "Squat"), endTime: evening + 30 * 60 * 1000 },
+    { ...workoutAt(morning, "Bench Press"), endTime: morning + 45 * 60 * 1000 },
+  ]);
+
+  expect(homeWorkoutDetails()).toEqual([
+    "1 exercise · 45 min",
+    "1 exercise · 30 min",
+  ]);
+});
+
+it("says so on Home when there are no workouts today", () => {
+  const yesterday = addDays(new Date(), -1).setHours(12);
+  openHomeWithWorkouts([workoutAt(yesterday, "Bench Press")]);
+
+  expect(screen.getByText("No workouts logged today.")).toBeTruthy();
+  expect(screen.queryByText("Workout")).toBeNull();
+});
+
+it("doesn't show an unfinished workout on Home", () => {
+  openHomeWithWorkouts([], workoutAt(todayAt(18), "Bench Press"));
+
+  expect(screen.getByText("No workouts logged today.")).toBeTruthy();
+  expect(screen.queryByText("Workout")).toBeNull();
+});
+
 function expectLogDay(day: Date) {
   expect(screen.getByRole("heading", { level: 2 }).textContent).toBe(
     showDay(day),

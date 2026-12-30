@@ -1,7 +1,21 @@
 import type { ReactElement } from "react";
-import type { Database } from "./types";
-import { capitalise, onDay, showDay, totalNutrition } from "./utils";
+import type { Database, WorkoutSession } from "./types";
+import {
+  capitalise,
+  onDay,
+  showDay,
+  showDuration,
+  totalNutrition,
+} from "./utils";
 import "./styles/home.css";
+
+// The number of exercises, then the duration if there is one to show.
+function showExercisesAndDuration(workout: WorkoutSession): string {
+  const count = workout.entries.length;
+  const exercises = `${count} ${count === 1 ? "exercise" : "exercises"}`;
+  const duration = showDuration(workout);
+  return duration === null ? exercises : `${exercises} · ${duration}`;
+}
 
 export function Home({ database }: { database: Database }): ReactElement {
   const firstName = database.physicalInfo.name.split(" ")[0];
@@ -11,6 +25,11 @@ export function Home({ database }: { database: Database }): ReactElement {
 
   const todayMeals = onDay(database.meals, new Date());
   const todayCalories = Math.round(totalNutrition(todayMeals).calories);
+
+  // Earliest first, the same order as the Log tab.
+  const todayWorkouts = onDay(database.sessions, new Date()).sort(
+    (a, b) => a.time - b.time,
+  );
 
   const latestWeight =
     database.physicalInfo.weight[database.physicalInfo.weight.length - 1];
@@ -56,6 +75,23 @@ export function Home({ database }: { database: Database }): ReactElement {
                 <span className="home__meal-count">
                   {meal.foods.length}{" "}
                   {meal.foods.length === 1 ? "item" : "items"}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <div className="home__today">
+        <h3 className="home__today-title">Today's workouts</h3>
+        {todayWorkouts.length === 0 ? (
+          <p className="home__today-empty">No workouts logged today.</p>
+        ) : (
+          <ul className="home__workouts">
+            {todayWorkouts.map((workout) => (
+              <li key={workout.id} className="home__workout">
+                <span className="home__workout-title">Workout</span>
+                <span className="home__workout-details">
+                  {showExercisesAndDuration(workout)}
                 </span>
               </li>
             ))}

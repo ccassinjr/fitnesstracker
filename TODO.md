@@ -45,7 +45,6 @@
 
 ## Later
 
-- Show today's workout on Home
 - Start a session from a routine
 - Cardio sessions
 - Boxing rounds in sessions
