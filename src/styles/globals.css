@@ -120,7 +120,6 @@ select {
   gap: var(--space-md);
   height: var(--nav-height);
   border-bottom: 1px solid var(--border);
-  margin-bottom: var(--space-lg);
 }
 
 .app__title {
@@ -161,7 +160,7 @@ select {
   display: flex;
   gap: var(--space-xs);
   border-bottom: 1px solid var(--border);
-  margin-bottom: var(--space-xl);
+  margin-top: var(--space-lg);
 }
 
 .tabs__tab {
