@@ -161,26 +161,26 @@ export function LogMeal({
                       </div>
                       <div className="meal-form__food-item-macro">
                         <span className="meal-form__food-item-macro-value">
-                          {formatTotal(entry.nutrition.carbs)}g
+                          {formatTotal(entry.nutrition.carbs)} g
                         </span>
                         <span className="meal-form__food-item-macro-label">
-                          carbs
+                          Carbohydrates
                         </span>
                       </div>
                       <div className="meal-form__food-item-macro">
                         <span className="meal-form__food-item-macro-value">
-                          {formatTotal(entry.nutrition.protein)}g
+                          {formatTotal(entry.nutrition.protein)} g
                         </span>
                         <span className="meal-form__food-item-macro-label">
-                          protein
+                          Protein
                         </span>
                       </div>
                       <div className="meal-form__food-item-macro">
                         <span className="meal-form__food-item-macro-value">
-                          {formatTotal(entry.nutrition.fat)}g
+                          {formatTotal(entry.nutrition.fat)} g
                         </span>
                         <span className="meal-form__food-item-macro-label">
-                          fat
+                          Fat
                         </span>
                       </div>
                     </div>
@@ -205,26 +205,26 @@ export function LogMeal({
                   </div>
                   <div className="meal-form__food-item-macro">
                     <span className="meal-form__food-item-macro-value">
-                      {formatTotal(totals.carbs)}g
+                      {formatTotal(totals.carbs)} g
                     </span>
                     <span className="meal-form__food-item-macro-label">
-                      carbs
+                      Carbohydrates
                     </span>
                   </div>
                   <div className="meal-form__food-item-macro">
                     <span className="meal-form__food-item-macro-value">
-                      {formatTotal(totals.protein)}g
+                      {formatTotal(totals.protein)} g
                     </span>
                     <span className="meal-form__food-item-macro-label">
-                      protein
+                      Protein
                     </span>
                   </div>
                   <div className="meal-form__food-item-macro">
                     <span className="meal-form__food-item-macro-value">
-                      {formatTotal(totals.fat)}g
+                      {formatTotal(totals.fat)} g
                     </span>
                     <span className="meal-form__food-item-macro-label">
-                      fat
+                      Fat
                     </span>
                   </div>
                 </div>

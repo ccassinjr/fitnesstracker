@@ -108,7 +108,9 @@ function FoodListItem({
             />
           </div>
           <div className="food-item__edit-field">
-            <label className="food-item__edit-label">Calories per 100g</label>
+            <label className="food-item__edit-label">
+              Calories per 100&nbsp;g
+            </label>
             <input
               className="food-item__edit-input"
               type="number"
@@ -121,7 +123,7 @@ function FoodListItem({
           </div>
           <div className="food-item__edit-field">
             <label className="food-item__edit-label">
-              Carbohydrates per 100g
+              Carbohydrates per 100&nbsp;g
             </label>
             <input
               className="food-item__edit-input"
@@ -134,7 +136,9 @@ function FoodListItem({
             />
           </div>
           <div className="food-item__edit-field">
-            <label className="food-item__edit-label">Protein per 100g</label>
+            <label className="food-item__edit-label">
+              Protein per 100&nbsp;g
+            </label>
             <input
               className="food-item__edit-input"
               type="number"
@@ -146,7 +150,7 @@ function FoodListItem({
             />
           </div>
           <div className="food-item__edit-field">
-            <label className="food-item__edit-label">Fat per 100g</label>
+            <label className="food-item__edit-label">Fat per 100&nbsp;g</label>
             <input
               className="food-item__edit-input"
               type="number"
@@ -312,16 +316,16 @@ function FoodListItem({
           <span className="food-list__item-macro-label">kcal</span>
         </div>
         <div className="food-list__item-macro">
-          <span className="food-list__item-macro-value">{food.carbs}g</span>
-          <span className="food-list__item-macro-label">carbs</span>
+          <span className="food-list__item-macro-value">{food.carbs} g</span>
+          <span className="food-list__item-macro-label">Carbohydrates</span>
         </div>
         <div className="food-list__item-macro">
-          <span className="food-list__item-macro-value">{food.protein}g</span>
-          <span className="food-list__item-macro-label">protein</span>
+          <span className="food-list__item-macro-value">{food.protein} g</span>
+          <span className="food-list__item-macro-label">Protein</span>
         </div>
         <div className="food-list__item-macro">
-          <span className="food-list__item-macro-value">{food.fat}g</span>
-          <span className="food-list__item-macro-label">fat</span>
+          <span className="food-list__item-macro-value">{food.fat} g</span>
+          <span className="food-list__item-macro-label">Fat</span>
         </div>
       </div>
     </li>
@@ -391,7 +395,7 @@ export function FoodList({
             </button>
             <span className="food-list__pagination-info">
               Page {currentPage + 1} of {totalPages} · {filteredFoods.length}{" "}
-              items
+              {filteredFoods.length === 1 ? "item" : "items"}
             </span>
             <button
               className="food-list__pagination-btn"

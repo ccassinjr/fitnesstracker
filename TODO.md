@@ -6,7 +6,6 @@
 
 - Add a daily calorie goal that the user types in
 - Home: show calories eaten against the goal, with macro totals
-- Home: label the weight card when nothing is logged
 
 ## Polish
 
@@ -29,14 +28,12 @@
 - Profile: after logging a weight and saving, Save changes is enabled on reopening with no changes
 - Profile: switching activity level type doesn't count as a change until the field below is edited
 - Profile: block e and E in height, date of birth and daily calories
-- Home: say "Weight not logged" on the empty weight card
-- Home: use showDay for the date, so the format is only in one place
-- Meal foods: keep the amount on one line next to a long food name
-- Log meal form: write "Carbohydrates" in full and add a space before "g", to match the Log tab
 - Exercise and routine cards open on tap, but aren't real buttons
 - Say what each "Remove" button removes for screen readers, and name the routine arrows
 - Tell screen readers which sub-tab and bottom navigation tab is selected
 - Food items: disabled Previous and Next use opacity 0.35, not 0.4
+- Food items: at 320px, a long word in a food name pushes the Remove button past the card padding
+- Food items: at 320px, the page count wraps onto three lines
 - Edit food: a long portion name can touch its Remove button
 - Edit food: disabled Add portion and Save changes still react to a mouse hover
 - Remove the unused .training\_\_tab styles in training.css

@@ -114,9 +114,11 @@
   }
 }
 
+/* Columns fit their text, so "Carbohydrates" gets the room it needs. */
 .food-list__item-macros {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
   gap: var(--space-xs);
   padding-top: var(--space-sm);
   border-top: 1px solid var(--border);
@@ -139,6 +141,13 @@
 
 .food-list__item-macro-value--accent {
   color: var(--accent);
+}
+
+/* On very narrow phones, smaller numbers help keep them on one row. */
+@media (max-width: 23rem) {
+  .food-list__item-macro-value {
+    font-size: var(--text-sm);
+  }
 }
 
 .food-list__item-macro-label {
@@ -199,9 +208,11 @@
   gap: var(--space-sm);
 }
 
+/* Keeps the boxes in a row lined up when one label wraps. */
 .food-item__edit-field {
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
   gap: var(--space-xs);
 }
 

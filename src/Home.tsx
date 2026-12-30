@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import type { Database } from "./types";
-import { capitalise, onDay, totalNutrition } from "./utils";
+import { capitalise, onDay, showDay, totalNutrition } from "./utils";
 import "./styles/home.css";
 
 export function Home({ database }: { database: Database }): ReactElement {
@@ -15,18 +15,12 @@ export function Home({ database }: { database: Database }): ReactElement {
   const latestWeight =
     database.physicalInfo.weight[database.physicalInfo.weight.length - 1];
 
-  const dateString = new Date().toLocaleDateString("en-GB", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-  });
-
   return (
     <div className="home">
       <div className="home__greeting">
         <p className="home__time">Good {timeOfDay}</p>
         <p className="home__name">{firstName}</p>
-        <p className="home__date">{dateString}</p>
+        <p className="home__date">{showDay(new Date())}</p>
       </div>
       <div className="home__stats">
         <div className="home__stat">
@@ -46,7 +40,7 @@ export function Home({ database }: { database: Database }): ReactElement {
             {latestWeight !== undefined ? latestWeight.weightKg : "—"}
           </span>
           <span className="home__stat-label">
-            {latestWeight !== undefined ? "kg" : "not logged"}
+            {latestWeight !== undefined ? "kg" : "No weight"}
           </span>
         </div>
       </div>

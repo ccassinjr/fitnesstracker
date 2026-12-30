@@ -69,9 +69,11 @@
   color: var(--muted);
 }
 
+/* Columns fit their text, so "Carbohydrates" gets the room it needs. */
 .meal-form__food-item-macros {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
   gap: var(--space-xs);
   padding-top: var(--space-xs);
   border-top: 1px solid var(--border);
@@ -454,6 +456,18 @@
   color: var(--muted);
 }
 
+/* On narrow phones, the date gets its own line under the meal type. */
+@media (max-width: 24rem) {
+  .meal-log__item-header {
+    flex-wrap: wrap;
+  }
+
+  .meal-log__item-time {
+    order: 1;
+    width: 100%;
+  }
+}
+
 .meal-log__foods {
   display: flex;
   flex-direction: column;
@@ -466,6 +480,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: var(--space-sm);
   padding: var(--space-xs) 0;
   border-bottom: 1px solid var(--border);
 }
@@ -481,6 +496,7 @@
 
 .meal-log__food-quantity {
   font-size: var(--text-xs);
+  white-space: nowrap;
   color: var(--muted);
 }
 

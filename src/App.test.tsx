@@ -196,6 +196,77 @@ it("saves each food's name and nutrition when a meal is logged", () => {
   expect(screen.getByText("Milk")).toBeTruthy();
 });
 
+it("shows the date on Home, and says so when no weight is logged", () => {
+  render(<App />);
+
+  expect(screen.getByText(showDay(new Date()))).toBeTruthy();
+  expect(screen.getByText("No weight")).toBeTruthy();
+});
+
+it("shows the latest weight on Home", () => {
+  saveDatabase({
+    ...initialDatabase,
+    physicalInfo: {
+      ...initialDatabase.physicalInfo,
+      weight: [{ weightKg: 72.5, timestamp: Date.now() }],
+    },
+  });
+  render(<App />);
+
+  expect(screen.getByText("kg").previousElementSibling?.textContent).toBe(
+    "72.5",
+  );
+  expect(screen.queryByText("No weight")).toBeNull();
+});
+
+function expectPer100gLabels() {
+  for (const name of ["Calories", "Carbohydrates", "Protein", "Fat"]) {
+    expect(screen.getByText(`${name} per 100 g`)).toBeTruthy();
+  }
+}
+
+it('writes "per 100 g" in the add and edit food forms', () => {
+  render(<App />);
+  clickButton("Nutrition");
+
+  clickButton("Add");
+  expectPer100gLabels();
+  clickButton("Cancel");
+
+  fireEvent.change(screen.getByPlaceholderText("Search food items..."), {
+    target: { value: initialDatabase.foods[0]!.name },
+  });
+  fireEvent.click(screen.getAllByRole("button", { name: "Edit" })[0]!);
+  expectPer100gLabels();
+});
+
+it("shows nutrition and the number of items in the food list", () => {
+  const oats: FoodItem = {
+    id: 1,
+    name: "Rolled Oats",
+    calories_per_100g: 375,
+    carbs: 60.5,
+    protein: 13,
+    fat: 7.5,
+    common_portions: [],
+  };
+  const oatMilk: FoodItem = { ...oats, id: 2, name: "Oat Milk" };
+  saveDatabase({ ...initialDatabase, foods: [oats, oatMilk] });
+  render(<App />);
+  clickButton("Nutrition");
+  const search = screen.getByPlaceholderText("Search food items...");
+
+  fireEvent.change(search, { target: { value: "Rolled" } });
+  expect(logTotal("kcal")).toBe("375");
+  expect(logTotal("Carbohydrates")).toBe("60.5 g");
+  expect(logTotal("Protein")).toBe("13 g");
+  expect(logTotal("Fat")).toBe("7.5 g");
+  expect(screen.getByText("Page 1 of 1 · 1 item")).toBeTruthy();
+
+  fireEvent.change(search, { target: { value: "Oat" } });
+  expect(screen.getByText("Page 1 of 1 · 2 items")).toBeTruthy();
+});
+
 function expectCaloriesToday(calories: string) {
   clickButton("Home");
   const label = screen.getByText("kcal today");
@@ -236,9 +307,9 @@ it("counts grams and millilitres in the Log meal form, the same as Home", () => 
       .map((element) => element.previousElementSibling?.textContent);
   }
   expect(shown("kcal")).toEqual(["750", "100", "850"]);
-  expect(shown("carbs")).toEqual(["121g", "9.5g", "130.5g"]);
-  expect(shown("protein")).toEqual(["26g", "7g", "33g"]);
-  expect(shown("fat")).toEqual(["14g", "3.5g", "17.5g"]);
+  expect(shown("Carbohydrates")).toEqual(["121 g", "9.5 g", "130.5 g"]);
+  expect(shown("Protein")).toEqual(["26 g", "7 g", "33 g"]);
+  expect(shown("Fat")).toEqual(["14 g", "3.5 g", "17.5 g"]);
   expect(screen.getByText("200 g + 200 ml")).toBeTruthy();
 
   clickButton("Log meal");

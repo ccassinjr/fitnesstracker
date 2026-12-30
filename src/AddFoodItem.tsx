@@ -76,7 +76,7 @@ export function AddFoodItem({
             />
           </div>
           <div className="food-form__field">
-            <label className="food-form__label">Calories per 100g</label>
+            <label className="food-form__label">Calories per 100&nbsp;g</label>
             <input
               className="food-form__input"
               name="calories_per_100g"
@@ -91,7 +91,9 @@ export function AddFoodItem({
             />
           </div>
           <div className="food-form__field">
-            <label className="food-form__label">Carbohydrates per 100g</label>
+            <label className="food-form__label">
+              Carbohydrates per 100&nbsp;g
+            </label>
             <input
               className="food-form__input"
               name="carbs"
@@ -106,7 +108,7 @@ export function AddFoodItem({
             />
           </div>
           <div className="food-form__field">
-            <label className="food-form__label">Protein per 100g</label>
+            <label className="food-form__label">Protein per 100&nbsp;g</label>
             <input
               className="food-form__input"
               name="protein"
@@ -121,7 +123,7 @@ export function AddFoodItem({
             />
           </div>
           <div className="food-form__field">
-            <label className="food-form__label">Fat per 100g</label>
+            <label className="food-form__label">Fat per 100&nbsp;g</label>
             <input
               className="food-form__input"
               name="fat"
